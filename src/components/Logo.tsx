@@ -1,16 +1,27 @@
+import Image from "next/image";
 import Link from "next/link";
 
-export function Logo({ className = "", size = "md" }: { className?: string; size?: "sm" | "md" | "lg" }) {
-  const big = size === "lg" ? "text-6xl" : size === "sm" ? "text-2xl" : "text-[28px]";
-  const small = size === "lg" ? "text-sm" : "text-[8px]";
+/** Logotipo oficial de VNG Store (public/brand/logo.png, 652×310). Se muestra sin alterar sus proporciones. */
+const RATIO = 652 / 310;
+const HEIGHTS = { sm: 40, md: 46, lg: 110 } as const;
+
+export function Logo({ className = "", size = "md", link = true }: { className?: string; size?: keyof typeof HEIGHTS; link?: boolean }) {
+  const h = HEIGHTS[size];
+  const img = (
+    <Image
+      src="/brand/logo.png"
+      alt="VNG Store"
+      width={Math.round(h * RATIO)}
+      height={h}
+      priority={size !== "sm"}
+      className="h-auto w-auto select-none"
+      style={{ height: h, width: Math.round(h * RATIO) }}
+    />
+  );
+  if (!link) return <span className={`inline-flex ${className}`}>{img}</span>;
   return (
-    <Link href="/" aria-label="VNG Store — inicio" className={`group inline-flex flex-col items-center leading-none ${className}`}>
-      <span className={`font-serif font-semibold tracking-[0.04em] text-espresso ${big}`}>VNG</span>
-      <span className={`mt-0.5 flex items-center gap-1.5 font-serif italic tracking-[0.35em] text-copper ${small}`}>
-        <span className="h-px w-3 bg-copper" />
-        STORE
-        <span className="h-px w-3 bg-copper" />
-      </span>
+    <Link href="/" aria-label="VNG Store — inicio" className={`inline-flex ${className}`}>
+      {img}
     </Link>
   );
 }

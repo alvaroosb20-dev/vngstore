@@ -9,6 +9,7 @@ const groups = [
       { href: "/tienda", label: "Todos los productos" },
       { href: "/tienda?orden=new", label: "Novedades" },
       { href: "/tienda?ofertas=1", label: "Ofertas" },
+      { href: "/historia", label: "Nuestra historia" },
     ],
   },
   {
@@ -36,7 +37,7 @@ export function Footer() {
     <footer className="mt-24 border-t border-espresso/10 bg-cream-100">
       <div className="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
-          <Logo size="sm" />
+          <Logo size="md" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-espresso-500">{site.tagline}</p>
           {site.social.instagram && (
             <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" className="link-underline mt-4 inline-block text-sm text-espresso">

@@ -14,9 +14,10 @@ export const revalidate = 0;
 
 // Imagen por defecto para cada categoría creada inicialmente
 const CATEGORY_FALLBACK: Record<string, string> = {
-  camisetas: "/products/camiseta-angel-doblada.jpg",
-  bolsos: "/products/tote-angel.jpg",
-  joyeria: "/products/colgante-trebol.jpg",
+  camisetas: "/products/camiseta-angel-bicolor.jpg",
+  bolsos: "/products/tote-angel-bicolor.jpg",
+  pendientes: "/products/pendientes-infinito-puestos.jpg",
+  colgantes: "/products/colgante-pez-puesto.jpg",
 };
 
 export default async function HomePage() {
@@ -44,7 +45,7 @@ export default async function HomePage() {
               <em className="font-normal text-copper-600">Para siempre.</em>
             </h1>
             <p className="mt-6 max-w-md text-[15px] leading-relaxed text-espresso-500 animate-fade-up [animation-delay:240ms]">
-              Camisetas, tote bags y joyería de líneas puras. Diseños minimalistas pensados para acompañarte cada día.
+              Camisetas, tote bags y joyería con significado. Pequeños símbolos de conexión, protección y libertad, pensados para acompañarte cada día.
             </p>
             <div className="mt-9 flex flex-wrap gap-3 animate-fade-up [animation-delay:360ms]">
               <Link href="/tienda" className="btn-primary">
@@ -57,11 +58,11 @@ export default async function HomePage() {
           </div>
           <div className="relative order-1 md:order-2">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-cream-200 animate-fade-in">
-              <Image src="/products/tote-angel.jpg" alt="Tote bag VNG con ilustración de ángel a una línea" fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+              <Image src="/products/camiseta-angel-bicolor.jpg" alt="Camiseta y tote bag Ángel Bicolor de VNG" fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-top" />
             </div>
             <div className="absolute -bottom-6 -left-4 hidden w-40 overflow-hidden rounded-2xl border-4 border-cream-50 shadow-xl sm:block lg:w-48">
               <div className="relative aspect-[4/5]">
-                <Image src="/products/colgante-trebol.jpg" alt="Colgante trébol VNG" fill sizes="200px" className="object-cover" />
+                <Image src="/products/colgante-pez.jpg" alt="Colgante Pez VNG" fill sizes="200px" className="object-cover" />
               </div>
             </div>
           </div>
@@ -99,20 +100,20 @@ export default async function HomePage() {
               <h2 className="h-display mt-3 text-4xl md:text-5xl">Explora</h2>
             </div>
           </Reveal>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {categories.map((c, i) => {
               const img = c.image_url || CATEGORY_FALLBACK[c.slug];
               return (
                 <Reveal key={c.id} delay={i * 100}>
-                  <Link href={`/tienda?categoria=${c.slug}`} className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-cream-200">
-                    {img && <Image src={img} alt={c.name} fill sizes="(min-width:640px) 33vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />}
+                  <Link href={`/tienda?categoria=${c.slug}`} className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-cream-200">
+                    {img && <Image src={img} alt={c.name} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105" />}
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/0 to-ink/0" />
-                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-cream-50">
+                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-cream-50 sm:p-6">
                       <div>
-                        <h3 className="font-serif text-3xl">{c.name}</h3>
-                        {c.description && <p className="mt-1 text-sm text-cream-100/90">{c.description}</p>}
+                        <h3 className="font-serif text-2xl sm:text-3xl">{c.name}</h3>
+                        {c.description && <p className="mt-1 hidden text-sm text-cream-100/90 sm:block">{c.description}</p>}
                       </div>
-                      <span className="rounded-full bg-cream-50/20 p-2.5 backdrop-blur transition group-hover:bg-cream-50 group-hover:text-espresso">
+                      <span className="hidden rounded-full bg-cream-50/20 p-2.5 backdrop-blur sm:inline-flex transition group-hover:bg-cream-50 group-hover:text-espresso">
                         <ArrowRight />
                       </span>
                     </div>
@@ -164,6 +165,27 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* Nuestra historia */}
+      <section className="container-x mt-24 md:mt-32">
+        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+          <Reveal className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-cream-200 md:aspect-square">
+            <Image src="/products/lookbook-angel-bicolor.jpg" alt="Camiseta y tote bag Ángel Bicolor puestas" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+          </Reveal>
+          <Reveal delay={120}>
+            <p className="eyebrow">Nuestra historia</p>
+            <h2 className="h-display mt-3 text-4xl md:text-5xl">Madre e hijos. Una idea sencilla, llena de significado.</h2>
+            <p className="mt-6 text-[15px] leading-relaxed text-espresso-700">
+              VNG Store nace para crear algo que pudiera acompañarnos y recordar aquello que realmente importa: un símbolo de conexión,
+              protección y libertad.
+            </p>
+            <p className="mt-4 font-serif text-2xl italic text-copper-600">A veces, un pequeño símbolo puede decirlo todo.</p>
+            <Link href="/historia" className="btn-outline mt-8">
+              Conoce la historia <ArrowRight />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
 
       {/* Newsletter */}
       <section className="container-x mt-24 md:mt-32">

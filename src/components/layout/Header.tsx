@@ -48,6 +48,12 @@ export function Header({ categories, loggedIn, isAdmin }: Props) {
     ...categories.map((c) => ({ href: `/tienda?categoria=${c.slug}`, label: c.name })),
     { href: "/tienda?orden=new", label: "Novedades" },
     { href: "/tienda?ofertas=1", label: "Ofertas" },
+    { href: "/historia", label: "Nuestra historia" },
+  ];
+  const mainNav = [
+    { href: "/tienda", label: "Tienda" },
+    { href: "/tienda?orden=new", label: "Novedades" },
+    { href: "/historia", label: "Nuestra historia" },
   ];
 
   function submitSearch(e: React.FormEvent) {
@@ -67,13 +73,13 @@ export function Header({ categories, loggedIn, isAdmin }: Props) {
           scrolled ? "border-b border-espresso/10 bg-cream-50/85 backdrop-blur-xl" : "bg-cream-50"
         }`}
       >
-        <div className="container-x grid h-16 grid-cols-[1fr_auto_1fr] items-center sm:h-20">
+        <div className="container-x grid h-[68px] grid-cols-[1fr_auto_1fr] items-center sm:h-20">
           <div className="flex items-center gap-1">
             <button className="btn-ghost -ml-3 lg:hidden" onClick={() => setMenuOpen(true)} aria-label="Abrir menú">
               <MenuIcon />
             </button>
             <nav className="hidden items-center gap-7 lg:flex" aria-label="Principal">
-              {nav.slice(0, 5).map((item) => (
+              {mainNav.map((item) => (
                 <Link key={item.href} href={item.href} className="link-underline text-[13px] tracking-wide text-espresso">
                   {item.label}
                 </Link>
@@ -105,6 +111,19 @@ export function Header({ categories, loggedIn, isAdmin }: Props) {
             </button>
           </div>
         </div>
+
+        {categories.length > 0 && (
+          <nav className="hidden justify-center gap-9 border-t border-espresso/5 py-2.5 lg:flex" aria-label="Categorías">
+            {categories.map((c) => (
+              <Link key={c.slug} href={`/tienda?categoria=${c.slug}`} className="link-underline text-[12px] uppercase tracking-[0.2em] text-espresso-500 hover:text-espresso">
+                {c.name}
+              </Link>
+            ))}
+            <Link href="/tienda?ofertas=1" className="link-underline text-[12px] uppercase tracking-[0.2em] text-copper-600">
+              Ofertas
+            </Link>
+          </nav>
+        )}
 
         {searchOpen && (
           <div className="border-t border-espresso/10 bg-cream-50 animate-fade-in">

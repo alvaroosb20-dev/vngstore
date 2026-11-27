@@ -34,6 +34,8 @@ export interface Product {
   id: string;
   slug: string;
   name: string;
+  /** Descripción breve que aparece bajo el título */
+  summary: string;
   description: string;
   details: string;
   category_id: string | null;

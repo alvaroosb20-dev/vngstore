@@ -140,11 +140,15 @@ export function ProductForm({ product, categories }: { product?: Product; catego
             </div>
           </div>
           <div>
-            <label className="label" htmlFor="description">Descripción</label>
+            <label className="label" htmlFor="summary">Descripción breve (bajo el título)</label>
+            <input id="summary" name="summary" defaultValue={product?.summary} maxLength={300} className="input" />
+          </div>
+          <div>
+            <label className="label" htmlFor="description">Descripción completa</label>
             <textarea id="description" name="description" rows={5} defaultValue={product?.description} maxLength={5000} className="input" />
           </div>
           <div>
-            <label className="label" htmlFor="details">Detalles (separa cada punto con «·»)</label>
+            <label className="label" htmlFor="details">Características (separa cada punto con «·»)</label>
             <textarea id="details" name="details" rows={2} defaultValue={product?.details} maxLength={2000} className="input" placeholder="100% algodón · Lavar a 30 °C · Hecho en España" />
           </div>
         </section>

@@ -56,6 +56,7 @@ const productSchema = z.object({
   id: z.string().uuid().optional(),
   name: z.string().trim().min(2, "El nombre es obligatorio").max(120),
   slug: z.string().trim().max(80).optional(),
+  summary: z.string().trim().max(300).default(""),
   description: z.string().trim().max(5000).default(""),
   details: z.string().trim().max(2000).default(""),
   category_id: z.string().uuid().nullable(),
@@ -81,6 +82,7 @@ export async function saveProduct(_: ActionState, formData: FormData): Promise<A
     id: formData.get("id") || undefined,
     name: formData.get("name"),
     slug: formData.get("slug") || undefined,
+    summary: formData.get("summary") ?? "",
     description: formData.get("description") ?? "",
     details: formData.get("details") ?? "",
     category_id: formData.get("category_id") || null,
@@ -116,6 +118,7 @@ export async function saveProduct(_: ActionState, formData: FormData): Promise<A
   const row = {
     name: d.name,
     slug,
+    summary: d.summary,
     description: d.description,
     details: d.details,
     category_id: d.category_id,

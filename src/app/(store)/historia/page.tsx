@@ -1,0 +1,80 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { Reveal } from "@/components/Reveal";
+import { ArrowRight } from "@/components/icons";
+import { lookbook } from "@/lib/catalog-data";
+import { site } from "@/lib/config";
+
+export const metadata: Metadata = {
+  title: "Nuestra historia",
+  description: "VNG Store nace de una idea sencilla —madre e hijos— pero llena de significado. Conoce la historia de la marca y su lookbook.",
+  alternates: { canonical: "/historia" },
+};
+
+export default function HistoriaPage() {
+  return (
+    <>
+      <section className="container-x pt-12 md:pt-20">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow animate-fade-up">La historia de VNG Store</p>
+          <h1 className="h-display mt-4 text-4xl leading-tight animate-fade-up [animation-delay:120ms] md:text-6xl">
+            Una idea sencilla, <em className="font-normal text-copper-600">llena de significado</em>
+          </h1>
+        </div>
+
+        <div className="mt-14 grid items-start gap-10 md:grid-cols-[1fr_1.1fr] md:gap-16">
+          <Reveal className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-cream-200">
+            <Image src="/products/conjunto-angel-bicolor.jpg" alt="Camiseta y tote bag Ángel Bicolor de VNG" fill priority sizes="(min-width:768px) 45vw, 100vw" className="object-cover" />
+          </Reveal>
+          <Reveal delay={120} className="space-y-6 text-[17px] leading-relaxed text-espresso-700 md:pt-8">
+            <p>
+              VNG Store nace de una idea sencilla <span className="text-espresso">(madre e hijos)</span> pero llena de significado: crear algo que
+              pudiera acompañarnos y recordar aquello que realmente importa.
+            </p>
+            <p className="font-serif text-3xl leading-snug text-espresso">Un símbolo de conexión, protección y libertad.</p>
+            <p>Una pieza creada desde el cariño y que representa esos vínculos que permanecen, incluso cuando la vida cambia.</p>
+            <p>Porque hay cosas que no necesitan grandes palabras.</p>
+            <p className="font-serif text-2xl italic text-copper-600">A veces, un pequeño símbolo puede decirlo todo.</p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link href="/tienda" className="btn-primary">
+                Ver la colección <ArrowRight />
+              </Link>
+              {site.social.instagram && (
+                <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" className="btn-outline">
+                  Síguenos en Instagram
+                </a>
+              )}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="container-x mt-24 md:mt-32">
+        <Reveal className="mb-10 text-center">
+          <p className="eyebrow">Lookbook</p>
+          <h2 className="h-display mt-3 text-4xl md:text-5xl">VNG en el día a día</h2>
+        </Reveal>
+        <div className="columns-2 gap-3 sm:gap-4 md:columns-3">
+          {lookbook.map((l, i) => (
+            <Reveal key={l.file} delay={(i % 3) * 80} className="mb-3 break-inside-avoid sm:mb-4">
+              <Link href={`/producto/${l.product}`} className="group relative block overflow-hidden rounded-2xl bg-cream-200">
+                <Image
+                  src={`/products/${l.file}`}
+                  alt={l.alt}
+                  width={800}
+                  height={1100}
+                  sizes="(min-width:768px) 33vw, 50vw"
+                  className="h-auto w-full transition duration-700 group-hover:scale-[1.03]"
+                />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/60 to-transparent p-3 text-xs text-cream-50 opacity-100 sm:p-4 sm:text-sm md:opacity-0 md:transition md:group-hover:opacity-100">
+                  {l.alt} →
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}

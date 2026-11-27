@@ -29,8 +29,8 @@ Tienda online de VNG Store: Next.js 15 + TypeScript + Tailwind CSS + Supabase (b
 
 ### 1. Supabase
 1. Crea un proyecto nuevo en [supabase.com](https://supabase.com) (región Europa).
-2. **SQL Editor** → pega y ejecuta `supabase/migrations/0001_schema.sql`.
-3. Después pega y ejecuta `supabase/seed.sql` (crea categorías y los 3 productos en **borrador**).
+2. **SQL Editor** → pega y ejecuta, en este orden, `supabase/migrations/0001_schema.sql` y `supabase/migrations/0002_product_summary.sql`.
+3. Después pega y ejecuta `supabase/seed.sql` (crea las 4 categorías y los 9 productos en **borrador**, con sus fotos y variantes).
 4. **Authentication → URL Configuration**:
    - Site URL: `https://TU-DOMINIO`
    - Redirect URLs: `https://TU-DOMINIO/auth/callback`

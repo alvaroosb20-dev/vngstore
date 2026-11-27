@@ -53,7 +53,7 @@ export async function getProducts(f: CatalogFilters = {}, limit = 60): Promise<P
 
   if (f.q) {
     const term = f.q.replace(/[%_,()]/g, " ").trim();
-    if (term) query = query.or(`name.ilike.%${term}%,description.ilike.%${term}%`);
+    if (term) query = query.or(`name.ilike.%${term}%,summary.ilike.%${term}%,description.ilike.%${term}%`);
   }
   if (f.category) {
     const { data: cat } = await supabase.from("categories").select("id").eq("slug", f.category).maybeSingle();
@@ -89,7 +89,7 @@ export async function getProducts(f: CatalogFilters = {}, limit = 60): Promise<P
 }
 
 export async function getFeatured(limit = 8) {
-  if (isPreview()) return demoProducts.slice(0, limit);
+  if (isPreview()) return demoProducts.filter((p) => p.featured).slice(0, limit);
   const supabase = await createClient();
   const { data } = await supabase
     .from("products")
@@ -102,7 +102,7 @@ export async function getFeatured(limit = 8) {
 }
 
 export async function getNewArrivals(limit = 8) {
-  if (isPreview()) return demoProducts.slice(0, limit);
+  if (isPreview()) return demoProducts.filter((p) => p.is_new).slice(0, limit);
   const supabase = await createClient();
   const { data } = await supabase
     .from("products")
@@ -127,7 +127,11 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
 }
 
 export async function getRelated(p: Product, limit = 4) {
-  if (isPreview()) return demoProducts.filter((x) => x.id !== p.id).slice(0, limit);
+  if (isPreview()) {
+    const same = demoProducts.filter((x) => x.id !== p.id && x.category_id === p.category_id);
+    const rest = demoProducts.filter((x) => x.id !== p.id && x.category_id !== p.category_id);
+    return [...same, ...rest].slice(0, limit);
+  }
   if (!p.category_id) return [];
   const supabase = await createClient();
   const { data } = await supabase

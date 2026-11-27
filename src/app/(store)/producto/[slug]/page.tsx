@@ -21,9 +21,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const img = p.product_images?.[0]?.url;
   return {
     title: p.name,
-    description: p.description.slice(0, 160),
+    description: (p.summary || p.description).slice(0, 160),
     alternates: { canonical: `/producto/${p.slug}` },
-    openGraph: { title: p.name, description: p.description.slice(0, 160), images: img ? [img] : undefined },
+    openGraph: { title: p.name, description: (p.summary || p.description).slice(0, 160), images: img ? [img] : undefined },
   };
 }
 
@@ -102,17 +102,25 @@ export default async function ProductPage({ params }: { params: Params }) {
               <Stars value={Number(product.rating_avg)} count={product.rating_count} />
             </a>
           )}
-          <p className="mt-6 text-[15px] leading-relaxed text-espresso-700">{product.description}</p>
+          <p className="mt-5 text-[15px] leading-relaxed text-espresso-700">{product.summary || product.description}</p>
 
           <div className="mt-8">
             <AddToCart product={product} />
           </div>
 
           <div className="mt-10 divide-y divide-espresso/10 border-y border-espresso/10">
+            {product.summary && product.description && (
+              <details className="group py-5" open>
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between text-sm font-medium text-espresso">
+                  Descripción <span className="transition group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-2 text-sm leading-relaxed text-espresso-700">{product.description}</p>
+              </details>
+            )}
             {product.details && (
               <details className="group py-5" open>
-                <summary className="flex cursor-pointer list-none justify-between text-sm font-medium text-espresso">
-                  Detalles <span className="transition group-open:rotate-45">+</span>
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between text-sm font-medium text-espresso">
+                  Características <span className="transition group-open:rotate-45">+</span>
                 </summary>
                 <ul className="mt-3 space-y-1.5 text-sm text-espresso-700">
                   {product.details.split("·").map((d) => d.trim()).filter(Boolean).map((d) => (
@@ -122,7 +130,7 @@ export default async function ProductPage({ params }: { params: Params }) {
               </details>
             )}
             <details className="group py-5">
-              <summary className="flex cursor-pointer list-none justify-between text-sm font-medium text-espresso">
+              <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between text-sm font-medium text-espresso">
                 Envíos y devoluciones <span className="transition group-open:rotate-45">+</span>
               </summary>
               <div className="mt-3 space-y-2 text-sm text-espresso-700">

@@ -6,9 +6,9 @@
 export const site = {
   name: "VNG Store",
   shortName: "VNG",
-  tagline: "Trazo fino. Piezas para siempre.",
+  tagline: "A veces, un pequeño símbolo puede decirlo todo.",
   description:
-    "VNG Store: camisetas, tote bags y joyería de diseño minimalista. Envíos a toda España.",
+    "VNG Store: camisetas, tote bags, pendientes y colgantes con significado. Un símbolo de conexión, protección y libertad. Envíos a toda España.",
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
@@ -25,7 +25,7 @@ export const site = {
   },
 
   social: {
-    instagram: "", // p. ej. "https://instagram.com/vngstore"
+    instagram: "https://www.instagram.com/vngstore75/",
   },
 
   /** Plazo de desistimiento legal en días (mínimo 14 en la UE) */
