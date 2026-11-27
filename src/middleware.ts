@@ -1,6 +1,11 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { effectiveMode, isAlwaysAllowedPath } from "@/lib/store-mode-shared";
+import { effectiveMode, hasAuthCookie, isAlwaysAllowedPath } from "@/lib/store-mode-shared";
+
+type ModeRow = Parameters<typeof effectiveMode>[0];
+// Caché breve del modo de la tienda para no consultar la base de datos en cada clic.
+let modeCache: { at: number; row: ModeRow | null } | null = null;
+const MODE_TTL_MS = 10_000;
 
 type CookieToSet = { name: string; value: string; options: CookieOptions };
 
@@ -29,10 +34,10 @@ export async function middleware(request: NextRequest) {
     },
   );
 
-  // Refresca la sesión en cada petición
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Refresca la sesión solo si hay cookie de sesión (los visitantes anónimos no hacen esta llamada)
+  const user = hasAuthCookie(request.cookies.getAll().map((c: { name: string }) => c.name))
+    ? (await supabase.auth.getUser()).data.user
+    : null;
 
   const path = request.nextUrl.pathname;
   const needsLogin =
@@ -64,17 +69,17 @@ export async function middleware(request: NextRequest) {
   // Modo inauguración / mantenimiento: los clientes ven la pantalla de espera (misma URL).
   // Los administradores siguen viendo la tienda para poder prepararla.
   if (!isAlwaysAllowedPath(path)) {
-    const { data: settings } = await supabase
-      .from("settings")
-      .select("store_mode, launch_at, launch_auto_open")
-      .eq("id", 1)
-      .maybeSingle();
-    if (settings && effectiveMode(settings as Parameters<typeof effectiveMode>[0]) !== "open" && !(await checkAdmin())) {
+    if (!modeCache || Date.now() - modeCache.at > MODE_TTL_MS) {
+      const { data } = await supabase.from("settings").select("store_mode, launch_at, launch_auto_open").eq("id", 1).maybeSingle();
+      modeCache = { at: Date.now(), row: (data as ModeRow | null) ?? null };
+    }
+    const settings = modeCache.row;
+    if (settings && effectiveMode(settings) !== "open" && !(await checkAdmin())) {
       const url = request.nextUrl.clone();
       url.pathname = "/espera";
       url.search = "";
       const rewrite = NextResponse.rewrite(url, { request });
-      response.cookies.getAll().forEach((c) => rewrite.cookies.set(c));
+      for (const c of response.cookies.getAll()) rewrite.cookies.set(c);
       rewrite.headers.set("Cache-Control", "no-store");
       rewrite.headers.set("X-Robots-Tag", "noindex");
       return rewrite;

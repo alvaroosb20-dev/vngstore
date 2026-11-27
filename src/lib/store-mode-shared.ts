@@ -50,3 +50,8 @@ export const MODE_LABEL: Record<StoreMode, string> = {
   launch: "Inauguración",
   maintenance: "Mantenimiento",
 };
+
+/** ¿Hay cookie de sesión de Supabase? Si no la hay, no hace falta preguntar al servidor de cuentas. */
+export function hasAuthCookie(names: string[]) {
+  return names.some((n) => n.startsWith("sb-") && n.includes("-auth-token"));
+}

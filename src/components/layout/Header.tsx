@@ -40,7 +40,11 @@ export function Header({ categories, loggedIn, isAdmin }: Props) {
   }, [searchOpen]);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [menuOpen]);
 
   const nav = [
@@ -145,31 +149,41 @@ export function Header({ categories, loggedIn, isAdmin }: Props) {
       </header>
 
       {menuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menú">
           <div className="absolute inset-0 bg-ink/40 animate-fade-in" onClick={() => setMenuOpen(false)} />
-          <div className="absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col bg-cream-50 p-6 shadow-2xl animate-fade-up">
-            <div className="flex items-center justify-between">
-              <Logo size="sm" />
+          <div className="absolute inset-y-0 left-0 flex h-[100dvh] w-[86%] max-w-sm flex-col bg-cream-50 shadow-2xl animate-fade-in">
+            <div className="flex shrink-0 items-center justify-between border-b border-espresso/10 px-6 py-4">
+              <div onClick={() => setMenuOpen(false)}>
+                <Logo size="sm" />
+              </div>
               <button className="btn-ghost -mr-3" onClick={() => setMenuOpen(false)} aria-label="Cerrar menú">
                 <CloseIcon />
               </button>
             </div>
-            <nav className="mt-10 flex flex-col gap-1" aria-label="Móvil">
-              {nav.map((item) => (
-                <Link key={item.href} href={item.href} className="border-b border-espresso/10 py-4 font-serif text-2xl text-espresso">
-                  {item.label}
+            {/* Zona con scroll propio: se puede deslizar aunque el menú no quepa en pantalla */}
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] [-webkit-overflow-scrolling:touch]">
+              <nav className="flex flex-col pt-2" aria-label="Móvil">
+                {nav.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="border-b border-espresso/10 py-3.5 font-serif text-[1.6rem] leading-tight text-espresso active:text-copper-600"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+              <div className="flex flex-col gap-3 pt-8">
+                <Link href={loggedIn ? "/cuenta" : "/cuenta/login"} onClick={() => setMenuOpen(false)} className="btn-outline">
+                  <UserIcon /> {loggedIn ? "Mi cuenta" : "Iniciar sesión"}
                 </Link>
-              ))}
-            </nav>
-            <div className="mt-auto flex flex-col gap-3 pt-8">
-              <Link href={loggedIn ? "/cuenta" : "/cuenta/login"} className="btn-outline">
-                <UserIcon /> {loggedIn ? "Mi cuenta" : "Iniciar sesión"}
-              </Link>
-              {isAdmin && (
-                <Link href="/admin" className="btn-primary">
-                  Panel de administración
-                </Link>
-              )}
+                {isAdmin && (
+                  <Link href="/admin" onClick={() => setMenuOpen(false)} className="btn-primary">
+                    Panel de administración
+                  </Link>
+                )}
+              </div>
             </div>
           </div>
         </div>

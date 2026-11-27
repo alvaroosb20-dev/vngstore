@@ -26,7 +26,7 @@ export function CartDrawer() {
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Carrito">
       <div className="absolute inset-0 bg-ink/40 animate-fade-in" onClick={closeDrawer} />
-      <aside className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-cream-50 shadow-2xl animate-slide-in">
+      <aside className="absolute inset-y-0 right-0 flex h-[100dvh] w-full max-w-md flex-col bg-cream-50 shadow-2xl animate-slide-in">
         <div className="flex items-center justify-between border-b border-espresso/10 px-6 py-5">
           <h2 className="font-serif text-2xl text-espresso">
             Tu cesta <span className="text-base text-espresso-300">({count})</span>
@@ -46,7 +46,7 @@ export function CartDrawer() {
           </div>
         ) : (
           <>
-            <ul className="flex-1 divide-y divide-espresso/10 overflow-y-auto px-6">
+            <ul className="min-h-0 flex-1 divide-y divide-espresso/10 overflow-y-auto overscroll-contain px-6 [-webkit-overflow-scrolling:touch]">
               {lines.map((l) => (
                 <li key={l.variantId} className="flex gap-4 py-5">
                   <Link href={`/producto/${l.slug}`} onClick={closeDrawer} className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-cream-200">
@@ -83,7 +83,7 @@ export function CartDrawer() {
                 </li>
               ))}
             </ul>
-            <div className="border-t border-espresso/10 px-6 py-6">
+            <div className="shrink-0 border-t border-espresso/10 px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
               <div className="flex justify-between text-sm">
                 <span className="text-espresso-500">Subtotal</span>
                 <span className="font-medium text-espresso">{formatPrice(subtotalCents)}</span>

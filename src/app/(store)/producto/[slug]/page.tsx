@@ -10,7 +10,8 @@ import { ReturnIcon, ShieldIcon, TruckIcon } from "@/components/icons";
 import { getProductBySlug, getProductReviews, getRelated, totalStock } from "@/lib/catalog";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/format";
-import { isPreview, site } from "@/lib/config";
+import { site } from "@/lib/config";
+import { getCurrentUser } from "@/lib/auth";
 import { silverCare } from "@/lib/catalog-data";
 
 type Params = Promise<{ slug: string }>;
@@ -37,8 +38,8 @@ export default async function ProductPage({ params }: { params: Params }) {
 
   // ¿Puede el usuario valorar? (ha comprado y aún no ha valorado)
   let canReview = false;
-  const supabase = isPreview() ? null : await createClient();
-  const user = supabase ? (await supabase.auth.getUser()).data.user : null;
+  const user = await getCurrentUser();
+  const supabase = user ? await createClient() : null;
   if (supabase && user) {
     const [{ data: bought }, { data: existing }] = await Promise.all([
       supabase

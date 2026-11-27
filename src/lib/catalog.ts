@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import type { Category, Product, Review } from "@/lib/types";
 import { isPreview } from "@/lib/config";
@@ -21,12 +22,12 @@ export function isPurchasable(p: Product) {
   return p.status === "active" && p.price_cents > 0 && totalStock(p) > 0;
 }
 
-export async function getCategories(): Promise<Category[]> {
+export const getCategories = cache(async (): Promise<Category[]> => {
   if (isPreview()) return demoCategories;
   const supabase = await createClient();
   const { data } = await supabase.from("categories").select("*").order("position");
   return (data ?? []) as Category[];
-}
+});
 
 export interface CatalogFilters {
   q?: string;
@@ -119,12 +120,12 @@ export async function getOnSale(limit = 8) {
   return products;
 }
 
-export async function getProductBySlug(slug: string): Promise<Product | null> {
+export const getProductBySlug = cache(async (slug: string): Promise<Product | null> => {
   if (isPreview()) return demoProducts.find((p) => p.slug === slug) ?? null;
   const supabase = await createClient();
   const { data } = await supabase.from("products").select(PRODUCT_FIELDS).eq("slug", slug).eq("status", "active").maybeSingle();
   return data ? sortChildren(data as Product) : null;
-}
+});
 
 export async function getRelated(p: Product, limit = 4) {
   if (isPreview()) {

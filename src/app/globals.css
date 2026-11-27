@@ -80,16 +80,19 @@
 }
 
 /* Revelado al hacer scroll */
-.reveal {
+/* El contenido llega visible del servidor; solo lo que está fuera de pantalla se oculta para animarlo al hacer scroll. */
+.reveal.reveal-pending {
   opacity: 0;
   transform: translateY(18px);
-  transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
 }
-.reveal.is-visible {
+.reveal.reveal-armed {
+  transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.reveal-pending.is-visible {
   opacity: 1;
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal.reveal-pending { opacity: 1; transform: none; transition: none; }
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
