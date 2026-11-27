@@ -17,7 +17,7 @@ const CATEGORY_FALLBACK: Record<string, string> = {
   camisetas: "/products/camiseta-angel-bicolor.jpg",
   bolsos: "/products/tote-angel-bicolor.jpg",
   pendientes: "/products/pendientes-infinito-puestos.jpg",
-  colgantes: "/products/colgante-pez-puesto.jpg",
+  colgantes: "/products/colgantes-coleccion-mano.jpg",
 };
 
 export default async function HomePage() {

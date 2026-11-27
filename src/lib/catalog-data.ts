@@ -41,20 +41,30 @@ const TEE_SIZES = ["XS", "S", "M", "L", "XL"];
 
 export const seedProducts: SeedProduct[] = [
   {
-    slug: "camiseta-angel-bicolor",
-    name: "Camiseta Ángel Bicolor",
+    slug: "camiseta-angel-cobre",
+    name: "Camiseta Ángel Cobre",
     category: "camisetas",
-    summary: "El ángel VNG a una sola línea, con la silueta en negro y el ala en cobre.",
+    summary: "El ángel VNG a una sola línea en tono cobre: con la silueta en negro o todo en cobre.",
     description:
-      "Camiseta en color crudo con la ilustración del ángel VNG dibujada a una sola línea: la silueta en negro y el ala en tono cobre. Un diseño sencillo y lleno de significado, con el logotipo VNG en la manga y la etiqueta de la marca en el cuello.",
-    details: ["Color crudo", "Ilustración frontal a una línea en dos tonos (negro y cobre)", "Logotipo VNG en la manga", "Etiqueta VNG en el cuello"],
+      "Camiseta en color crudo con la ilustración del ángel VNG dibujada a una sola línea en tono cobre. Elige entre dos estampados: la silueta en negro con el ala en cobre, o el ángel completo en cobre. Logotipo VNG en la manga y etiqueta de la marca en el cuello.",
+    details: [
+      "Color crudo",
+      "Ilustración frontal a una línea",
+      "Dos estampados: negro y cobre, o todo cobre",
+      "Logotipo VNG en la manga",
+      "Etiqueta VNG Store en el cuello",
+    ],
     featured: true,
     isNew: true,
     images: [
-      { file: "camiseta-angel-bicolor.jpg", alt: "Camiseta Ángel Bicolor VNG puesta, vista frontal" },
-      { file: "conjunto-angel-bicolor.jpg", alt: "Camiseta Ángel Bicolor en percha junto a la tote bag a juego" },
+      { file: "camiseta-angel-bicolor.jpg", alt: "Camiseta Ángel Cobre con silueta negra y ala cobre, puesta" },
+      { file: "camiseta-angel-cobre-colores.jpg", alt: "Los dos estampados de la Camiseta Ángel Cobre: todo cobre y negro con cobre" },
+      { file: "conjunto-angel-bicolor.jpg", alt: "Camiseta Ángel Cobre en percha junto a la tote bag a juego" },
     ],
-    variants: TEE_SIZES.map((s) => ({ size: s, color: "Crudo", sku: `VNG-CAM-ANGB-${s}` })),
+    variants: [
+      ...TEE_SIZES.map((s) => ({ size: s, color: "Negro y cobre", sku: `VNG-CAM-ANGC-NC-${s}` })),
+      ...TEE_SIZES.map((s) => ({ size: s, color: "Cobre", sku: `VNG-CAM-ANGC-C-${s}` })),
+    ],
   },
   {
     slug: "camiseta-angel",
@@ -68,6 +78,7 @@ export const seedProducts: SeedProduct[] = [
     isNew: false,
     images: [
       { file: "camiseta-angel-frontal.jpg", alt: "Camiseta Ángel VNG, vista frontal" },
+      { file: "camiseta-angel-percha.jpg", alt: "Camiseta Ángel VNG en percha" },
       { file: "camiseta-angel-doblada.jpg", alt: "Camiseta Ángel VNG doblada, detalle de la manga" },
     ],
     variants: TEE_SIZES.map((s) => ({ size: s, color: "Crudo", sku: `VNG-CAM-ANG-${s}` })),
@@ -92,13 +103,28 @@ export const seedProducts: SeedProduct[] = [
     slug: "tote-angel",
     name: "Tote Bag Ángel",
     category: "bolsos",
-    summary: "Bolsa de tela natural con el ángel VNG en trazo negro.",
-    description: "Tote bag de tela en color natural con la ilustración del ángel VNG a una sola línea en trazo negro. Asas largas para llevarla al hombro.",
-    details: ["Color natural", "Ilustración a una línea en negro", "Asas largas para llevar al hombro"],
-    featured: false,
+    summary: "Bolsa de tela con el ángel VNG a una línea, en natural o en marrón.",
+    description:
+      "Tote bag de tela con la ilustración del ángel VNG a una sola línea y el nombre VNG en la esquina inferior. Disponible en color natural con trazo negro o en marrón con trazo cobre. Asas largas para llevarla al hombro y etiqueta VNG colgante.",
+    details: [
+      "Dos colores: natural con trazo negro o marrón con trazo cobre",
+      "Ilustración a una línea",
+      "VNG impreso en la esquina inferior",
+      "Etiqueta VNG colgante",
+      "Asas largas para llevar al hombro",
+    ],
+    featured: true,
     isNew: false,
-    images: [{ file: "tote-angel.jpg", alt: "Tote bag Ángel VNG" }],
-    variants: [{ size: "Única", color: "Natural", sku: "VNG-TOTE-ANG" }],
+    images: [
+      { file: "tote-angel.jpg", alt: "Tote bag Ángel VNG en color natural" },
+      { file: "tote-angel-colores.jpg", alt: "Tote bag Ángel en marrón con trazo cobre y en natural con trazo negro" },
+      { file: "tote-angel-colgada.jpg", alt: "Tote bag Ángel VNG colgada" },
+      { file: "tote-angel-detalle.jpg", alt: "Detalle de la tote bag Ángel con la etiqueta VNG" },
+    ],
+    variants: [
+      { size: "Única", color: "Natural", sku: "VNG-TOTE-ANG" },
+      { size: "Única", color: "Marrón", sku: "VNG-TOTE-ANG-MAR" },
+    ],
   },
   {
     slug: "pendientes-infinito-corazon",
@@ -180,23 +206,87 @@ export const seedProducts: SeedProduct[] = [
     slug: "colgante-trebol",
     name: "Colgante Trébol",
     category: "colgantes",
-    summary: "Trébol de cuatro hojas con corazones calados y circonita brillante.",
+    summary: "Trébol de cuatro hojas en Plata de Ley 925, con corazones calados y circonita central.",
     description:
-      "Colgante en forma de trébol de cuatro hojas, con cada hoja dibujada como un corazón calado y una circonita brillante engastada en el centro. Incluye la plaquita grabada VNG.",
-    details: ["Altura del colgante: 2,0 cm", "Circonita brillante engastada", "Plaquita VNG de 5 × 8 mm"],
-    featured: false,
+      "Colgante en Plata de Ley 925 con forma de trébol de cuatro hojas: cada hoja es un corazón calado y en el centro brilla una circonita engastada. Acabado pulido espejo. Incluye la plaquita grabada VNG en la cadena.",
+    details: [
+      "Plata de Ley 925 (Sterling Silver)",
+      "Acabado pulido espejo",
+      "Circonita brillante engastada en el centro",
+      "Altura: 2,0 cm",
+      "Ancho total: 2,0 cm",
+      "Plaquita VNG de 5 × 8 mm",
+    ],
+    featured: true,
     isNew: false,
-    images: [{ file: "colgante-trebol.jpg", alt: "Colgante Trébol VNG con circonita" }],
-    variants: [{ size: "Única", color: "Plateado", sku: "VNG-COL-TREBOL" }],
+    images: [
+      { file: "colgante-trebol-mano.jpg", alt: "Colgante Trébol VNG de plata en la mano" },
+      { file: "colgante-trebol-ficha.jpg", alt: "Ficha técnica del Colgante Trébol con medidas" },
+    ],
+    variants: [{ size: "Única", color: "Plata", sku: "VNG-COL-TREBOL" }],
+  },
+  {
+    slug: "colgante-menina",
+    name: "Colgante Menina",
+    category: "colgantes",
+    summary: "Una menina calada en Plata de Ley 925, con una flor de circonita.",
+    description:
+      "Colgante en Plata de Ley 925 con la silueta calada de una menina, que sostiene una pequeña flor con circonita brillante engastada. Acabado pulido espejo. Incluye la plaquita grabada VNG en la cadena.",
+    details: [
+      "Plata de Ley 925 (Sterling Silver)",
+      "Acabado pulido espejo",
+      "Circonita brillante engastada en la flor",
+      "Altura: 2,5 cm",
+      "Ancho de base: 1,8 cm",
+      "Plaquita VNG de 5 × 8 mm",
+    ],
+    featured: true,
+    isNew: true,
+    images: [
+      { file: "colgante-menina.jpg", alt: "Colgante Menina VNG de plata" },
+      { file: "colgante-menina-detalle.jpg", alt: "Colgante Menina VNG sobre terciopelo oscuro" },
+      { file: "colgante-menina-ficha.jpg", alt: "Ficha técnica del Colgante Menina con medidas" },
+    ],
+    variants: [{ size: "Única", color: "Plata", sku: "VNG-COL-MENINA" }],
+  },
+  {
+    slug: "colgante-angel",
+    name: "Colgante Ángel",
+    category: "colgantes",
+    summary: "El ángel VNG a una sola línea, convertido en joya de Plata de Ley 925.",
+    description:
+      "El símbolo de la marca hecho colgante: el ángel VNG dibujado a una sola línea, calado en Plata de Ley 925. Una pieza de protección para llevar cerca. Incluye la plaquita grabada VNG en la cadena.",
+    details: ["Plata de Ley 925 (Sterling Silver)", "Medidas: 2,5 × 1,6 cm", "Plaquita grabada VNG en la cadena"],
+    featured: true,
+    isNew: true,
+    images: [
+      { file: "colgante-angel.jpg", alt: "Colgante Ángel VNG de plata en su caja" },
+      { file: "colgante-angel-puesto.jpg", alt: "Colgante Ángel VNG puesto" },
+    ],
+    variants: [{ size: "Única", color: "Plata", sku: "VNG-COL-ANGEL" }],
   },
 ];
 
 /** Fotografías de ambiente para la historia de la marca y el lookbook (cada una enlaza a su producto). */
 export const lookbook: { file: string; alt: string; product: string }[] = [
-  { file: "lookbook-angel-bicolor.jpg", alt: "Camiseta y tote bag Ángel Bicolor puestas", product: "camiseta-angel-bicolor" },
+  { file: "colgantes-coleccion-mano.jpg", alt: "Colgantes Menina, Ángel y Trébol", product: "colgante-angel" },
+  { file: "lookbook-angel-bicolor.jpg", alt: "Camiseta y tote bag Ángel Bicolor puestas", product: "camiseta-angel-cobre" },
   { file: "colgante-pez-puesto.jpg", alt: "Colgante Pez puesto", product: "colgante-pez" },
   { file: "pendientes-infinito-puestos.jpg", alt: "Pendientes Infinito Corazón puestos", product: "pendientes-infinito-corazon" },
   { file: "tote-angel-bicolor-puesta.jpg", alt: "Tote bag Ángel Bicolor al hombro", product: "tote-angel-bicolor" },
   { file: "pendientes-lila-puestos.jpg", alt: "Pendientes Cabujón Lila puestos", product: "pendientes-cabujon-lila" },
   { file: "pendientes-mariquita-puestos.jpg", alt: "Pendientes Mariquita puestos", product: "pendientes-mariquita" },
+  { file: "colgante-angel-puesto.jpg", alt: "Colgante Ángel puesto", product: "colgante-angel" },
+  { file: "colgantes-coleccion-medidas.jpg", alt: "Colgantes Menina, Ángel y Trébol con sus medidas", product: "colgante-menina" },
 ];
+
+/** Cuidados de la plata (de la tarjeta que acompaña a las joyas VNG) */
+export const silverCare = [
+  "Evita el contacto con productos químicos (perfumes, cremas).",
+  "Quítate las joyas para dormir, hacer deporte o bañarte.",
+  "Límpialas suavemente con un paño específico para plata.",
+  "Guárdalas individualmente en un lugar seco y sin luz.",
+];
+
+/** Valores de la marca (tarjeta Plata de Ley 925) */
+export const brandValues = ["Diseños propios", "Esencia / Identidad", "Ligereza / Elegancia", "Regalo con significado"];

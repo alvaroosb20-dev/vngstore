@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { ArrowRight } from "@/components/icons";
-import { lookbook } from "@/lib/catalog-data";
+import { brandValues, lookbook, silverCare } from "@/lib/catalog-data";
 import { site } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -46,6 +46,34 @@ export default function HistoriaPage() {
                 </a>
               )}
             </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="mt-24 bg-cream-100 py-20 md:mt-32 md:py-28">
+        <div className="container-x grid items-center gap-10 md:grid-cols-2 md:gap-16">
+          <Reveal className="relative aspect-[1179/1302] overflow-hidden rounded-[28px] bg-cream-200">
+            <Image src="/products/cuidados-plata.jpg" alt="Tarjeta VNG Store: Plata de Ley 925 y cuidados de la plata" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+          </Reveal>
+          <Reveal delay={120}>
+            <p className="eyebrow">Nuestras joyas</p>
+            <h2 className="h-display mt-3 text-4xl md:text-5xl">Plata de Ley 925</h2>
+            <ul className="mt-8 grid grid-cols-2 gap-3">
+              {brandValues.map((v) => (
+                <li key={v} className="rounded-2xl border border-espresso/10 bg-white px-4 py-4 text-center text-sm text-espresso">
+                  {v}
+                </li>
+              ))}
+            </ul>
+            <h3 className="mt-10 font-serif text-2xl text-espresso">Cuidados de la plata</h3>
+            <ul className="mt-4 space-y-2 text-[15px] leading-relaxed text-espresso-700">
+              {silverCare.map((c) => (
+                <li key={c} className="flex gap-3">
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-copper" />
+                  {c}
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </section>

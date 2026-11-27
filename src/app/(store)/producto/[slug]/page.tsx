@@ -11,6 +11,7 @@ import { getProductBySlug, getProductReviews, getRelated, totalStock } from "@/l
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/format";
 import { isPreview, site } from "@/lib/config";
+import { silverCare } from "@/lib/catalog-data";
 
 type Params = Promise<{ slug: string }>;
 
@@ -125,6 +126,18 @@ export default async function ProductPage({ params }: { params: Params }) {
                 <ul className="mt-3 space-y-1.5 text-sm text-espresso-700">
                   {product.details.split("·").map((d) => d.trim()).filter(Boolean).map((d) => (
                     <li key={d}>— {d}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            {/plata de ley 925/i.test(product.details) && (
+              <details className="group py-5">
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between text-sm font-medium text-espresso">
+                  Cuidados de la plata <span className="transition group-open:rotate-45">+</span>
+                </summary>
+                <ul className="mt-3 space-y-1.5 text-sm text-espresso-700">
+                  {silverCare.map((c) => (
+                    <li key={c}>— {c}</li>
                   ))}
                 </ul>
               </details>
