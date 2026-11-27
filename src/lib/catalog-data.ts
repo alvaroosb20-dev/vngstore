@@ -256,12 +256,19 @@ export const seedProducts: SeedProduct[] = [
     summary: "El ángel VNG a una sola línea, convertido en joya de Plata de Ley 925.",
     description:
       "El símbolo de la marca hecho colgante: el ángel VNG dibujado a una sola línea, calado en Plata de Ley 925. Una pieza de protección para llevar cerca. Incluye la plaquita grabada VNG en la cadena.",
-    details: ["Plata de Ley 925 (Sterling Silver)", "Medidas: 2,5 × 1,6 cm", "Plaquita grabada VNG en la cadena"],
+    details: [
+      "Plata de Ley 925 (Sterling Silver)",
+      "Alto: 25 mm",
+      "Ancho: 16 mm",
+      "Grosor: 1,5 mm",
+      "Plaquita grabada VNG en la cadena",
+    ],
     featured: true,
     isNew: true,
     images: [
       { file: "colgante-angel.jpg", alt: "Colgante Ángel VNG de plata en su caja" },
       { file: "colgante-angel-puesto.jpg", alt: "Colgante Ángel VNG puesto" },
+      { file: "colgante-angel-ficha.jpg", alt: "Ficha técnica del Colgante Ángel con medidas" },
     ],
     variants: [{ size: "Única", color: "Plata", sku: "VNG-COL-ANGEL" }],
   },

@@ -34,35 +34,43 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero */}
+      {/* Portada: la historia de la marca es lo primero que se ve */}
       <section className="relative overflow-hidden">
         <div className="container-x grid items-center gap-10 pb-16 pt-8 md:grid-cols-2 md:gap-16 md:pb-24 md:pt-12">
-          <div className="order-2 md:order-1">
-            <p className="eyebrow animate-fade-up">Colección Ángel</p>
-            <h1 className="h-display mt-5 text-5xl leading-[1.02] animate-fade-up [animation-delay:120ms] sm:text-6xl lg:text-7xl">
-              Un solo trazo.
+          <div>
+            <p className="eyebrow animate-fade-up">Nuestra historia</p>
+            <h1 className="h-display mt-5 text-[2.6rem] leading-[1.05] animate-fade-up [animation-delay:120ms] sm:text-6xl lg:text-7xl">
+              Una idea sencilla,
               <br />
-              <em className="font-normal text-copper-600">Para siempre.</em>
+              <em className="font-normal text-copper-600">llena de significado.</em>
             </h1>
-            <p className="mt-6 max-w-md text-[15px] leading-relaxed text-espresso-500 animate-fade-up [animation-delay:240ms]">
-              Camisetas, tote bags y joyería con significado. Pequeños símbolos de conexión, protección y libertad, pensados para acompañarte cada día.
-            </p>
+            <div className="mt-6 max-w-md space-y-4 text-[16px] leading-relaxed text-espresso-700 animate-fade-up [animation-delay:240ms]">
+              <p>
+                VNG Store nace de una idea sencilla <span className="text-espresso">(madre e hijos)</span>: crear algo que pudiera
+                acompañarnos y recordar aquello que realmente importa.
+              </p>
+              <p>
+                Un símbolo de conexión, protección y libertad. Una pieza creada desde el cariño y que representa esos vínculos que
+                permanecen, incluso cuando la vida cambia.
+              </p>
+              <p className="font-serif text-2xl italic text-copper-600">A veces, un pequeño símbolo puede decirlo todo.</p>
+            </div>
             <div className="mt-9 flex flex-wrap gap-3 animate-fade-up [animation-delay:360ms]">
               <Link href="/tienda" className="btn-primary">
                 Descubrir la colección <ArrowRight />
               </Link>
-              <Link href="/tienda?orden=new" className="btn-outline">
-                Novedades
+              <Link href="/historia" className="btn-outline">
+                Conoce la historia
               </Link>
             </div>
           </div>
-          <div className="relative order-1 md:order-2">
+          <div className="relative">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-cream-200 animate-fade-in">
-              <Image src="/products/camiseta-angel-bicolor.jpg" alt="Camiseta y tote bag Ángel Bicolor de VNG" fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-top" />
+              <Image src="/products/camiseta-angel-bicolor.jpg" alt="Camiseta y tote bag con el ángel VNG" fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-top" />
             </div>
             <div className="absolute -bottom-6 -left-4 hidden w-40 overflow-hidden rounded-2xl border-4 border-cream-50 shadow-xl sm:block lg:w-48">
               <div className="relative aspect-[4/5]">
-                <Image src="/products/colgante-pez.jpg" alt="Colgante Pez VNG" fill sizes="200px" className="object-cover" />
+                <Image src="/products/colgante-angel.jpg" alt="Colgante Ángel VNG" fill sizes="200px" className="object-cover" />
               </div>
             </div>
           </div>
@@ -165,27 +173,6 @@ export default async function HomePage() {
           </div>
         </section>
       )}
-
-      {/* Nuestra historia */}
-      <section className="container-x mt-24 md:mt-32">
-        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
-          <Reveal className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-cream-200 md:aspect-square">
-            <Image src="/products/lookbook-angel-bicolor.jpg" alt="Camiseta y tote bag Ángel Bicolor puestas" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
-          </Reveal>
-          <Reveal delay={120}>
-            <p className="eyebrow">Nuestra historia</p>
-            <h2 className="h-display mt-3 text-4xl md:text-5xl">Madre e hijos. Una idea sencilla, llena de significado.</h2>
-            <p className="mt-6 text-[15px] leading-relaxed text-espresso-700">
-              VNG Store nace para crear algo que pudiera acompañarnos y recordar aquello que realmente importa: un símbolo de conexión,
-              protección y libertad.
-            </p>
-            <p className="mt-4 font-serif text-2xl italic text-copper-600">A veces, un pequeño símbolo puede decirlo todo.</p>
-            <Link href="/historia" className="btn-outline mt-8">
-              Conoce la historia <ArrowRight />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
 
       {/* Newsletter */}
       <section className="container-x mt-24 md:mt-32">

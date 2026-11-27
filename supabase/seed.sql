@@ -278,7 +278,7 @@ with p as (
     'Colgante Ángel',
     'El ángel VNG a una sola línea, convertido en joya de Plata de Ley 925.',
     'El símbolo de la marca hecho colgante: el ángel VNG dibujado a una sola línea, calado en Plata de Ley 925. Una pieza de protección para llevar cerca. Incluye la plaquita grabada VNG en la cadena.',
-    'Plata de Ley 925 (Sterling Silver) · Medidas: 2,5 × 1,6 cm · Plaquita grabada VNG en la cadena',
+    'Plata de Ley 925 (Sterling Silver) · Alto: 25 mm · Ancho: 16 mm · Grosor: 1,5 mm · Plaquita grabada VNG en la cadena',
     (select id from public.categories where slug = 'colgantes'),
     0, 'draft', true, true
   ) returning id
@@ -286,7 +286,9 @@ with p as (
 insert into public.product_images (product_id, url, alt, position)
 select id, '/products/colgante-angel.jpg', 'Colgante Ángel VNG de plata en su caja', 0 from p
 union all
-select id, '/products/colgante-angel-puesto.jpg', 'Colgante Ángel VNG puesto', 1 from p;
+select id, '/products/colgante-angel-puesto.jpg', 'Colgante Ángel VNG puesto', 1 from p
+union all
+select id, '/products/colgante-angel-ficha.jpg', 'Ficha técnica del Colgante Ángel con medidas', 2 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
