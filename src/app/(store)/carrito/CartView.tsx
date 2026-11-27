@@ -63,7 +63,6 @@ export function CartView({ cancelled }: { cancelled: boolean }) {
     } finally {
       if (id === reqId.current) setLoading(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 
   useEffect(() => {

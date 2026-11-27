@@ -79,7 +79,6 @@ export async function quoteCart(input: CartInput): Promise<Quote> {
   for (const i of input.items) qty.set(i.variantId, (qty.get(i.variantId) ?? 0) + i.quantity);
 
   for (const [variantId, quantity] of qty) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const v = (variants ?? []).find((x: any) => x.id === variantId) as any;
     if (!v || v.products.status !== "active") {
       errors.push("Un producto de tu carrito ya no está disponible y se ha retirado.");

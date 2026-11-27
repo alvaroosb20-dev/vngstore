@@ -63,7 +63,10 @@ export function Footer() {
       <div className="border-t border-espresso/10">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-6 text-xs text-espresso-500 sm:flex-row">
           <p>© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</p>
-          <p>Pagos seguros con Stripe · Tarjeta, Apple Pay y Google Pay</p>
+          <div className="flex items-center gap-4">
+            <p>Pagos seguros con Stripe · Tarjeta, Apple Pay y Google Pay</p>
+            <Link href="/admin" className="underline underline-offset-2 hover:text-espresso">Administración</Link>
+          </div>
         </div>
       </div>
     </footer>

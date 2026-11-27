@@ -90,18 +90,18 @@ export function Header({ categories, loggedIn, isAdmin }: Props) {
           <Logo />
 
           <div className="flex items-center justify-end gap-0.5">
-            <button className="btn-ghost" onClick={() => setSearchOpen((v) => !v)} aria-label="Buscar productos">
+            <button className="btn-ghost px-2 sm:px-3" onClick={() => setSearchOpen((v) => !v)} aria-label="Buscar productos">
               <SearchIcon />
             </button>
             <Link href={loggedIn ? "/cuenta" : "/cuenta/login"} className="btn-ghost hidden sm:inline-flex" aria-label="Mi cuenta">
               <UserIcon />
             </Link>
             {isAdmin && (
-              <Link href="/admin" className="btn-ghost hidden text-xs uppercase tracking-wider sm:inline-flex">
+              <Link href="/admin" className="mx-0.5 inline-flex items-center rounded-full bg-espresso px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-cream-50 sm:px-3 sm:text-xs">
                 Admin
               </Link>
             )}
-            <button className="btn-ghost relative -mr-3" onClick={openDrawer} aria-label={`Carrito, ${count} artículos`}>
+            <button className="btn-ghost relative -mr-2 px-2 sm:-mr-3 sm:px-3" onClick={openDrawer} aria-label={`Carrito, ${count} artículos`}>
               <BagIcon />
               {ready && count > 0 && (
                 <span className="absolute right-1.5 top-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-copper px-1 text-[10px] font-semibold text-white animate-fade-in">

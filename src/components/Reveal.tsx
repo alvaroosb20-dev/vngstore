@@ -24,7 +24,6 @@ export function Reveal({ children, className = "", delay = 0, as: Tag = "div" }:
   }, []);
 
   return (
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     <Tag ref={ref as any} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>
       {children}
     </Tag>

@@ -110,7 +110,6 @@ export default async function AdminDashboard() {
           <div className="card p-5">
             <p className="text-sm font-medium text-espresso">Stock bajo (≤ 3)</p>
             <ul className="mt-3 divide-y divide-espresso/10 text-sm">
-              {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
               {(lowStock ?? []).map((v: any) => (
                 <li key={v.id} className="flex justify-between py-2">
                   <Link href={`/admin/productos/${v.products.id}`} className="hover:underline">{v.products.name} <span className="text-espresso-500">{variantLabel(v)}</span></Link>
