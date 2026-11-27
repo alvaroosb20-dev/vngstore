@@ -11,7 +11,7 @@ export const metadata = { title: "Resumen" };
 const PAID: OrderStatus[] = ["paid", "processing", "shipped", "delivered"];
 
 export default async function AdminDashboard() {
-  await requireAdmin();
+  const profile = await requireAdmin();
   const db = createAdminClient();
   const since = new Date(Date.now() - 30 * 86400000);
   since.setHours(0, 0, 0, 0);
@@ -49,7 +49,21 @@ export default async function AdminDashboard() {
 
   return (
     <>
-      <PageHeader title="Resumen" subtitle="Ventas confirmadas por Stripe (pedidos pagados, en preparación, enviados y entregados)." />
+      <PageHeader title={`Hola${profile.full_name ? `, ${profile.full_name.split(" ")[0]}` : ""}`} subtitle="Resumen de ventas confirmadas por Stripe." />
+
+      <div className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {[
+          { href: "/admin/productos/nuevo", label: "Nuevo producto", sub: "Fotos, precio y stock" },
+          { href: "/admin/productos", label: "Precios y stock", sub: "Edición rápida" },
+          { href: "/admin/ofertas", label: "Rebajas", sub: "Descuentos en bloque" },
+          { href: "/admin/cupones", label: "Cupones", sub: "Códigos promocionales" },
+        ].map((a) => (
+          <Link key={a.href} href={a.href} className="card p-4 transition hover:border-espresso/40">
+            <p className="text-sm font-medium text-espresso">{a.label}</p>
+            <p className="mt-0.5 text-xs text-espresso-500">{a.sub}</p>
+          </Link>
+        ))}
+      </div>
 
       {(drafts ?? 0) > 0 && (
         <Link href="/admin/productos" className="mb-6 block rounded-2xl bg-copper-100 p-4 text-sm text-copper-600">

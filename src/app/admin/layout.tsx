@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { signOut } from "@/app/actions/auth";
@@ -17,9 +18,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="min-h-screen bg-cream-100 lg:grid lg:grid-cols-[240px_1fr]">
       <aside className="border-b border-espresso/10 bg-cream-50 lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between px-5 py-5 lg:block">
-          <Link href="/admin" className="block">
-            <span className="font-serif text-2xl font-semibold text-espresso">VNG</span>
-            <span className="ml-2 text-[10px] uppercase tracking-widest2 text-copper">Admin</span>
+          <Link href="/admin" className="flex items-center gap-3">
+            <Image src="/brand/logo.png" alt="VNG Store" width={74} height={35} className="h-[35px] w-auto" priority />
+            <span className="rounded-full bg-copper-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-copper-600">Admin</span>
           </Link>
           <Link href="/" className="text-xs text-espresso-500 underline lg:mt-2 lg:inline-block">Ver tienda ↗</Link>
         </div>

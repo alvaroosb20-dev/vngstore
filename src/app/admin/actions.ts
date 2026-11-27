@@ -7,6 +7,7 @@ import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/server";
 import { parseEurosToCents, slugify } from "@/lib/format";
+import { applyOffer, removeOffer } from "@/lib/discount";
 
 // ⚠️ Cada función exportada aquí es un endpoint público: TODAS empiezan por requireAdmin().
 
@@ -366,4 +367,74 @@ export async function deleteCategory(formData: FormData) {
   const id = z.string().uuid().parse(formData.get("id"));
   await createAdminClient().from("categories").delete().eq("id", id);
   revalidateStore();
+}
+
+// ---------------------------------------------------------------------------
+// Edición rápida desde la lista de productos
+// ---------------------------------------------------------------------------
+export async function quickUpdateProduct(_: ActionState, formData: FormData): Promise<ActionState> {
+  await requireAdmin();
+  const id = z.string().uuid().safeParse(formData.get("id"));
+  const status = z.enum(["draft", "active", "archived"]).safeParse(formData.get("status"));
+  const price = parseEurosToCents(String(formData.get("price") ?? ""));
+  if (!id.success || !status.success) return { ok: false, message: "Datos no válidos" };
+  if (price == null) return { ok: false, message: "Precio no válido" };
+  if (status.data === "active" && price <= 0) return { ok: false, message: "Pon un precio para publicar" };
+
+  const db = createAdminClient();
+  const { data: current } = await db.from("products").select("compare_at_cents").eq("id", id.data).single();
+  // Si el nuevo precio ya no es menor que el anterior, la oferta deja de tener sentido
+  const compareAt = current?.compare_at_cents && current.compare_at_cents > price ? current.compare_at_cents : null;
+  const { error } = await db.from("products").update({ price_cents: price, status: status.data, compare_at_cents: compareAt }).eq("id", id.data);
+  if (error) return { ok: false, message: "No se ha podido guardar" };
+  revalidateStore();
+  return { ok: true, message: "Guardado" };
+}
+
+// ---------------------------------------------------------------------------
+// Rebajas: descuento a todo el catálogo o a una categoría
+// ---------------------------------------------------------------------------
+export async function applyBulkDiscount(_: ActionState, formData: FormData): Promise<ActionState> {
+  await requireAdmin();
+  const parsed = z
+    .object({
+      percent: z.coerce.number().int("El descuento debe ser un número entero").min(1, "Mínimo 1%").max(90, "Máximo 90%"),
+      scope: z.union([z.literal("all"), z.string().uuid()]),
+    })
+    .safeParse({ percent: formData.get("percent"), scope: formData.get("scope") });
+  if (!parsed.success) return { ok: false, message: parsed.error.issues[0].message };
+
+  const db = createAdminClient();
+  let q = db.from("products").select("id, price_cents, compare_at_cents").gt("price_cents", 0).neq("status", "archived");
+  if (parsed.data.scope !== "all") q = q.eq("category_id", parsed.data.scope);
+  const { data, error } = await q;
+  if (error) return { ok: false, message: "No se han podido leer los productos" };
+
+  const items = (data ?? []) as { id: string; price_cents: number; compare_at_cents: number | null }[];
+  for (const p of items) {
+    const r = applyOffer(p.price_cents, p.compare_at_cents, parsed.data.percent);
+    await db.from("products").update({ price_cents: r.price, compare_at_cents: r.compareAt }).eq("id", p.id);
+  }
+  revalidateStore();
+  revalidatePath("/admin/ofertas");
+  if (items.length === 0) return { ok: false, message: "No hay productos con precio en esa selección" };
+  return { ok: true, message: `Descuento del ${parsed.data.percent}% aplicado a ${items.length} producto(s)` };
+}
+
+export async function removeBulkDiscount(_: ActionState, formData: FormData): Promise<ActionState> {
+  await requireAdmin();
+  const scope = z.union([z.literal("all"), z.string().uuid()]).safeParse(formData.get("scope"));
+  if (!scope.success) return { ok: false, message: "Selección no válida" };
+  const db = createAdminClient();
+  let q = db.from("products").select("id, price_cents, compare_at_cents").not("compare_at_cents", "is", null);
+  if (scope.data !== "all") q = q.eq("category_id", scope.data);
+  const { data } = await q;
+  const items = (data ?? []) as { id: string; price_cents: number; compare_at_cents: number | null }[];
+  for (const p of items) {
+    const r = removeOffer(p.price_cents, p.compare_at_cents);
+    await db.from("products").update({ price_cents: r.price, compare_at_cents: null }).eq("id", p.id);
+  }
+  revalidateStore();
+  revalidatePath("/admin/ofertas");
+  return { ok: true, message: items.length ? `Oferta quitada en ${items.length} producto(s)` : "No había productos en oferta" };
 }
