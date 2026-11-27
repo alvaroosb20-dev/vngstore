@@ -29,7 +29,7 @@ Tienda online de VNG Store: Next.js 15 + TypeScript + Tailwind CSS + Supabase (b
 
 ### 1. Supabase
 1. Crea un proyecto nuevo en [supabase.com](https://supabase.com) (región Europa).
-2. **SQL Editor** → pega y ejecuta, en este orden, `supabase/migrations/0001_schema.sql` y `supabase/migrations/0002_product_summary.sql`.
+2. **SQL Editor** → pega y ejecuta, en orden, los archivos de `supabase/migrations/` (0001 a 0004).
 3. Después pega y ejecuta `supabase/seed.sql` (crea las 4 categorías y los 11 productos en **borrador**, con sus fotos y variantes).
 4. **Authentication → URL Configuration**:
    - Site URL: `https://TU-DOMINIO`
@@ -61,11 +61,13 @@ Tienda online de VNG Store: Next.js 15 + TypeScript + Tailwind CSS + Supabase (b
 3. **Deploy**.
 
 ### 4. Hazte administrador
-Regístrate en la tienda (`/cuenta/registro`), confirma el email y ejecuta en el SQL Editor de Supabase:
+Añade tu email a la lista de administradores (SQL Editor de Supabase). Funciona antes o después de registrarte:
 
 ```sql
-update public.profiles set role = 'admin' where email = 'TU-EMAIL';
+insert into public.admin_emails (email) values ('tu-email@ejemplo.com');
 ```
+
+Después regístrate en `/cuenta/registro` con ese email y confirma el correo.
 
 Entra en `/admin`.
 

@@ -89,7 +89,7 @@ export const seedProducts: SeedProduct[] = [
     category: "bolsos",
     summary: "Bolsa de tela natural con el ángel VNG en negro y cobre.",
     description:
-      "Tote bag de tela en color natural con la ilustración del ángel VNG a una sola línea: silueta en negro y ala en tono cobre. Asas largas para llevarla al hombro. Combina con la Camiseta Ángel Bicolor.",
+      "Tote bag de tela en color natural con la ilustración del ángel VNG a una sola línea: silueta en negro y ala en tono cobre. Asas largas para llevarla al hombro. Combina con la Camiseta Ángel Cobre.",
     details: ["Color natural", "Ilustración a una línea en dos tonos (negro y cobre)", "Asas largas para llevar al hombro"],
     featured: true,
     isNew: true,
