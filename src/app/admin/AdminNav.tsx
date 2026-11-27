@@ -13,11 +13,13 @@ const I = {
   customers: <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5" /><path d="M16 4.5a3.5 3.5 0 0 1 0 7M19 15c1.5.8 2.4 2.5 2.8 5" /></>,
   reviews: <path d="m12 3 2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8L12 3Z" />,
   newsletter: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
+  mode: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
   settings: <><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1" /></>,
 };
 
 const items: { href: string; label: string; icon: keyof typeof I }[] = [
   { href: "/admin", label: "Resumen", icon: "home" },
+  { href: "/admin/modo", label: "Modo tienda", icon: "mode" },
   { href: "/admin/pedidos", label: "Pedidos", icon: "orders" },
   { href: "/admin/productos", label: "Productos", icon: "products" },
   { href: "/admin/ofertas", label: "Ofertas", icon: "offers" },

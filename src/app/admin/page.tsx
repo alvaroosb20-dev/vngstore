@@ -5,6 +5,8 @@ import { formatDate, formatPrice, variantLabel } from "@/lib/format";
 import { OrderStatusBadge } from "@/components/OrderStatusBadge";
 import { rows, type OrderStatus } from "@/lib/types";
 import { PageHeader, Stat, td, th } from "./ui";
+import { getStoreModeSettings } from "@/lib/store-mode";
+import { effectiveMode, MODE_LABEL } from "@/lib/store-mode-shared";
 
 export const metadata = { title: "Resumen" };
 
@@ -12,6 +14,7 @@ const PAID: OrderStatus[] = ["paid", "processing", "shipped", "delivered"];
 
 export default async function AdminDashboard() {
   const profile = await requireAdmin();
+  const storeMode = effectiveMode(await getStoreModeSettings());
   const db = createAdminClient();
   const since = new Date(Date.now() - 30 * 86400000);
   since.setHours(0, 0, 0, 0);
@@ -50,6 +53,19 @@ export default async function AdminDashboard() {
   return (
     <>
       <PageHeader title={`Hola${profile.full_name ? `, ${profile.full_name.split(" ")[0]}` : ""}`} subtitle="Resumen de ventas confirmadas por Stripe." />
+
+      <Link
+        href="/admin/modo"
+        className={`mb-4 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm ${
+          storeMode === "open" ? "bg-emerald-50 text-emerald-800" : storeMode === "launch" ? "bg-copper-100 text-copper-600" : "bg-rose-50 text-rose-800"
+        }`}
+      >
+        <span>
+          Tienda: <strong>{MODE_LABEL[storeMode]}</strong>
+          {storeMode !== "open" && " · los clientes ven la pantalla de espera"}
+        </span>
+        <span className="underline underline-offset-2">Cambiar</span>
+      </Link>
 
       <div className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {[

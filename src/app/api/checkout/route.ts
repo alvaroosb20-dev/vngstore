@@ -4,6 +4,8 @@ import { cartInputSchema, quoteCart } from "@/lib/pricing";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
 import { stripe } from "@/lib/stripe";
 import { isPreview, paymentsEnabled, site } from "@/lib/config";
+import { getStoreModeSettings } from "@/lib/store-mode";
+import { effectiveMode } from "@/lib/store-mode-shared";
 
 export async function POST(req: Request) {
   if (isPreview() || !paymentsEnabled()) {
@@ -29,6 +31,12 @@ export async function POST(req: Request) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+
+  // Con la tienda cerrada (inauguración/mantenimiento) solo el admin puede hacer pedidos de prueba
+  if (effectiveMode(await getStoreModeSettings()) !== "open") {
+    const { data: profile } = user ? await supabase.from("profiles").select("role").eq("id", user.id).single() : { data: null };
+    if (profile?.role !== "admin") return NextResponse.json({ error: "La tienda todavía no está abierta." }, { status: 503 });
+  }
 
   const db = createAdminClient();
 

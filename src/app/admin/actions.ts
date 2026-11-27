@@ -438,3 +438,48 @@ export async function removeBulkDiscount(_: ActionState, formData: FormData): Pr
   revalidatePath("/admin/ofertas");
   return { ok: true, message: items.length ? `Oferta quitada en ${items.length} producto(s)` : "No había productos en oferta" };
 }
+
+// ---------------------------------------------------------------------------
+// Modo de la tienda: abierta, inauguración o mantenimiento
+// ---------------------------------------------------------------------------
+export async function saveStoreMode(_: ActionState, formData: FormData): Promise<ActionState> {
+  await requireAdmin();
+  const parsed = z
+    .object({
+      store_mode: z.enum(["open", "launch", "maintenance"]),
+      launch_at: z.string().datetime({ offset: true }).nullable(),
+      launch_auto_open: z.boolean(),
+      launch_title: z.string().trim().min(2, "Escribe un título para la inauguración").max(80),
+      launch_message: z.string().trim().max(600),
+      maintenance_title: z.string().trim().min(2, "Escribe un título para el mantenimiento").max(80),
+      maintenance_message: z.string().trim().max(600),
+    })
+    .safeParse({
+      store_mode: formData.get("store_mode"),
+      launch_at: (formData.get("launch_at") as string) || null,
+      launch_auto_open: formData.get("launch_auto_open") === "on",
+      launch_title: formData.get("launch_title") ?? "",
+      launch_message: formData.get("launch_message") ?? "",
+      maintenance_title: formData.get("maintenance_title") ?? "",
+      maintenance_message: formData.get("maintenance_message") ?? "",
+    });
+  if (!parsed.success) return { ok: false, message: parsed.error.issues[0].message };
+  const d = parsed.data;
+  if (d.store_mode === "launch" && d.launch_auto_open && d.launch_at && new Date(d.launch_at).getTime() <= Date.now()) {
+    return { ok: false, message: "La fecha de apertura ya ha pasado: elige una fecha futura o desactiva la apertura automática." };
+  }
+
+  const { error } = await createAdminClient()
+    .from("settings")
+    .update({ ...d, updated_at: new Date().toISOString() })
+    .eq("id", 1);
+  if (error) return { ok: false, message: "No se ha podido guardar" };
+  revalidateStore();
+  const msg =
+    d.store_mode === "open"
+      ? "La tienda está abierta para todos."
+      : d.store_mode === "launch"
+        ? "Modo inauguración activado: los clientes ven la cuenta atrás."
+        : "Modo mantenimiento activado: los clientes ven «Volvemos enseguida».";
+  return { ok: true, message: msg };
+}

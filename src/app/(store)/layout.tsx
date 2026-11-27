@@ -5,14 +5,24 @@ import { CookieBanner } from "@/components/CookieBanner";
 import { getCategories } from "@/lib/catalog";
 import { getProfile } from "@/lib/auth";
 import { isPreview } from "@/lib/config";
+import Link from "next/link";
+import { getStoreModeSettings } from "@/lib/store-mode";
+import { effectiveMode, MODE_LABEL } from "@/lib/store-mode-shared";
 
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
-  const [categories, profile] = await Promise.all([getCategories(), getProfile()]);
+  const [categories, profile, modeSettings] = await Promise.all([getCategories(), getProfile(), getStoreModeSettings()]);
+  const mode = effectiveMode(modeSettings);
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-espresso focus:px-4 focus:py-2 focus:text-cream-50">
         Saltar al contenido
       </a>
+      {mode !== "open" && profile?.role === "admin" && (
+        <div className="bg-espresso px-4 py-2 text-center text-xs text-cream-50">
+          Tienda en modo <strong>{MODE_LABEL[mode]}</strong>: los clientes ven la pantalla de espera. Solo tú ves la tienda.{" "}
+          <Link href="/admin/modo" className="underline underline-offset-2">Cambiar</Link>
+        </div>
+      )}
       {isPreview() && (
         <div className="bg-copper px-4 py-2 text-center text-xs text-white">
           Vista previa · Catálogo de ejemplo sin base de datos. Aún no se pueden hacer pedidos.

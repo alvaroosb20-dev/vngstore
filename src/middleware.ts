@@ -1,5 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { effectiveMode, isAlwaysAllowedPath } from "@/lib/store-mode-shared";
 
 type CookieToSet = { name: string; value: string; options: CookieOptions };
 
@@ -44,14 +45,39 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // La comprobación de rol de administrador se hace también en el layout de /admin (servidor).
-  if (path.startsWith("/admin") && user) {
+  let isAdmin: boolean | null = null;
+  const checkAdmin = async () => {
+    if (isAdmin !== null) return isAdmin;
+    if (!user) return (isAdmin = false);
     const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).single();
-    if (profile?.role !== "admin") {
+    return (isAdmin = profile?.role === "admin");
+  };
+
+  // La comprobación de rol de administrador se hace también en el layout de /admin (servidor).
+  if (path.startsWith("/admin") && user && !(await checkAdmin())) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
+
+  // Modo inauguración / mantenimiento: los clientes ven la pantalla de espera (misma URL).
+  // Los administradores siguen viendo la tienda para poder prepararla.
+  if (!isAlwaysAllowedPath(path)) {
+    const { data: settings } = await supabase
+      .from("settings")
+      .select("store_mode, launch_at, launch_auto_open")
+      .eq("id", 1)
+      .maybeSingle();
+    if (settings && effectiveMode(settings as Parameters<typeof effectiveMode>[0]) !== "open" && !(await checkAdmin())) {
       const url = request.nextUrl.clone();
-      url.pathname = "/";
+      url.pathname = "/espera";
       url.search = "";
-      return NextResponse.redirect(url);
+      const rewrite = NextResponse.rewrite(url, { request });
+      response.cookies.getAll().forEach((c) => rewrite.cookies.set(c));
+      rewrite.headers.set("Cache-Control", "no-store");
+      rewrite.headers.set("X-Robots-Tag", "noindex");
+      return rewrite;
     }
   }
 
