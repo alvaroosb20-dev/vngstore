@@ -298,9 +298,11 @@ with p as (
   ) returning id
 )
 insert into public.product_images (product_id, url, alt, position)
-select id, '/products/colgante-pez.jpg', 'Colgante Pez VNG en tono oro rosa', 0 from p
+select id, '/products/colgante-pez-detalle.jpg', 'Colgante Pez VNG en tono oro rosa, detalle de la piedra engastada', 0 from p
 union all
-select id, '/products/colgante-pez-cuello.jpg', 'Colgante Pez VNG puesto, con la plaquita VNG en la cadena', 1 from p;
+select id, '/products/colgante-pez-cuello.jpg', 'Colgante Pez VNG puesto, con la plaquita VNG en la cadena', 1 from p
+union all
+select id, '/products/colgante-pez-diseno.jpg', 'Dibujo del diseño del Colgante Pez VNG', 2 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos

@@ -259,8 +259,9 @@ export const seedProducts: SeedProduct[] = [
     featured: true,
     isNew: true,
     images: [
-      { file: "colgante-pez.jpg", alt: "Colgante Pez VNG en tono oro rosa" },
+      { file: "colgante-pez-detalle.jpg", alt: "Colgante Pez VNG en tono oro rosa, detalle de la piedra engastada" },
       { file: "colgante-pez-cuello.jpg", alt: "Colgante Pez VNG puesto, con la plaquita VNG en la cadena" },
+      { file: "colgante-pez-diseno.jpg", alt: "Dibujo del diseño del Colgante Pez VNG" },
     ],
     variants: [{ size: "Única", color: "Oro rosa", sku: "VNG-COL-PEZ" }],
   },
