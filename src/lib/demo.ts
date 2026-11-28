@@ -36,7 +36,7 @@ export const demoProducts: Product[] = seedProducts.filter((p) => !p.draft).map(
     created_at: now,
     updated_at: now,
     categories: { id: cat.id, slug: cat.slug, name: cat.name },
-    product_images: p.images.map((img, j) => ({ id: uuid(3, (i + 1) * 100 + j), product_id: id, url: `/products/${img.file}`, alt: img.alt, storage_path: null, position: j })),
+    product_images: p.images.map((img, j) => ({ id: uuid(3, (i + 1) * 100 + j), product_id: id, url: `/products/${img.file}`, alt: img.alt, storage_path: null, position: j, color: img.color ?? null })),
     product_variants: p.variants.map((v, j) => ({
       id: uuid(4, (i + 1) * 100 + j),
       product_id: id,

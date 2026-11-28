@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/product/Gallery";
 import { AddToCart } from "@/components/product/AddToCart";
+import { ProductColorProvider } from "@/components/product/ColorContext";
 import { Stars } from "@/components/product/Stars";
 import { ReviewForm } from "@/components/product/ReviewForm";
 import { ProductGrid } from "@/components/product/ProductCard";
@@ -93,6 +94,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         <span className="text-espresso">{product.name}</span>
       </nav>
 
+      <ProductColorProvider initial={initialColor(product)}>
       <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <Gallery images={product.product_images ?? []} name={product.name} />
 
@@ -161,6 +163,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           </div>
         </div>
       </div>
+      </ProductColorProvider>
 
       <section id="valoraciones" className="mt-24 scroll-mt-28">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -208,4 +211,10 @@ export default async function ProductPage({ params }: { params: Params }) {
       )}
     </div>
   );
+}
+
+/** Color con el que se abre la ficha: el primero con stock (o el primero de la lista). */
+function initialColor(product: { product_variants?: { color: string | null; stock: number }[] | null }) {
+  const vs = product.product_variants ?? [];
+  return (vs.find((v) => v.stock > 0) ?? vs[0])?.color ?? null;
 }

@@ -17,6 +17,8 @@ export interface ProductImage {
   storage_path: string | null;
   alt: string;
   position: number;
+  /** Color de variante al que pertenece la foto (null = común a todos los colores) */
+  color?: string | null;
 }
 
 export interface ProductVariant {

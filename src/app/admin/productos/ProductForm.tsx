@@ -22,6 +22,8 @@ interface ImageRow {
   url: string;
   storage_path: string | null;
   alt: string;
+  /** Color de variante al que pertenece la foto ("" = todos) */
+  color: string;
 }
 
 let k = 0;
@@ -62,7 +64,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
       : [{ key: newKey(), size: "Única", color: "", sku: "", stock: "0", price: "" }],
   );
   const [images, setImages] = useState<ImageRow[]>(
-    (product?.product_images ?? []).map((i) => ({ url: i.url, storage_path: i.storage_path, alt: i.alt })),
+    (product?.product_images ?? []).map((i) => ({ url: i.url, storage_path: i.storage_path, alt: i.alt, color: i.color ?? "" })),
   );
   const [price, setPrice] = useState(centsToInput(product?.price_cents ?? 0));
   const [compareAt, setCompareAt] = useState(centsToInput(product?.compare_at_cents));
@@ -85,7 +87,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
         const { path, token, publicUrl } = await createImageUploadUrl(file.name, type);
         const { error } = await supabase.storage.from("product-images").uploadToSignedUrl(path, token, blob, { contentType: type });
         if (error) throw new Error(error.message);
-        setImages((prev) => [...prev, { url: publicUrl, storage_path: path, alt: "" }]);
+        setImages((prev) => [...prev, { url: publicUrl, storage_path: path, alt: "", color: "" }]);
       } catch (e) {
         setUploadError(e instanceof Error ? e.message : "Error al subir la imagen");
       } finally {
@@ -98,6 +100,8 @@ export function ProductForm({ product, categories }: { product?: Product; catego
   const priceCents = parseEurosToCents(price) ?? 0;
   const compareCents = parseEurosToCents(compareAt);
   const currentPct = discountPercent(priceCents, compareCents);
+  // Colores definidos en las variantes: cada foto puede asociarse a uno (la galería cambia al elegirlo).
+  const variantColors = Array.from(new Set(variants.map((v) => v.color.trim()).filter(Boolean)));
   const totalStock = variants.reduce((s, v) => s + Number(v.stock || 0), 0);
 
   function applyPct() {
@@ -188,7 +192,8 @@ export function ProductForm({ product, categories }: { product?: Product; catego
           </div>
           <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
             {images.map((img, i) => (
-              <div key={img.url} className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-cream-200">
+              <div key={img.url} className="flex flex-col gap-1.5">
+              <div className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-cream-200">
                 <Image src={img.url} alt="" fill sizes="150px" className="object-cover" />
                 {i === 0 ? (
                   <span className="absolute left-1.5 top-1.5 rounded-full bg-espresso px-2 py-0.5 text-[10px] font-medium uppercase text-white">Principal</span>
@@ -210,6 +215,22 @@ export function ProductForm({ product, categories }: { product?: Product; catego
                   <button type="button" onClick={() => moveImage(i, 1)} disabled={i === images.length - 1} className="flex-1 py-2 text-sm disabled:opacity-30" aria-label="Mover después">→</button>
                 </div>
               </div>
+              {variantColors.length > 1 && (
+                <select
+                  value={variantColors.includes(img.color) ? img.color : ""}
+                  onChange={(e) => setImages((p) => p.map((x, j) => (j === i ? { ...x, color: e.target.value } : x)))}
+                  className="w-full rounded-lg border border-espresso/15 bg-white px-1.5 py-1.5 text-[11px] text-espresso"
+                  aria-label="Color de esta foto"
+                >
+                  <option value="">Todos los colores</option>
+                  {variantColors.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              )}
+              </div>
             ))}
             {images.length < 12 && (
               <label className="flex aspect-[4/5] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-espresso/20 text-center text-xs text-espresso-500 hover:border-espresso/50">
@@ -220,6 +241,11 @@ export function ProductForm({ product, categories }: { product?: Product; catego
               </label>
             )}
           </div>
+          {variantColors.length > 1 && (
+            <p className="mt-3 text-xs text-espresso-500">
+              Debajo de cada foto elige a qué color pertenece: al seleccionar ese color en la tienda se mostrarán sus fotos. «Todos los colores» se ve siempre.
+            </p>
+          )}
           {uploadError && <p className="mt-3 text-sm text-rose-700">{uploadError}</p>}
         </section>
 

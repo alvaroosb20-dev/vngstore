@@ -14,6 +14,13 @@ const nextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "8mb" },
   },
+  // Productos unificados: los enlaces antiguos llevan a la ficha con selector de color.
+  async redirects() {
+    return [
+      { source: "/producto/camiseta-angel-cobre", destination: "/producto/camiseta-angel", permanent: true },
+      { source: "/producto/tote-angel-bicolor", destination: "/producto/tote-angel", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

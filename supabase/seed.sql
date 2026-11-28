@@ -1,8 +1,8 @@
 -- =====================================================================
 -- VNG Store — datos iniciales (generado desde src/lib/catalog-data.ts)
--- Crea las categorías y los 15 productos en estado BORRADOR, con precio 0 y stock 0.
+-- Crea las categorías y los 13 productos en estado BORRADOR, con precio 0 y stock 0.
 -- No se venden hasta que en /admin les pongas precio y stock y los marques como "Publicado".
--- Ejecutar DESPUÉS de las migraciones (0001 y 0002), en un proyecto vacío.
+-- Ejecutar DESPUÉS de las migraciones (0001 a 0006), en un proyecto vacío.
 -- =====================================================================
 
 insert into public.categories (slug, name, description, position) values
@@ -12,81 +12,39 @@ insert into public.categories (slug, name, description, position) values
   ('colgantes', 'Colgantes', 'Piezas que acompañan, con la plaquita VNG.', 4)
 on conflict (slug) do nothing;
 
--- Camiseta Ángel Cobre
-with p as (
-  insert into public.products (slug, name, summary, description, details, category_id, price_cents, status, featured, is_new)
-  values (
-    'camiseta-angel-cobre',
-    'Camiseta Ángel Cobre',
-    'El ángel VNG a una sola línea en tono cobre: con la silueta en negro o todo en cobre.',
-    'Camiseta en color crudo con la ilustración del ángel VNG dibujada a una sola línea en tono cobre. Elige entre dos estampados: la silueta en negro con el ala en cobre, o el ángel completo en cobre. Logotipo VNG en la manga y etiqueta de la marca en el cuello.',
-    'Color crudo · Ilustración frontal a una línea · Dos estampados: negro y cobre, o todo cobre · Logotipo VNG en la manga · Etiqueta VNG Store en el cuello',
-    (select id from public.categories where slug = 'camisetas'),
-    0, 'draft', true, true
-  ) returning id
-)
-insert into public.product_images (product_id, url, alt, position)
-select id, '/products/camiseta-angel-cobre-percha.jpg', 'Camiseta Ángel Cobre con el ángel todo en cobre, en percha', 0 from p
-union all
-select id, '/products/camiseta-angel-cobre-estampados.jpg', 'Los dos estampados de la Camiseta Ángel Cobre: todo cobre y negro con cobre', 1 from p
-union all
-select id, '/products/camiseta-angel-cobre-doblada.jpg', 'Camiseta Ángel Cobre doblada, detalle de la manga con VNG', 2 from p;
-
-insert into public.product_variants (product_id, size, color, sku, stock, position)
-select p.id, v.size, v.color, v.sku, 0, v.pos
-from public.products p
-cross join (values ('XS', 'Negro y cobre', 'VNG-CAM-ANGC-NC-XS', 0), ('S', 'Negro y cobre', 'VNG-CAM-ANGC-NC-S', 1), ('M', 'Negro y cobre', 'VNG-CAM-ANGC-NC-M', 2), ('L', 'Negro y cobre', 'VNG-CAM-ANGC-NC-L', 3), ('XL', 'Negro y cobre', 'VNG-CAM-ANGC-NC-XL', 4), ('XS', 'Cobre', 'VNG-CAM-ANGC-C-XS', 5), ('S', 'Cobre', 'VNG-CAM-ANGC-C-S', 6), ('M', 'Cobre', 'VNG-CAM-ANGC-C-M', 7), ('L', 'Cobre', 'VNG-CAM-ANGC-C-L', 8), ('XL', 'Cobre', 'VNG-CAM-ANGC-C-XL', 9)) as v(size, color, sku, pos)
-where p.slug = 'camiseta-angel-cobre';
-
 -- Camiseta Ángel
 with p as (
   insert into public.products (slug, name, summary, description, details, category_id, price_cents, status, featured, is_new)
   values (
     'camiseta-angel',
     'Camiseta Ángel',
-    'El ángel VNG a una sola línea, en trazo negro.',
-    'Camiseta en color crudo con la ilustración del ángel VNG dibujada a una sola línea en trazo negro. Logotipo VNG en la manga y etiqueta VNG Store en el cuello.',
-    'Color crudo · Ilustración frontal a una línea en negro · Logotipo VNG en la manga · Etiqueta VNG Store en el cuello',
+    'El ángel VNG a una sola línea, en tres estampados: negro, negro y cobre, o todo cobre.',
+    'Camiseta en color crudo con la ilustración del ángel VNG dibujada a una sola línea. Elige el estampado: el ángel en trazo negro, la silueta en negro con el ala en cobre, o el ángel completo en cobre. Logotipo VNG en la manga y etiqueta VNG Store en el cuello.',
+    'Color crudo · Ilustración frontal a una línea · Tres estampados: negro, negro y cobre, o todo cobre · Logotipo VNG en la manga · Etiqueta VNG Store en el cuello',
     (select id from public.categories where slug = 'camisetas'),
-    0, 'draft', false, false
-  ) returning id
-)
-insert into public.product_images (product_id, url, alt, position)
-select id, '/products/camiseta-angel-trazo-negro-frontal.jpg', 'Camiseta Ángel VNG con trazo negro, vista frontal', 0 from p
-union all
-select id, '/products/camiseta-angel-trazo-negro-percha.jpg', 'Camiseta Ángel VNG con trazo negro, en percha', 1 from p
-union all
-select id, '/products/camiseta-angel-trazo-negro-doblada.jpg', 'Camiseta Ángel VNG doblada, detalle de la manga con VNG', 2 from p;
-
-insert into public.product_variants (product_id, size, color, sku, stock, position)
-select p.id, v.size, v.color, v.sku, 0, v.pos
-from public.products p
-cross join (values ('XS', 'Crudo', 'VNG-CAM-ANG-XS', 0), ('S', 'Crudo', 'VNG-CAM-ANG-S', 1), ('M', 'Crudo', 'VNG-CAM-ANG-M', 2), ('L', 'Crudo', 'VNG-CAM-ANG-L', 3), ('XL', 'Crudo', 'VNG-CAM-ANG-XL', 4)) as v(size, color, sku, pos)
-where p.slug = 'camiseta-angel';
-
--- Tote Bag Ángel Bicolor
-with p as (
-  insert into public.products (slug, name, summary, description, details, category_id, price_cents, status, featured, is_new)
-  values (
-    'tote-angel-bicolor',
-    'Tote Bag Ángel Bicolor',
-    'Bolsa de tela natural con el ángel VNG en negro y cobre.',
-    'Tote bag de tela en color natural con la ilustración del ángel VNG a una sola línea: silueta en negro y ala en tono cobre. Asas largas para llevarla al hombro. Combina con la Camiseta Ángel Cobre.',
-    'Color natural · Ilustración a una línea en dos tonos (negro y cobre) · Asas largas para llevar al hombro',
-    (select id from public.categories where slug = 'bolsos'),
     0, 'draft', true, true
   ) returning id
 )
-insert into public.product_images (product_id, url, alt, position)
-select id, '/products/tote-angel-bicolor.jpg', 'Tote bag Ángel Bicolor VNG', 0 from p
+insert into public.product_images (product_id, url, alt, color, position)
+select id, '/products/camiseta-angel-trazo-negro-frontal.jpg', 'Camiseta Ángel VNG con el ángel en trazo negro, vista frontal', 'Negro', 0 from p
 union all
-select id, '/products/tote-angel-bicolor-puesta.jpg', 'Tote bag Ángel Bicolor VNG llevada al hombro', 1 from p;
+select id, '/products/camiseta-angel-cobre-percha.jpg', 'Camiseta Ángel VNG con el ángel todo en cobre, en percha', 'Cobre', 1 from p
+union all
+select id, '/products/camiseta-angel-negro-cobre.jpg', 'Camiseta Ángel VNG con la silueta en negro y el ala en cobre', 'Negro y cobre', 2 from p
+union all
+select id, '/products/camiseta-angel-trazo-negro-percha.jpg', 'Camiseta Ángel VNG con trazo negro, en percha', 'Negro', 3 from p
+union all
+select id, '/products/camiseta-angel-trazo-negro-doblada.jpg', 'Camiseta Ángel VNG con trazo negro doblada, detalle de la manga con VNG', 'Negro', 4 from p
+union all
+select id, '/products/camiseta-angel-cobre-doblada.jpg', 'Camiseta Ángel VNG en cobre doblada, detalle de la manga con VNG', 'Cobre', 5 from p
+union all
+select id, '/products/camiseta-angel-cobre-estampados.jpg', 'Los estampados todo cobre y negro con cobre de la Camiseta Ángel VNG', null, 6 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
 from public.products p
-cross join (values ('Única', 'Natural', 'VNG-TOTE-ANGB', 0)) as v(size, color, sku, pos)
-where p.slug = 'tote-angel-bicolor';
+cross join (values ('XS', 'Negro', 'VNG-CAM-ANG-XS', 0), ('S', 'Negro', 'VNG-CAM-ANG-S', 1), ('M', 'Negro', 'VNG-CAM-ANG-M', 2), ('L', 'Negro', 'VNG-CAM-ANG-L', 3), ('XL', 'Negro', 'VNG-CAM-ANG-XL', 4), ('XS', 'Negro y cobre', 'VNG-CAM-ANGC-NC-XS', 5), ('S', 'Negro y cobre', 'VNG-CAM-ANGC-NC-S', 6), ('M', 'Negro y cobre', 'VNG-CAM-ANGC-NC-M', 7), ('L', 'Negro y cobre', 'VNG-CAM-ANGC-NC-L', 8), ('XL', 'Negro y cobre', 'VNG-CAM-ANGC-NC-XL', 9), ('XS', 'Cobre', 'VNG-CAM-ANGC-C-XS', 10), ('S', 'Cobre', 'VNG-CAM-ANGC-C-S', 11), ('M', 'Cobre', 'VNG-CAM-ANGC-C-M', 12), ('L', 'Cobre', 'VNG-CAM-ANGC-C-L', 13), ('XL', 'Cobre', 'VNG-CAM-ANGC-C-XL', 14)) as v(size, color, sku, pos)
+where p.slug = 'camiseta-angel';
 
 -- Tote Bag Ángel
 with p as (
@@ -94,26 +52,32 @@ with p as (
   values (
     'tote-angel',
     'Tote Bag Ángel',
-    'Bolsa de tela con el ángel VNG a una línea, en natural o en marrón.',
-    'Tote bag de tela con la ilustración del ángel VNG a una sola línea y el nombre VNG en la esquina inferior. Disponible en color natural con trazo negro o en marrón con trazo cobre. Asas largas para llevarla al hombro y etiqueta VNG colgante.',
-    'Dos colores: natural con trazo negro o marrón con trazo cobre · Ilustración a una línea · VNG impreso en la esquina inferior · Etiqueta VNG colgante · Asas largas para llevar al hombro',
+    'Bolsa de tela con el ángel VNG a una sola línea: natural, marrón o bicolor.',
+    'Tote bag de tela con la ilustración del ángel VNG dibujada a una sola línea. Elige entre tres versiones: color natural con trazo negro, marrón con trazo cobre, o natural bicolor con la silueta en negro y el ala en cobre. Asas largas para llevarla al hombro.',
+    'Tres versiones: natural con trazo negro, marrón con trazo cobre, o bicolor (negro y cobre) · Ilustración a una línea · Asas largas para llevar al hombro · Natural y marrón: VNG impreso en la esquina inferior y etiqueta VNG colgante',
     (select id from public.categories where slug = 'bolsos'),
-    0, 'draft', true, false
+    0, 'draft', true, true
   ) returning id
 )
-insert into public.product_images (product_id, url, alt, position)
-select id, '/products/tote-angel-natural-colgada.jpg', 'Tote bag Ángel VNG en color natural, colgada', 0 from p
+insert into public.product_images (product_id, url, alt, color, position)
+select id, '/products/tote-angel-natural-colgada.jpg', 'Tote bag Ángel VNG en color natural con trazo negro', 'Natural', 0 from p
 union all
-select id, '/products/tote-angel-natural-marron.jpg', 'Tote bag Ángel en marrón con trazo cobre y en natural con trazo negro', 1 from p
+select id, '/products/tote-angel-marron.jpg', 'Tote bag Ángel VNG en marrón con trazo cobre', 'Marrón', 1 from p
 union all
-select id, '/products/tote-angel-natural-estudio.jpg', 'Tote bag Ángel VNG en color natural, vista frontal', 2 from p
+select id, '/products/tote-angel-bicolor.jpg', 'Tote bag Ángel VNG bicolor, silueta en negro y ala en cobre', 'Bicolor', 2 from p
 union all
-select id, '/products/tote-angel-natural-etiqueta.jpg', 'Detalle de la tote bag Ángel con la etiqueta VNG colgante', 3 from p;
+select id, '/products/tote-angel-natural-estudio.jpg', 'Tote bag Ángel VNG en color natural, vista frontal', 'Natural', 3 from p
+union all
+select id, '/products/tote-angel-natural-etiqueta.jpg', 'Detalle de la tote bag Ángel natural con la etiqueta VNG colgante', 'Natural', 4 from p
+union all
+select id, '/products/tote-angel-bicolor-puesta.jpg', 'Tote bag Ángel VNG bicolor llevada al hombro', 'Bicolor', 5 from p
+union all
+select id, '/products/tote-angel-natural-marron.jpg', 'Tote bag Ángel VNG en marrón y en natural', null, 6 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
 from public.products p
-cross join (values ('Única', 'Natural', 'VNG-TOTE-ANG', 0), ('Única', 'Marrón', 'VNG-TOTE-ANG-MAR', 1)) as v(size, color, sku, pos)
+cross join (values ('Única', 'Natural', 'VNG-TOTE-ANG', 0), ('Única', 'Marrón', 'VNG-TOTE-ANG-MAR', 1), ('Única', 'Bicolor', 'VNG-TOTE-ANGB', 2)) as v(size, color, sku, pos)
 where p.slug = 'tote-angel';
 
 -- Pendientes Infinito Corazón
@@ -129,12 +93,12 @@ with p as (
     0, 'draft', true, true
   ) returning id
 )
-insert into public.product_images (product_id, url, alt, position)
-select id, '/products/pendientes-infinito-producto.jpg', 'Pendientes Infinito Corazón de plata de ley 925, con el sello 925', 0 from p
+insert into public.product_images (product_id, url, alt, color, position)
+select id, '/products/pendientes-infinito-producto.jpg', 'Pendientes Infinito Corazón de plata de ley 925, con el sello 925', null, 0 from p
 union all
-select id, '/products/pendientes-infinito-puesto.jpg', 'Pendiente Infinito Corazón puesto', 1 from p
+select id, '/products/pendientes-infinito-puesto.jpg', 'Pendiente Infinito Corazón puesto', null, 1 from p
 union all
-select id, '/products/pendientes-infinito-puesto-detalle.jpg', 'Pendiente Infinito Corazón puesto, vista de cerca', 2 from p;
+select id, '/products/pendientes-infinito-puesto-detalle.jpg', 'Pendiente Infinito Corazón puesto, vista de cerca', null, 2 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -155,12 +119,12 @@ with p as (
     0, 'draft', true, true
   ) returning id
 )
-insert into public.product_images (product_id, url, alt, position)
-select id, '/products/pendientes-lila.jpg', 'Pendientes Cabujón Lila en su caja', 0 from p
+insert into public.product_images (product_id, url, alt, color, position)
+select id, '/products/pendientes-lila.jpg', 'Pendientes Cabujón Lila en su caja', null, 0 from p
 union all
-select id, '/products/pendientes-lila-detalle.jpg', 'Pendientes Cabujón Lila, detalle del cierre de palanca', 1 from p
+select id, '/products/pendientes-lila-detalle.jpg', 'Pendientes Cabujón Lila, detalle del cierre de palanca', null, 1 from p
 union all
-select id, '/products/pendientes-lila-puestos.jpg', 'Pendiente Cabujón Lila puesto', 2 from p;
+select id, '/products/pendientes-lila-puestos.jpg', 'Pendiente Cabujón Lila puesto', null, 2 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -181,10 +145,10 @@ with p as (
     0, 'draft', false, true
   ) returning id
 )
-insert into public.product_images (product_id, url, alt, position)
-select id, '/products/pendientes-cabujon-verde.jpg', 'Pendientes Cabujón Verde VNG', 0 from p
+insert into public.product_images (product_id, url, alt, color, position)
+select id, '/products/pendientes-cabujon-verde.jpg', 'Pendientes Cabujón Verde VNG', null, 0 from p
 union all
-select id, '/products/pendientes-cabujon-verde-puesto.jpg', 'Pendiente Cabujón Verde VNG puesto', 1 from p;
+select id, '/products/pendientes-cabujon-verde-puesto.jpg', 'Pendiente Cabujón Verde VNG puesto', null, 1 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -205,10 +169,10 @@ with p as (
     0, 'draft', false, true
   ) returning id
 )
-insert into public.product_images (product_id, url, alt, position)
-select id, '/products/pendientes-mariquita-caja.jpg', 'Pendientes Mariquita en su caja', 0 from p
+insert into public.product_images (product_id, url, alt, color, position)
+select id, '/products/pendientes-mariquita-caja.jpg', 'Pendientes Mariquita en su caja', null, 0 from p
 union all
-select id, '/products/pendientes-mariquita-puesto.jpg', 'Pendiente Mariquita puesto', 1 from p;
+select id, '/products/pendientes-mariquita-puesto.jpg', 'Pendiente Mariquita puesto', null, 1 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -229,10 +193,10 @@ with p as (
     0, 'draft', false, true
   ) returning id
 )
-insert into public.product_images (product_id, url, alt, position)
-select id, '/products/pendientes-espiral-caja.jpg', 'Pendientes Espiral VNG en su cajita', 0 from p
+insert into public.product_images (product_id, url, alt, color, position)
+select id, '/products/pendientes-espiral-caja.jpg', 'Pendientes Espiral VNG en su cajita', null, 0 from p
 union all
-select id, '/products/pendientes-espiral-puestos.jpg', 'Pendiente Espiral VNG puesto', 1 from p;
+select id, '/products/pendientes-espiral-puestos.jpg', 'Pendiente Espiral VNG puesto', null, 1 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -253,8 +217,8 @@ with p as (
     0, 'draft', false, true
   ) returning id
 )
-insert into public.product_images (product_id, url, alt, position)
-select id, '/products/pendientes-flores-perlas-puestos.jpg', 'Pendiente Flores y Perlas VNG puesto', 0 from p;
+insert into public.product_images (product_id, url, alt, color, position)
+select id, '/products/pendientes-flores-perlas-puestos.jpg', 'Pendiente Flores y Perlas VNG puesto', null, 0 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -275,8 +239,8 @@ with p as (
     0, 'draft', false, true
   ) returning id
 )
-insert into public.product_images (product_id, url, alt, position)
-select id, '/products/pendientes-filigrana-gota-puestos.jpg', 'Pendiente Filigrana Gota VNG puesto', 0 from p;
+insert into public.product_images (product_id, url, alt, color, position)
+select id, '/products/pendientes-filigrana-gota-puestos.jpg', 'Pendiente Filigrana Gota VNG puesto', null, 0 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -297,12 +261,12 @@ with p as (
     0, 'draft', true, true
   ) returning id
 )
-insert into public.product_images (product_id, url, alt, position)
-select id, '/products/colgante-pez-detalle.jpg', 'Colgante Pez VNG en tono oro rosa, detalle de la piedra engastada', 0 from p
+insert into public.product_images (product_id, url, alt, color, position)
+select id, '/products/colgante-pez-detalle.jpg', 'Colgante Pez VNG en tono oro rosa, detalle de la piedra engastada', null, 0 from p
 union all
-select id, '/products/colgante-pez-cuello.jpg', 'Colgante Pez VNG puesto, con la plaquita VNG en la cadena', 1 from p
+select id, '/products/colgante-pez-cuello.jpg', 'Colgante Pez VNG puesto, con la plaquita VNG en la cadena', null, 1 from p
 union all
-select id, '/products/colgante-pez-diseno.jpg', 'Dibujo del diseño del Colgante Pez VNG', 2 from p;
+select id, '/products/colgante-pez-diseno.jpg', 'Dibujo del diseño del Colgante Pez VNG', null, 2 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -323,10 +287,10 @@ with p as (
     0, 'draft', true, false
   ) returning id
 )
-insert into public.product_images (product_id, url, alt, position)
-select id, '/products/colgante-trebol-puesto.jpg', 'Colgante Trébol VNG puesto, con la plaquita VNG en la cadena', 0 from p
+insert into public.product_images (product_id, url, alt, color, position)
+select id, '/products/colgante-trebol-puesto.jpg', 'Colgante Trébol VNG puesto, con la plaquita VNG en la cadena', null, 0 from p
 union all
-select id, '/products/colgante-trebol-diseno.jpg', 'Dibujo del diseño del Colgante Trébol VNG', 1 from p;
+select id, '/products/colgante-trebol-diseno.jpg', 'Dibujo del diseño del Colgante Trébol VNG', null, 1 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -347,10 +311,10 @@ with p as (
     0, 'draft', true, true
   ) returning id
 )
-insert into public.product_images (product_id, url, alt, position)
-select id, '/products/colgante-menina-puesto.jpg', 'Colgante Menina VNG puesto, con la plaquita VNG en la cadena', 0 from p
+insert into public.product_images (product_id, url, alt, color, position)
+select id, '/products/colgante-menina-puesto.jpg', 'Colgante Menina VNG puesto, con la plaquita VNG en la cadena', null, 0 from p
 union all
-select id, '/products/colgante-menina-diseno.jpg', 'Dibujo del diseño del Colgante Menina VNG', 1 from p;
+select id, '/products/colgante-menina-diseno.jpg', 'Dibujo del diseño del Colgante Menina VNG', null, 1 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -371,16 +335,16 @@ with p as (
     0, 'draft', true, true
   ) returning id
 )
-insert into public.product_images (product_id, url, alt, position)
-select id, '/products/colgante-angel-estuche.jpg', 'Colgante Ángel VNG en su estuche VNG', 0 from p
+insert into public.product_images (product_id, url, alt, color, position)
+select id, '/products/colgante-angel-estuche.jpg', 'Colgante Ángel VNG en su estuche VNG', null, 0 from p
 union all
-select id, '/products/colgante-angel-mano.jpg', 'Colgante Ángel VNG en la mano, con la plaquita VNG', 1 from p
+select id, '/products/colgante-angel-mano.jpg', 'Colgante Ángel VNG en la mano, con la plaquita VNG', null, 1 from p
 union all
-select id, '/products/colgante-angel-puesto-cerca.jpg', 'Colgante Ángel VNG puesto', 2 from p
+select id, '/products/colgante-angel-puesto-cerca.jpg', 'Colgante Ángel VNG puesto', null, 2 from p
 union all
-select id, '/products/colgante-angel-puesto-sonrisa.jpg', 'Colgante Ángel VNG puesto, vista completa', 3 from p
+select id, '/products/colgante-angel-puesto-sonrisa.jpg', 'Colgante Ángel VNG puesto, vista completa', null, 3 from p
 union all
-select id, '/products/colgante-angel-diseno.jpg', 'Dibujo a una línea del diseño del Colgante Ángel VNG', 4 from p;
+select id, '/products/colgante-angel-diseno.jpg', 'Dibujo a una línea del diseño del Colgante Ángel VNG', null, 4 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos

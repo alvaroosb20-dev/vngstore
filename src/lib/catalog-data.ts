@@ -26,7 +26,8 @@ export interface SeedProduct {
   featured: boolean;
   isNew: boolean;
   /** Primera = foto principal */
-  images: { file: string; alt: string }[];
+  /** color: el de la variante a la que pertenece la foto (sin color = común a todos) */
+  images: { file: string; alt: string; color?: string }[];
   variants: { size: string; color: string; sku: string }[];
   /** Producto nuevo aún sin precio: se crea oculto (borrador) y no aparece en la vista previa. */
   draft?: boolean;
@@ -43,89 +44,62 @@ const TEE_SIZES = ["XS", "S", "M", "L", "XL"];
 
 export const seedProducts: SeedProduct[] = [
   {
-    slug: "camiseta-angel-cobre",
-    name: "Camiseta Ángel Cobre",
+    slug: "camiseta-angel",
+    name: "Camiseta Ángel",
     category: "camisetas",
-    summary: "El ángel VNG a una sola línea en tono cobre: con la silueta en negro o todo en cobre.",
+    summary: "El ángel VNG a una sola línea, en tres estampados: negro, negro y cobre, o todo cobre.",
     description:
-      "Camiseta en color crudo con la ilustración del ángel VNG dibujada a una sola línea en tono cobre. Elige entre dos estampados: la silueta en negro con el ala en cobre, o el ángel completo en cobre. Logotipo VNG en la manga y etiqueta de la marca en el cuello.",
+      "Camiseta en color crudo con la ilustración del ángel VNG dibujada a una sola línea. Elige el estampado: el ángel en trazo negro, la silueta en negro con el ala en cobre, o el ángel completo en cobre. Logotipo VNG en la manga y etiqueta VNG Store en el cuello.",
     details: [
       "Color crudo",
       "Ilustración frontal a una línea",
-      "Dos estampados: negro y cobre, o todo cobre",
+      "Tres estampados: negro, negro y cobre, o todo cobre",
       "Logotipo VNG en la manga",
       "Etiqueta VNG Store en el cuello",
     ],
     featured: true,
     isNew: true,
     images: [
-      { file: "camiseta-angel-cobre-percha.jpg", alt: "Camiseta Ángel Cobre con el ángel todo en cobre, en percha" },
-      { file: "camiseta-angel-cobre-estampados.jpg", alt: "Los dos estampados de la Camiseta Ángel Cobre: todo cobre y negro con cobre" },
-      { file: "camiseta-angel-cobre-doblada.jpg", alt: "Camiseta Ángel Cobre doblada, detalle de la manga con VNG" },
+      { file: "camiseta-angel-trazo-negro-frontal.jpg", alt: "Camiseta Ángel VNG con el ángel en trazo negro, vista frontal", color: "Negro" },
+      { file: "camiseta-angel-cobre-percha.jpg", alt: "Camiseta Ángel VNG con el ángel todo en cobre, en percha", color: "Cobre" },
+      { file: "camiseta-angel-negro-cobre.jpg", alt: "Camiseta Ángel VNG con la silueta en negro y el ala en cobre", color: "Negro y cobre" },
+      { file: "camiseta-angel-trazo-negro-percha.jpg", alt: "Camiseta Ángel VNG con trazo negro, en percha", color: "Negro" },
+      { file: "camiseta-angel-trazo-negro-doblada.jpg", alt: "Camiseta Ángel VNG con trazo negro doblada, detalle de la manga con VNG", color: "Negro" },
+      { file: "camiseta-angel-cobre-doblada.jpg", alt: "Camiseta Ángel VNG en cobre doblada, detalle de la manga con VNG", color: "Cobre" },
+      { file: "camiseta-angel-cobre-estampados.jpg", alt: "Los estampados todo cobre y negro con cobre de la Camiseta Ángel VNG" },
     ],
-    variants: [
-      ...TEE_SIZES.map((s) => ({ size: s, color: "Negro y cobre", sku: `VNG-CAM-ANGC-NC-${s}` })),
-      ...TEE_SIZES.map((s) => ({ size: s, color: "Cobre", sku: `VNG-CAM-ANGC-C-${s}` })),
-    ],
-  },
-  {
-    slug: "camiseta-angel",
-    name: "Camiseta Ángel",
-    category: "camisetas",
-    summary: "El ángel VNG a una sola línea, en trazo negro.",
-    description:
-      "Camiseta en color crudo con la ilustración del ángel VNG dibujada a una sola línea en trazo negro. Logotipo VNG en la manga y etiqueta VNG Store en el cuello.",
-    details: ["Color crudo", "Ilustración frontal a una línea en negro", "Logotipo VNG en la manga", "Etiqueta VNG Store en el cuello"],
-    featured: false,
-    isNew: false,
-    images: [
-      { file: "camiseta-angel-trazo-negro-frontal.jpg", alt: "Camiseta Ángel VNG con trazo negro, vista frontal" },
-      { file: "camiseta-angel-trazo-negro-percha.jpg", alt: "Camiseta Ángel VNG con trazo negro, en percha" },
-      { file: "camiseta-angel-trazo-negro-doblada.jpg", alt: "Camiseta Ángel VNG doblada, detalle de la manga con VNG" },
-    ],
-    variants: TEE_SIZES.map((s) => ({ size: s, color: "Crudo", sku: `VNG-CAM-ANG-${s}` })),
-  },
-  {
-    slug: "tote-angel-bicolor",
-    name: "Tote Bag Ángel Bicolor",
-    category: "bolsos",
-    summary: "Bolsa de tela natural con el ángel VNG en negro y cobre.",
-    description:
-      "Tote bag de tela en color natural con la ilustración del ángel VNG a una sola línea: silueta en negro y ala en tono cobre. Asas largas para llevarla al hombro. Combina con la Camiseta Ángel Cobre.",
-    details: ["Color natural", "Ilustración a una línea en dos tonos (negro y cobre)", "Asas largas para llevar al hombro"],
-    featured: true,
-    isNew: true,
-    images: [
-      { file: "tote-angel-bicolor.jpg", alt: "Tote bag Ángel Bicolor VNG" },
-      { file: "tote-angel-bicolor-puesta.jpg", alt: "Tote bag Ángel Bicolor VNG llevada al hombro" },
-    ],
-    variants: [{ size: "Única", color: "Natural", sku: "VNG-TOTE-ANGB" }],
+    variants: ["Negro", "Negro y cobre", "Cobre"].flatMap((color, ci) =>
+      TEE_SIZES.map((s) => ({ size: s, color, sku: ["VNG-CAM-ANG", "VNG-CAM-ANGC-NC", "VNG-CAM-ANGC-C"][ci] + "-" + s })),
+    ),
   },
   {
     slug: "tote-angel",
     name: "Tote Bag Ángel",
     category: "bolsos",
-    summary: "Bolsa de tela con el ángel VNG a una línea, en natural o en marrón.",
+    summary: "Bolsa de tela con el ángel VNG a una sola línea: natural, marrón o bicolor.",
     description:
-      "Tote bag de tela con la ilustración del ángel VNG a una sola línea y el nombre VNG en la esquina inferior. Disponible en color natural con trazo negro o en marrón con trazo cobre. Asas largas para llevarla al hombro y etiqueta VNG colgante.",
+      "Tote bag de tela con la ilustración del ángel VNG dibujada a una sola línea. Elige entre tres versiones: color natural con trazo negro, marrón con trazo cobre, o natural bicolor con la silueta en negro y el ala en cobre. Asas largas para llevarla al hombro.",
     details: [
-      "Dos colores: natural con trazo negro o marrón con trazo cobre",
+      "Tres versiones: natural con trazo negro, marrón con trazo cobre, o bicolor (negro y cobre)",
       "Ilustración a una línea",
-      "VNG impreso en la esquina inferior",
-      "Etiqueta VNG colgante",
       "Asas largas para llevar al hombro",
+      "Natural y marrón: VNG impreso en la esquina inferior y etiqueta VNG colgante",
     ],
     featured: true,
-    isNew: false,
+    isNew: true,
     images: [
-      { file: "tote-angel-natural-colgada.jpg", alt: "Tote bag Ángel VNG en color natural, colgada" },
-      { file: "tote-angel-natural-marron.jpg", alt: "Tote bag Ángel en marrón con trazo cobre y en natural con trazo negro" },
-      { file: "tote-angel-natural-estudio.jpg", alt: "Tote bag Ángel VNG en color natural, vista frontal" },
-      { file: "tote-angel-natural-etiqueta.jpg", alt: "Detalle de la tote bag Ángel con la etiqueta VNG colgante" },
+      { file: "tote-angel-natural-colgada.jpg", alt: "Tote bag Ángel VNG en color natural con trazo negro", color: "Natural" },
+      { file: "tote-angel-marron.jpg", alt: "Tote bag Ángel VNG en marrón con trazo cobre", color: "Marrón" },
+      { file: "tote-angel-bicolor.jpg", alt: "Tote bag Ángel VNG bicolor, silueta en negro y ala en cobre", color: "Bicolor" },
+      { file: "tote-angel-natural-estudio.jpg", alt: "Tote bag Ángel VNG en color natural, vista frontal", color: "Natural" },
+      { file: "tote-angel-natural-etiqueta.jpg", alt: "Detalle de la tote bag Ángel natural con la etiqueta VNG colgante", color: "Natural" },
+      { file: "tote-angel-bicolor-puesta.jpg", alt: "Tote bag Ángel VNG bicolor llevada al hombro", color: "Bicolor" },
+      { file: "tote-angel-natural-marron.jpg", alt: "Tote bag Ángel VNG en marrón y en natural" },
     ],
     variants: [
       { size: "Única", color: "Natural", sku: "VNG-TOTE-ANG" },
       { size: "Única", color: "Marrón", sku: "VNG-TOTE-ANG-MAR" },
+      { size: "Única", color: "Bicolor", sku: "VNG-TOTE-ANGB" },
     ],
   },
   {
@@ -343,7 +317,7 @@ export const seedProducts: SeedProduct[] = [
 /** Fotografías de ambiente para la historia de la marca y el lookbook (cada una enlaza a su producto). */
 export const lookbook: { file: string; alt: string; product: string }[] = [
   { file: "colgante-angel-puesto-cerca.jpg", alt: "Colgante Ángel puesto", product: "colgante-angel" },
-  { file: "tote-angel-bicolor-puesta.jpg", alt: "Tote bag Ángel Bicolor al hombro", product: "tote-angel-bicolor" },
+  { file: "tote-angel-bicolor-puesta.jpg", alt: "Tote bag Ángel Bicolor al hombro", product: "tote-angel" },
   { file: "pendientes-infinito-puesto.jpg", alt: "Pendientes Infinito Corazón puestos", product: "pendientes-infinito-corazon" },
   { file: "colgante-trebol-puesto.jpg", alt: "Colgante Trébol puesto", product: "colgante-trebol" },
   { file: "pendientes-mariquita-puesto.jpg", alt: "Pendientes Mariquita puestos", product: "pendientes-mariquita" },

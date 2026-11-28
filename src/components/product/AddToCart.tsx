@@ -5,6 +5,7 @@ import { useCart } from "@/components/cart/CartProvider";
 import { MinusIcon, PlusIcon } from "@/components/icons";
 import { formatPrice } from "@/lib/format";
 import type { Product } from "@/lib/types";
+import { imagesForColor, useProductColor } from "./ColorContext";
 
 export function AddToCart({ product }: { product: Product }) {
   const { add } = useCart();
@@ -14,7 +15,11 @@ export function AddToCart({ product }: { product: Product }) {
 
   const firstAvailable = variants.find((v) => v.stock > 0) ?? variants[0];
   const [size, setSize] = useState<string | null>(firstAvailable?.size ?? null);
-  const [color, setColor] = useState<string | null>(firstAvailable?.color ?? null);
+  const shared = useProductColor();
+  const [localColor, setLocalColor] = useState<string | null>(firstAvailable?.color ?? null);
+  // Si la ficha tiene galería conectada, el color se comparte con ella para cambiar las fotos.
+  const color = shared ? shared.color : localColor;
+  const setColor = shared ? shared.setColor : setLocalColor;
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
 
@@ -38,7 +43,7 @@ export function AddToCart({ product }: { product: Product }) {
         slug: product.slug,
         name: product.name,
         variantLabel: [variant.size, variant.color].filter(Boolean).join(" · "),
-        image: product.product_images?.[0]?.url ?? null,
+        image: imagesForColor(product.product_images ?? [], variant.color)[0]?.url ?? null,
         unitPriceCents: price,
         maxStock: stock,
       },
