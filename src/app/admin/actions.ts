@@ -1,5 +1,6 @@
 "use server";
 
+import { sendOrderEmail } from "@/lib/email";
 import { revalidatePath } from "next/cache";
 import { rows } from "@/lib/types";
 import { redirect } from "next/navigation";
@@ -229,9 +230,22 @@ export async function updateOrder(_: ActionState, formData: FormData): Promise<A
   if (current.status !== d.status || d.note) {
     await db.from("order_status_history").insert({ order_id: d.id, status: d.status, note: d.note ?? null });
   }
+  // Aviso por email al cliente: al enviarse (o al cambiar el seguimiento) y al entregarse. Nunca se repite.
+  let mail = "";
+  if (d.status === "shipped" || d.status === "delivered") {
+    const r = await sendOrderEmail(d.id, d.status);
+    mail =
+      r === "sent"
+        ? " · Email enviado al cliente"
+        : r === "disabled"
+          ? " · (Los emails al cliente aún no están activados)"
+          : r === "error"
+            ? " · No se pudo enviar el email; vuelve a guardar para reintentarlo"
+            : "";
+  }
   revalidatePath(`/admin/pedidos/${d.id}`);
   revalidatePath("/admin/pedidos");
-  return { ok: true, message: "Pedido actualizado" };
+  return { ok: true, message: "Pedido actualizado" + mail };
 }
 
 // ---------------------------------------------------------------------------

@@ -37,7 +37,7 @@ export default async function OrderCompletePage({ searchParams }: { searchParams
         <h1 className="h-display mt-3 text-4xl md:text-5xl">{paid ? "¡Gracias por tu compra!" : "Estamos procesando tu pago"}</h1>
         <p className="mx-auto mt-4 max-w-md text-espresso-500">
           {paid
-            ? `Hemos recibido tu pago. Recibirás el justificante en ${session.customer_details?.email ?? "tu email"}.`
+            ? `Hemos recibido tu pago. Recibirás el justificante en ${session.customer_details?.email ?? "tu email"}. Guarda tu número de pedido: con él y tu email puedes seguirlo cuando quieras en «Seguir mi pedido».`
             : "Tu pago está pendiente de confirmación. Te avisaremos en cuanto se complete."}
         </p>
       </div>
@@ -71,7 +71,7 @@ export default async function OrderCompletePage({ searchParams }: { searchParams
         {order?.user_id ? (
           <Link href={`/cuenta/pedidos/${order.id}`} className="btn-primary">Seguir mi pedido</Link>
         ) : (
-          <Link href="/cuenta/registro" className="btn-primary">Crear cuenta para seguir mis pedidos</Link>
+          <Link href={order ? `/seguimiento?pedido=${order.order_number}` : "/seguimiento"} className="btn-primary">Seguir mi pedido</Link>
         )}
         <Link href="/tienda" className="btn-outline">Seguir comprando</Link>
       </div>

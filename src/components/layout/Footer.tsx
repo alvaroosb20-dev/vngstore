@@ -18,7 +18,7 @@ const groups = [
     links: [
       { href: "/envios", label: "Envíos" },
       { href: "/devoluciones", label: "Devoluciones y reembolsos" },
-      { href: "/cuenta/pedidos", label: "Seguimiento de pedidos" },
+      { href: "/seguimiento", label: "Seguir mi pedido" },
       { href: "/contacto", label: "Contacto" },
     ],
   },

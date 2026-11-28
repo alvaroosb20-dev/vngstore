@@ -40,7 +40,7 @@ export function isAlwaysAllowedPath(path: string) {
     path.startsWith("/api") ||
     path.startsWith("/espera") ||
     path.startsWith("/_next") ||
-    ["/aviso-legal", "/privacidad", "/cookies", "/condiciones", "/devoluciones", "/envios", "/contacto"].some((p) => path.startsWith(p)) ||
+    ["/aviso-legal", "/privacidad", "/cookies", "/condiciones", "/devoluciones", "/envios", "/contacto", "/seguimiento"].some((p) => path.startsWith(p)) ||
     /\.[a-z0-9]+$/i.test(path) // robots.txt, sitemap.xml, icon.png…
   );
 }

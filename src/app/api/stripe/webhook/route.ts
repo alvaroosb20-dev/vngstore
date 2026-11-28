@@ -4,6 +4,7 @@ import { stripe } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/server";
 import { getSettings } from "@/lib/pricing";
 import { destinationFromAddress, taxFor } from "@/lib/tax";
+import { sendOrderEmail } from "@/lib/email";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -57,6 +58,8 @@ export async function POST(req: Request) {
           const t = taxFor(paid.total_cents, destinationFromAddress(paid.shipping_address as { postal_code?: string; country?: string } | null), await getSettings());
           await db.from("orders").update({ tax_label: t.label, tax_rate: t.rate, tax_cents: t.cents, tax_note: t.note }).eq("id", orderId);
         }
+        // Confirmación al cliente (una sola vez aunque Stripe reintente el aviso)
+        await sendOrderEmail(orderId, "paid");
         break;
       }
       case "checkout.session.expired":
