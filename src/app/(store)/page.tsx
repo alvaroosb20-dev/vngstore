@@ -14,8 +14,8 @@ export const revalidate = 0;
 
 // Imagen por defecto para cada categoría creada inicialmente
 const CATEGORY_FALLBACK: Record<string, string> = {
-  camisetas: "/products/camiseta-angel-bicolor.jpg",
-  bolsos: "/products/tote-angel-bicolor.jpg",
+  camisetas: "/products/camiseta-angel-cobre-percha.jpg",
+  bolsos: "/products/tote-angel-natural-colgada.jpg",
   pendientes: "/products/pendientes-infinito-puestos.jpg",
   colgantes: "/products/colgantes-coleccion-mano.jpg",
 };
@@ -66,7 +66,7 @@ export default async function HomePage() {
           </div>
           <div className="relative">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-cream-200 animate-fade-in">
-              <Image src="/products/camiseta-angel-bicolor.jpg" alt="Camiseta y tote bag con el ángel VNG" fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-top" />
+              <Image src="/products/camiseta-angel-trazo-negro-frontal.jpg" alt="Camiseta con el ángel VNG a una sola línea" fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-6 -left-4 hidden w-40 overflow-hidden rounded-2xl border-4 border-cream-50 shadow-xl sm:block lg:w-48">
               <div className="relative aspect-[4/5]">

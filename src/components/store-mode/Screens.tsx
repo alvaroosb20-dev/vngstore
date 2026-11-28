@@ -7,7 +7,7 @@ import { Countdown } from "./Countdown";
 
 const LAUNCH_PHOTOS = [
   { src: "/products/colgante-angel-puesto.jpg", alt: "Colgante Ángel VNG" },
-  { src: "/products/camiseta-angel-bicolor.jpg", alt: "Camiseta Ángel VNG" },
+  { src: "/products/camiseta-angel-cobre-percha.jpg", alt: "Camiseta Ángel VNG" },
   { src: "/products/pendientes-infinito-puestos.jpg", alt: "Pendientes Infinito Corazón VNG" },
 ];
 

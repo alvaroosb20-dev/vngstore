@@ -25,7 +25,7 @@ export default function HistoriaPage() {
 
         <div className="mt-14 grid items-start gap-10 md:grid-cols-[1fr_1.1fr] md:gap-16">
           <Reveal className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-cream-200">
-            <Image src="/products/conjunto-angel-bicolor.jpg" alt="Camiseta y tote bag Ángel Bicolor de VNG" fill priority sizes="(min-width:768px) 45vw, 100vw" className="object-cover" />
+            <Image src="/products/tote-angel-natural-colgada.jpg" alt="Tote bag con el ángel VNG a una sola línea" fill priority sizes="(min-width:768px) 45vw, 100vw" className="object-cover" />
           </Reveal>
           <Reveal delay={120} className="space-y-6 text-[17px] leading-relaxed text-espresso-700 md:pt-8">
             <p>
@@ -52,8 +52,8 @@ export default function HistoriaPage() {
 
       <section className="mt-24 bg-cream-100 py-20 md:mt-32 md:py-28">
         <div className="container-x grid items-center gap-10 md:grid-cols-2 md:gap-16">
-          <Reveal className="relative aspect-[1179/1302] overflow-hidden rounded-[28px] bg-cream-200">
-            <Image src="/products/cuidados-plata.jpg" alt="Tarjeta VNG Store: Plata de Ley 925 y cuidados de la plata" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+          <Reveal className="relative mx-auto aspect-[999/1400] w-full max-w-md overflow-hidden rounded-[28px] bg-cream-200 shadow-sm">
+            <Image src="/products/tarjeta-plata-925.jpg" alt="Tarjeta VNG Store: Plata de Ley 925 — diseños propios, esencia, ligereza y regalo con significado" fill sizes="(min-width:768px) 28rem, 100vw" className="object-cover" />
           </Reveal>
           <Reveal delay={120}>
             <p className="eyebrow">Nuestras joyas</p>
@@ -75,6 +75,16 @@ export default function HistoriaPage() {
               ))}
             </ul>
           </Reveal>
+        </div>
+        <div className="container-x mt-14 grid gap-5 sm:grid-cols-2 md:mt-20 md:gap-8">
+          {[
+            { src: "/products/tarjeta-contenido-plata.jpg", w: 896, h: 1193, alt: "Tarjeta VNG Store: contenido de la plata de ley 925 (92,5% plata pura)" },
+            { src: "/products/tarjeta-cuidados-plata.jpg", w: 1050, h: 1400, alt: "Tarjeta VNG Store: cuidados de la plata" },
+          ].map((c, i) => (
+            <Reveal key={c.src} delay={i * 100} className="overflow-hidden rounded-[24px] bg-cream-200 shadow-sm">
+              <Image src={c.src} alt={c.alt} width={c.w} height={c.h} sizes="(min-width:640px) 45vw, 100vw" className="h-auto w-full" />
+            </Reveal>
+          ))}
         </div>
       </section>
 

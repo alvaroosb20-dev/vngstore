@@ -28,6 +28,8 @@ export interface SeedProduct {
   /** Primera = foto principal */
   images: { file: string; alt: string }[];
   variants: { size: string; color: string; sku: string }[];
+  /** Producto nuevo aún sin precio: se crea oculto (borrador) y no aparece en la vista previa. */
+  draft?: boolean;
 }
 
 export const seedCategories: SeedCategory[] = [
@@ -57,9 +59,9 @@ export const seedProducts: SeedProduct[] = [
     featured: true,
     isNew: true,
     images: [
-      { file: "camiseta-angel-bicolor.jpg", alt: "Camiseta Ángel Cobre con silueta negra y ala cobre, puesta" },
-      { file: "camiseta-angel-cobre-colores.jpg", alt: "Los dos estampados de la Camiseta Ángel Cobre: todo cobre y negro con cobre" },
-      { file: "conjunto-angel-bicolor.jpg", alt: "Camiseta Ángel Cobre en percha junto a la tote bag a juego" },
+      { file: "camiseta-angel-cobre-percha.jpg", alt: "Camiseta Ángel Cobre con el ángel todo en cobre, en percha" },
+      { file: "camiseta-angel-cobre-estampados.jpg", alt: "Los dos estampados de la Camiseta Ángel Cobre: todo cobre y negro con cobre" },
+      { file: "camiseta-angel-cobre-doblada.jpg", alt: "Camiseta Ángel Cobre doblada, detalle de la manga con VNG" },
     ],
     variants: [
       ...TEE_SIZES.map((s) => ({ size: s, color: "Negro y cobre", sku: `VNG-CAM-ANGC-NC-${s}` })),
@@ -77,9 +79,9 @@ export const seedProducts: SeedProduct[] = [
     featured: false,
     isNew: false,
     images: [
-      { file: "camiseta-angel-frontal.jpg", alt: "Camiseta Ángel VNG, vista frontal" },
-      { file: "camiseta-angel-percha.jpg", alt: "Camiseta Ángel VNG en percha" },
-      { file: "camiseta-angel-doblada.jpg", alt: "Camiseta Ángel VNG doblada, detalle de la manga" },
+      { file: "camiseta-angel-trazo-negro-frontal.jpg", alt: "Camiseta Ángel VNG con trazo negro, vista frontal" },
+      { file: "camiseta-angel-trazo-negro-percha.jpg", alt: "Camiseta Ángel VNG con trazo negro, en percha" },
+      { file: "camiseta-angel-trazo-negro-doblada.jpg", alt: "Camiseta Ángel VNG doblada, detalle de la manga con VNG" },
     ],
     variants: TEE_SIZES.map((s) => ({ size: s, color: "Crudo", sku: `VNG-CAM-ANG-${s}` })),
   },
@@ -116,10 +118,10 @@ export const seedProducts: SeedProduct[] = [
     featured: true,
     isNew: false,
     images: [
-      { file: "tote-angel.jpg", alt: "Tote bag Ángel VNG en color natural" },
-      { file: "tote-angel-colores.jpg", alt: "Tote bag Ángel en marrón con trazo cobre y en natural con trazo negro" },
-      { file: "tote-angel-colgada.jpg", alt: "Tote bag Ángel VNG colgada" },
-      { file: "tote-angel-detalle.jpg", alt: "Detalle de la tote bag Ángel con la etiqueta VNG" },
+      { file: "tote-angel-natural-colgada.jpg", alt: "Tote bag Ángel VNG en color natural, colgada" },
+      { file: "tote-angel-natural-marron.jpg", alt: "Tote bag Ángel en marrón con trazo cobre y en natural con trazo negro" },
+      { file: "tote-angel-natural-estudio.jpg", alt: "Tote bag Ángel VNG en color natural, vista frontal" },
+      { file: "tote-angel-natural-etiqueta.jpg", alt: "Detalle de la tote bag Ángel con la etiqueta VNG colgante" },
     ],
     variants: [
       { size: "Única", color: "Natural", sku: "VNG-TOTE-ANG" },
@@ -185,6 +187,51 @@ export const seedProducts: SeedProduct[] = [
       { file: "pendientes-mariquita-puestos.jpg", alt: "Pendiente Mariquita puesto" },
     ],
     variants: [{ size: "Única", color: "Plateado", sku: "VNG-PEN-MARI" }],
+  },
+  {
+    slug: "pendientes-espiral",
+    name: "Pendientes Espiral",
+    category: "pendientes",
+    summary: "Espiral de contorno redondeado en acabado plateado mate, con cierre de gancho.",
+    description:
+      "Pendientes colgantes con forma de espiral de contorno redondeado y acabado plateado mate, suspendidos de un gancho. Una forma orgánica y sencilla para llevar a diario.",
+    details: ["Forma de espiral", "Acabado plateado mate", "Cierre de gancho"],
+    featured: false,
+    isNew: true,
+    draft: true,
+    images: [
+      { file: "pendientes-espiral-caja.jpg", alt: "Pendientes Espiral VNG en su cajita" },
+      { file: "pendientes-espiral-puestos.jpg", alt: "Pendiente Espiral VNG puesto" },
+    ],
+    variants: [{ size: "Única", color: "Plateado", sku: "VNG-PEN-ESPI" }],
+  },
+  {
+    slug: "pendientes-flores-perlas",
+    name: "Pendientes Flores y Perlas",
+    category: "pendientes",
+    summary: "Plaquita cuadrada color marfil con flores violetas y dos cuentas blancas tipo perla.",
+    description:
+      "Pendientes colgantes con una plaquita cuadrada en color marfil decorada con flores en tono violeta y hojas verdes. Sobre la plaquita, dos cuentas blancas tipo perla, y cierre de gancho.",
+    details: ["Plaquita cuadrada en color marfil", "Flores en tono violeta con hojas verdes", "Dos cuentas blancas tipo perla", "Cierre de gancho"],
+    featured: false,
+    isNew: true,
+    draft: true,
+    images: [{ file: "pendientes-flores-perlas-puestos.jpg", alt: "Pendiente Flores y Perlas VNG puesto" }],
+    variants: [{ size: "Única", color: "Marfil y violeta", sku: "VNG-PEN-FLOR" }],
+  },
+  {
+    slug: "pendientes-filigrana-gota",
+    name: "Pendientes Filigrana Gota",
+    category: "pendientes",
+    summary: "Gota calada con motivo de filigrana en tono plateado y cierre de gancho.",
+    description:
+      "Pendientes colgantes en forma de gota, calados con un motivo de filigrana en tono plateado. Una pieza delicada y con mucho detalle, suspendida de un gancho.",
+    details: ["Forma de gota calada", "Motivo de filigrana", "Tono plateado", "Cierre de gancho"],
+    featured: false,
+    isNew: true,
+    draft: true,
+    images: [{ file: "pendientes-filigrana-gota-puestos.jpg", alt: "Pendiente Filigrana Gota VNG puesto" }],
+    variants: [{ size: "Única", color: "Plateado", sku: "VNG-PEN-FILI" }],
   },
   {
     slug: "colgante-pez",
@@ -277,7 +324,7 @@ export const seedProducts: SeedProduct[] = [
 /** Fotografías de ambiente para la historia de la marca y el lookbook (cada una enlaza a su producto). */
 export const lookbook: { file: string; alt: string; product: string }[] = [
   { file: "colgantes-coleccion-mano.jpg", alt: "Colgantes Menina, Ángel y Trébol", product: "colgante-angel" },
-  { file: "lookbook-angel-bicolor.jpg", alt: "Camiseta y tote bag Ángel Bicolor puestas", product: "camiseta-angel-cobre" },
+  { file: "tote-angel-natural-etiqueta.jpg", alt: "Tote bag Ángel con su etiqueta VNG", product: "tote-angel" },
   { file: "colgante-pez-puesto.jpg", alt: "Colgante Pez puesto", product: "colgante-pez" },
   { file: "pendientes-infinito-puestos.jpg", alt: "Pendientes Infinito Corazón puestos", product: "pendientes-infinito-corazon" },
   { file: "tote-angel-bicolor-puesta.jpg", alt: "Tote bag Ángel Bicolor al hombro", product: "tote-angel-bicolor" },

@@ -14,7 +14,7 @@ export const demoCategories: Category[] = seedCategories.map((c, i) => ({
   position: c.position,
 }));
 
-export const demoProducts: Product[] = seedProducts.map((p, i) => {
+export const demoProducts: Product[] = seedProducts.filter((p) => !p.draft).map((p, i) => {
   const id = uuid(2, i + 1);
   const cat = demoCategories.find((c) => c.slug === p.category)!;
   return {

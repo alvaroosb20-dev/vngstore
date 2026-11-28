@@ -1,6 +1,6 @@
 -- =====================================================================
 -- VNG Store — datos iniciales (generado desde src/lib/catalog-data.ts)
--- Crea las categorías y los 11 productos en estado BORRADOR, con precio 0 y stock 0.
+-- Crea las categorías y los 14 productos en estado BORRADOR, con precio 0 y stock 0.
 -- No se venden hasta que en /admin les pongas precio y stock y los marques como "Publicado".
 -- Ejecutar DESPUÉS de las migraciones (0001 y 0002), en un proyecto vacío.
 -- =====================================================================
@@ -26,11 +26,11 @@ with p as (
   ) returning id
 )
 insert into public.product_images (product_id, url, alt, position)
-select id, '/products/camiseta-angel-bicolor.jpg', 'Camiseta Ángel Cobre con silueta negra y ala cobre, puesta', 0 from p
+select id, '/products/camiseta-angel-cobre-percha.jpg', 'Camiseta Ángel Cobre con el ángel todo en cobre, en percha', 0 from p
 union all
-select id, '/products/camiseta-angel-cobre-colores.jpg', 'Los dos estampados de la Camiseta Ángel Cobre: todo cobre y negro con cobre', 1 from p
+select id, '/products/camiseta-angel-cobre-estampados.jpg', 'Los dos estampados de la Camiseta Ángel Cobre: todo cobre y negro con cobre', 1 from p
 union all
-select id, '/products/conjunto-angel-bicolor.jpg', 'Camiseta Ángel Cobre en percha junto a la tote bag a juego', 2 from p;
+select id, '/products/camiseta-angel-cobre-doblada.jpg', 'Camiseta Ángel Cobre doblada, detalle de la manga con VNG', 2 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -52,11 +52,11 @@ with p as (
   ) returning id
 )
 insert into public.product_images (product_id, url, alt, position)
-select id, '/products/camiseta-angel-frontal.jpg', 'Camiseta Ángel VNG, vista frontal', 0 from p
+select id, '/products/camiseta-angel-trazo-negro-frontal.jpg', 'Camiseta Ángel VNG con trazo negro, vista frontal', 0 from p
 union all
-select id, '/products/camiseta-angel-percha.jpg', 'Camiseta Ángel VNG en percha', 1 from p
+select id, '/products/camiseta-angel-trazo-negro-percha.jpg', 'Camiseta Ángel VNG con trazo negro, en percha', 1 from p
 union all
-select id, '/products/camiseta-angel-doblada.jpg', 'Camiseta Ángel VNG doblada, detalle de la manga', 2 from p;
+select id, '/products/camiseta-angel-trazo-negro-doblada.jpg', 'Camiseta Ángel VNG doblada, detalle de la manga con VNG', 2 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -102,13 +102,13 @@ with p as (
   ) returning id
 )
 insert into public.product_images (product_id, url, alt, position)
-select id, '/products/tote-angel.jpg', 'Tote bag Ángel VNG en color natural', 0 from p
+select id, '/products/tote-angel-natural-colgada.jpg', 'Tote bag Ángel VNG en color natural, colgada', 0 from p
 union all
-select id, '/products/tote-angel-colores.jpg', 'Tote bag Ángel en marrón con trazo cobre y en natural con trazo negro', 1 from p
+select id, '/products/tote-angel-natural-marron.jpg', 'Tote bag Ángel en marrón con trazo cobre y en natural con trazo negro', 1 from p
 union all
-select id, '/products/tote-angel-colgada.jpg', 'Tote bag Ángel VNG colgada', 2 from p
+select id, '/products/tote-angel-natural-estudio.jpg', 'Tote bag Ángel VNG en color natural, vista frontal', 2 from p
 union all
-select id, '/products/tote-angel-detalle.jpg', 'Detalle de la tote bag Ángel con la etiqueta VNG', 3 from p;
+select id, '/products/tote-angel-natural-etiqueta.jpg', 'Detalle de la tote bag Ángel con la etiqueta VNG colgante', 3 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -195,6 +195,74 @@ select p.id, v.size, v.color, v.sku, 0, v.pos
 from public.products p
 cross join (values ('Única', 'Plateado', 'VNG-PEN-MARI', 0)) as v(size, color, sku, pos)
 where p.slug = 'pendientes-mariquita';
+
+-- Pendientes Espiral
+with p as (
+  insert into public.products (slug, name, summary, description, details, category_id, price_cents, status, featured, is_new)
+  values (
+    'pendientes-espiral',
+    'Pendientes Espiral',
+    'Espiral de contorno redondeado en acabado plateado mate, con cierre de gancho.',
+    'Pendientes colgantes con forma de espiral de contorno redondeado y acabado plateado mate, suspendidos de un gancho. Una forma orgánica y sencilla para llevar a diario.',
+    'Forma de espiral · Acabado plateado mate · Cierre de gancho',
+    (select id from public.categories where slug = 'pendientes'),
+    0, 'draft', false, true
+  ) returning id
+)
+insert into public.product_images (product_id, url, alt, position)
+select id, '/products/pendientes-espiral-caja.jpg', 'Pendientes Espiral VNG en su cajita', 0 from p
+union all
+select id, '/products/pendientes-espiral-puestos.jpg', 'Pendiente Espiral VNG puesto', 1 from p;
+
+insert into public.product_variants (product_id, size, color, sku, stock, position)
+select p.id, v.size, v.color, v.sku, 0, v.pos
+from public.products p
+cross join (values ('Única', 'Plateado', 'VNG-PEN-ESPI', 0)) as v(size, color, sku, pos)
+where p.slug = 'pendientes-espiral';
+
+-- Pendientes Flores y Perlas
+with p as (
+  insert into public.products (slug, name, summary, description, details, category_id, price_cents, status, featured, is_new)
+  values (
+    'pendientes-flores-perlas',
+    'Pendientes Flores y Perlas',
+    'Plaquita cuadrada color marfil con flores violetas y dos cuentas blancas tipo perla.',
+    'Pendientes colgantes con una plaquita cuadrada en color marfil decorada con flores en tono violeta y hojas verdes. Sobre la plaquita, dos cuentas blancas tipo perla, y cierre de gancho.',
+    'Plaquita cuadrada en color marfil · Flores en tono violeta con hojas verdes · Dos cuentas blancas tipo perla · Cierre de gancho',
+    (select id from public.categories where slug = 'pendientes'),
+    0, 'draft', false, true
+  ) returning id
+)
+insert into public.product_images (product_id, url, alt, position)
+select id, '/products/pendientes-flores-perlas-puestos.jpg', 'Pendiente Flores y Perlas VNG puesto', 0 from p;
+
+insert into public.product_variants (product_id, size, color, sku, stock, position)
+select p.id, v.size, v.color, v.sku, 0, v.pos
+from public.products p
+cross join (values ('Única', 'Marfil y violeta', 'VNG-PEN-FLOR', 0)) as v(size, color, sku, pos)
+where p.slug = 'pendientes-flores-perlas';
+
+-- Pendientes Filigrana Gota
+with p as (
+  insert into public.products (slug, name, summary, description, details, category_id, price_cents, status, featured, is_new)
+  values (
+    'pendientes-filigrana-gota',
+    'Pendientes Filigrana Gota',
+    'Gota calada con motivo de filigrana en tono plateado y cierre de gancho.',
+    'Pendientes colgantes en forma de gota, calados con un motivo de filigrana en tono plateado. Una pieza delicada y con mucho detalle, suspendida de un gancho.',
+    'Forma de gota calada · Motivo de filigrana · Tono plateado · Cierre de gancho',
+    (select id from public.categories where slug = 'pendientes'),
+    0, 'draft', false, true
+  ) returning id
+)
+insert into public.product_images (product_id, url, alt, position)
+select id, '/products/pendientes-filigrana-gota-puestos.jpg', 'Pendiente Filigrana Gota VNG puesto', 0 from p;
+
+insert into public.product_variants (product_id, size, color, sku, stock, position)
+select p.id, v.size, v.color, v.sku, 0, v.pos
+from public.products p
+cross join (values ('Única', 'Plateado', 'VNG-PEN-FILI', 0)) as v(size, color, sku, pos)
+where p.slug = 'pendientes-filigrana-gota';
 
 -- Colgante Pez
 with p as (
