@@ -73,7 +73,7 @@ export default async function HomePage() {
           </div>
           <div className="relative">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-cream-200 animate-fade-in">
-              <Image src="/products/camiseta-angel-trazo-negro-percha.jpg" alt="Camiseta con el ángel VNG a una sola línea" fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+              <Image src="/products/historia-angel-bicolor.jpg" alt="Camiseta y tote bag con el ángel VNG en negro y cobre" fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-top" />
             </div>
             <div className="absolute -bottom-6 -left-4 hidden w-40 overflow-hidden rounded-2xl border-4 border-cream-50 shadow-xl sm:block lg:w-48">
               <div className="relative aspect-[4/5]">
