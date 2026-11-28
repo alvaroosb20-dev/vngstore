@@ -47,14 +47,12 @@ export function Header({ categories, loggedIn, isAdmin }: Props) {
     };
   }, [menuOpen]);
 
-  const nav: { href: string; label: string; sub?: string | null }[] = [
-    { href: "/", label: "Inicio" },
-    ...categories.map((c) => ({ href: `/tienda?categoria=${c.slug}`, label: c.name, sub: c.description })),
-    { href: "/tienda", label: "Ver toda la tienda" },
-    { href: "/tienda?orden=new", label: "Novedades" },
-    { href: "/tienda?ofertas=1", label: "Ofertas" },
-    { href: "/historia", label: "Nuestra historia" },
-  ];
+  // Menú móvil: Inicio y las secciones, con su subtítulo (Novedades, Ofertas, Historia… están en el pie)
+  const nav: { href: string; label: string; sub?: string | null }[] = categories.map((c) => ({
+    href: `/tienda?categoria=${c.slug}`,
+    label: c.name,
+    sub: c.description,
+  }));
   const mainNav = [
     { href: "/tienda", label: "Tienda" },
     { href: "/tienda?orden=new", label: "Novedades" },
@@ -124,9 +122,6 @@ export function Header({ categories, loggedIn, isAdmin }: Props) {
                 {c.name}
               </Link>
             ))}
-            <Link href="/tienda?ofertas=1" className="link-underline text-[12px] uppercase tracking-[0.2em] text-copper-600">
-              Ofertas
-            </Link>
           </nav>
         )}
 
@@ -164,17 +159,22 @@ export function Header({ categories, loggedIn, isAdmin }: Props) {
             {/* Zona con scroll propio: se puede deslizar aunque el menú no quepa en pantalla */}
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] [-webkit-overflow-scrolling:touch]">
               <nav className="flex flex-col pt-2" aria-label="Móvil">
-                {nav.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="border-b border-espresso/10 py-3.5 text-espresso active:text-copper-600"
-                  >
-                    <span className="block font-serif text-[1.6rem] leading-tight">{item.label}</span>
-                    {item.sub && <span className="mt-1 block text-[13px] leading-snug text-espresso-500">{item.sub}</span>}
-                  </Link>
-                ))}
+                <Link href="/" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 border-b border-espresso/10 pb-4 pt-1 font-serif text-[1.9rem] leading-tight text-espresso active:text-copper-600">
+                  Inicio <MenuIcon className="h-6 w-6 text-espresso-500" />
+                </Link>
+                <ul className="pt-2">
+                  {nav.map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href} onClick={() => setMenuOpen(false)} className="flex gap-3 border-b border-espresso/10 py-4 text-espresso active:text-copper-600">
+                        <span aria-hidden className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-espresso" />
+                        <span>
+                          <span className="block text-[15px] font-medium uppercase tracking-[0.14em]">{item.label}</span>
+                          {item.sub && <span className="mt-1 block font-serif text-[1.05rem] italic leading-snug text-espresso-500">{item.sub}</span>}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </nav>
               <div className="flex flex-col gap-3 pt-8">
                 <Link href={loggedIn ? "/cuenta" : "/cuenta/login"} onClick={() => setMenuOpen(false)} className="btn-outline">

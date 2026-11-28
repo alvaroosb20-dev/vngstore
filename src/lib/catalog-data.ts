@@ -35,9 +35,9 @@ export interface SeedProduct {
 
 export const seedCategories: SeedCategory[] = [
   { slug: "joyas-diseno-propio", name: "Joyas Diseño Propio", description: "Creaciones exclusivas en plata", position: 1 },
-  { slug: "otras-joyas", name: "Otras Joyas", description: "Piezas en acero y piedras", position: 2 },
-  { slug: "accesorios", name: "Accesorios", description: "Bolsos, carteras y complementos", position: 3 },
-  { slug: "moda", name: "Moda", description: "Camisetas, sudaderas y más", position: 4 },
+  { slug: "otras-joyas", name: "Otras Joyas", description: "Piezas acero y piedras", position: 2 },
+  { slug: "accesorios", name: "Accesorios", description: "Bolsos, carteras, complementos", position: 3 },
+  { slug: "moda", name: "Moda", description: "Camisetas, sudaderas, etc.", position: 4 },
 ];
 
 /** Categorías anteriores → nuevas (para enlaces antiguos) */

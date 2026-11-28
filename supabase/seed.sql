@@ -7,9 +7,9 @@
 
 insert into public.categories (slug, name, description, position) values
   ('joyas-diseno-propio', 'Joyas Diseño Propio', 'Creaciones exclusivas en plata', 1),
-  ('otras-joyas', 'Otras Joyas', 'Piezas en acero y piedras', 2),
-  ('accesorios', 'Accesorios', 'Bolsos, carteras y complementos', 3),
-  ('moda', 'Moda', 'Camisetas, sudaderas y más', 4)
+  ('otras-joyas', 'Otras Joyas', 'Piezas acero y piedras', 2),
+  ('accesorios', 'Accesorios', 'Bolsos, carteras, complementos', 3),
+  ('moda', 'Moda', 'Camisetas, sudaderas, etc.', 4)
 on conflict (slug) do nothing;
 
 -- Camiseta Ángel
