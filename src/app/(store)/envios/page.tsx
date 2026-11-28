@@ -1,13 +1,22 @@
-import { LegalPage, V } from "@/components/legal/Legal";
+import { LegalPage } from "@/components/legal/Legal";
 import { getSettings } from "@/lib/pricing";
 import { formatPrice } from "@/lib/format";
-import { site } from "@/lib/config";
+import { isPending, site } from "@/lib/config";
 
 export const metadata = { title: "Información de envíos" };
 export const revalidate = 300;
 
 export default async function Envios() {
   const settings = await getSettings();
+  // Solo se muestran los plazos ya definidos en src/lib/config.ts (nada de huecos «PENDIENTE» a la vista).
+  const plazos = (
+    [
+      ["Preparación del pedido", site.shipping.preparationDays],
+      ["Península y Baleares", site.shipping.peninsulaDays],
+      ["Canarias, Ceuta y Melilla", site.shipping.canariasDays],
+      ["Transportista", site.shipping.carrier],
+    ] as const
+  ).filter(([, v]) => !isPending(v));
   return (
     <LegalPage title="Información de envíos">
       <h2>Zonas de envío</h2>
@@ -20,13 +29,18 @@ export default async function Envios() {
       </ul>
       <p>El coste exacto se muestra siempre en la cesta antes de pagar.</p>
 
-      <h2>Plazos</h2>
-      <ul>
-        <li>Preparación del pedido: <V v={site.shipping.preparationDays} /></li>
-        <li>Península y Baleares: <V v={site.shipping.peninsulaDays} /></li>
-        <li>Canarias, Ceuta y Melilla: <V v={site.shipping.canariasDays} /></li>
-        <li>Transportista: <V v={site.shipping.carrier} /></li>
-      </ul>
+      {plazos.length > 0 && (
+        <>
+          <h2>Plazos</h2>
+          <ul>
+            {plazos.map(([label, value]) => (
+              <li key={label}>
+                {label}: {value}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
 
       <h2>Canarias, Ceuta y Melilla</h2>
       <p>Estos territorios están fuera del ámbito del IVA de la Unión Europea. Los envíos pueden requerir trámites aduaneros y estar sujetos a impuestos locales (IGIC o IPSI), que se te informarán si corresponde.</p>
