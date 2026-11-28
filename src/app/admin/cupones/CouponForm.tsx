@@ -1,17 +1,13 @@
 "use client";
 
-import { useActionState, useRef, useEffect } from "react";
+import { useActionState } from "react";
 import { createCoupon, type ActionState } from "../actions";
-import { FormMessage, SubmitButton } from "@/components/forms";
+import { ActionForm, FormMessage, SubmitButton } from "@/components/forms";
 
 export function CouponForm() {
   const [state, action] = useActionState<ActionState, FormData>(createCoupon, null);
-  const ref = useRef<HTMLFormElement>(null);
-  useEffect(() => {
-    if (state?.ok) ref.current?.reset();
-  }, [state]);
   return (
-    <form ref={ref} action={action} className="card grid gap-4 p-6 sm:grid-cols-2 lg:grid-cols-4">
+    <ActionForm action={action} state={state} resetOnSuccess className="card grid gap-4 p-6 sm:grid-cols-2 lg:grid-cols-4">
       <div className="sm:col-span-2 lg:col-span-4"><p className="font-medium text-espresso">Nuevo cupón</p></div>
       <div><label className="label" htmlFor="code">Código</label><input id="code" name="code" required className="input uppercase" placeholder="BIENVENIDA10" maxLength={30} /></div>
       <div>
@@ -25,6 +21,6 @@ export function CouponForm() {
       <div><label className="label" htmlFor="expires_at">Caduca el</label><input id="expires_at" name="expires_at" type="date" className="input" /></div>
       <div className="flex items-end"><SubmitButton className="btn-primary w-full">Crear cupón</SubmitButton></div>
       <div className="sm:col-span-2 lg:col-span-4"><FormMessage state={state} /></div>
-    </form>
+    </ActionForm>
   );
 }

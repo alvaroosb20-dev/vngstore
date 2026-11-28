@@ -2,7 +2,7 @@
 
 import { useActionState, useMemo, useState } from "react";
 import { saveStoreMode, type ActionState } from "../actions";
-import { FormMessage, SubmitButton } from "@/components/forms";
+import { ActionForm, FormMessage, SubmitButton } from "@/components/forms";
 import { Countdown } from "@/components/store-mode/Countdown";
 import type { StoreMode, StoreModeSettings } from "@/lib/store-mode-shared";
 
@@ -42,7 +42,7 @@ export function StoreModeForm({ initial }: { initial: StoreModeSettings }) {
   const D = 24 * H;
 
   return (
-    <form action={action} className="grid gap-6 xl:grid-cols-[1fr_360px]">
+    <ActionForm action={action} state={state} className="grid gap-6 xl:grid-cols-[1fr_360px]">
       <input type="hidden" name="store_mode" value={mode} />
       <input type="hidden" name="launch_at" value={iso} />
 
@@ -170,6 +170,6 @@ export function StoreModeForm({ initial }: { initial: StoreModeSettings }) {
           <SubmitButton className="btn-primary w-full py-3.5" pendingText="Guardando…">Guardar y aplicar</SubmitButton>
         </div>
       </aside>
-    </form>
+    </ActionForm>
   );
 }

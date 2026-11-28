@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { applyBulkDiscount, removeBulkDiscount, type ActionState } from "../actions";
-import { FormMessage, SubmitButton } from "@/components/forms";
+import { ActionForm, FormMessage, SubmitButton } from "@/components/forms";
 
 export function BulkDiscountForm({ categories }: { categories: { id: string; name: string }[] }) {
   const [applyState, apply] = useActionState<ActionState, FormData>(applyBulkDiscount, null);
@@ -21,7 +21,7 @@ export function BulkDiscountForm({ categories }: { categories: { id: string; nam
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <form action={apply} className="card space-y-4 p-6">
+      <ActionForm action={apply} state={applyState} className="card space-y-4 p-6">
         <div>
           <p className="font-medium text-espresso">Aplicar rebajas</p>
           <p className="mt-1 text-sm text-espresso-500">
@@ -48,9 +48,9 @@ export function BulkDiscountForm({ categories }: { categories: { id: string; nam
         </div>
         <FormMessage state={applyState} />
         <SubmitButton className="btn-primary w-full" pendingText="Aplicando…">Aplicar descuento</SubmitButton>
-      </form>
+      </ActionForm>
 
-      <form action={remove} className="card space-y-4 p-6">
+      <ActionForm action={remove} state={removeState} className="card space-y-4 p-6">
         <div>
           <p className="font-medium text-espresso">Terminar rebajas</p>
           <p className="mt-1 text-sm text-espresso-500">Devuelve los productos a su precio original y quita el precio tachado.</p>
@@ -61,7 +61,7 @@ export function BulkDiscountForm({ categories }: { categories: { id: string; nam
         </div>
         <FormMessage state={removeState} />
         <SubmitButton className="btn-outline w-full" pendingText="Quitando…">Quitar ofertas</SubmitButton>
-      </form>
+      </ActionForm>
     </div>
   );
 }

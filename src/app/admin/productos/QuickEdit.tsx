@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionForm } from "@/components/forms";
 import { useActionState, useState } from "react";
 import { quickUpdateProduct, type ActionState } from "../actions";
 import { centsToInput } from "@/lib/format";
@@ -12,7 +13,7 @@ export function QuickEdit({ id, priceCents, status }: { id: string; priceCents: 
   const dirty = price !== centsToInput(priceCents) || st !== status;
 
   return (
-    <form action={action} className="flex flex-wrap items-center gap-2">
+    <ActionForm action={action} state={state} className="flex flex-wrap items-center gap-2">
       <input type="hidden" name="id" value={id} />
       <div className="relative">
         <input
@@ -34,6 +35,6 @@ export function QuickEdit({ id, priceCents, status }: { id: string; priceCents: 
         {pending ? "…" : "Guardar"}
       </button>
       {state && <span className={`text-xs ${state.ok ? "text-emerald-700" : "text-rose-700"}`}>{state.message}</span>}
-    </form>
+    </ActionForm>
   );
 }

@@ -104,7 +104,7 @@ export async function saveProduct(_: ActionState, formData: FormData): Promise<A
   const compareAt = d.compare_at ? parseEurosToCents(d.compare_at) : null;
   if (d.compare_at && compareAt == null) return { ok: false, message: "Precio anterior no válido" };
   if (compareAt != null && compareAt <= price) return { ok: false, message: "El precio anterior debe ser mayor que el actual para mostrarse como oferta" };
-  if (d.status === "active" && price <= 0) return { ok: false, message: "Pon un precio mayor que 0 antes de publicar el producto" };
+  // Se puede publicar sin precio: se muestra como «Próximamente» y no se puede comprar (el pago lo rechaza).
 
   const variantRows = [];
   for (const [i, v] of d.variants.entries()) {
@@ -400,7 +400,6 @@ export async function quickUpdateProduct(_: ActionState, formData: FormData): Pr
   const price = parseEurosToCents(String(formData.get("price") ?? ""));
   if (!id.success || !status.success) return { ok: false, message: "Datos no válidos" };
   if (price == null) return { ok: false, message: "Precio no válido" };
-  if (status.data === "active" && price <= 0) return { ok: false, message: "Pon un precio para publicar" };
 
   const db = createAdminClient();
   const { data: current } = await db.from("products").select("compare_at_cents").eq("id", id.data).single();

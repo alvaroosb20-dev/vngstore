@@ -2,14 +2,14 @@
 
 import { useActionState } from "react";
 import { updateOrder, type ActionState } from "../../actions";
-import { FormMessage, SubmitButton } from "@/components/forms";
+import { ActionForm, FormMessage, SubmitButton } from "@/components/forms";
 import { ORDER_STATUS_LABEL } from "@/lib/format";
 import type { Order } from "@/lib/types";
 
 export function OrderUpdateForm({ order }: { order: Order }) {
   const [state, action] = useActionState<ActionState, FormData>(updateOrder, null);
   return (
-    <form action={action} className="card space-y-4 p-6">
+    <ActionForm action={action} state={state} className="card space-y-4 p-6">
       <p className="font-medium text-espresso">Gestionar pedido</p>
       <input type="hidden" name="id" value={order.id} />
       <div>
@@ -39,6 +39,6 @@ export function OrderUpdateForm({ order }: { order: Order }) {
       <FormMessage state={state} />
       <SubmitButton>Guardar</SubmitButton>
       <p className="text-xs text-espresso-500">Para reembolsar, hazlo desde Stripe: el pedido pasará a «Reembolsado» automáticamente.</p>
-    </form>
+    </ActionForm>
   );
 }

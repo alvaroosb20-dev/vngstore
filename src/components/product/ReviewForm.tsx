@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionForm } from "@/components/forms";
 import { useActionState, useState } from "react";
 import { submitReview, type ReviewState } from "@/app/actions/reviews";
 import { StarIcon } from "@/components/icons";
@@ -11,7 +12,7 @@ export function ReviewForm({ productId }: { productId: string }) {
   if (state?.ok) return <p className="card p-6 text-sm text-espresso-700">{state.message}</p>;
 
   return (
-    <form action={action} className="card space-y-4 p-6">
+    <ActionForm action={action} state={state} resetOnSuccess className="card space-y-4 p-6">
       <p className="font-serif text-xl text-espresso">Escribe tu valoración</p>
       <input type="hidden" name="productId" value={productId} />
       <input type="hidden" name="rating" value={rating} />
@@ -28,6 +29,6 @@ export function ReviewForm({ productId }: { productId: string }) {
       <button className="btn-primary" disabled={pending}>
         {pending ? "Enviando…" : "Publicar valoración"}
       </button>
-    </form>
+    </ActionForm>
   );
 }

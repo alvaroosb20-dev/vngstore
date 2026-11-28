@@ -6,7 +6,7 @@ import { createImageUploadUrl, saveProduct, type ActionState } from "../actions"
 import { createClient } from "@/lib/supabase/client";
 import { centsToInput, formatPrice, parseEurosToCents, slugify } from "@/lib/format";
 import { applyOffer, discountPercent, removeOffer } from "@/lib/discount";
-import { FormMessage, SubmitButton } from "@/components/forms";
+import { ActionForm, FormMessage, SubmitButton } from "@/components/forms";
 import type { Category, Product } from "@/lib/types";
 
 interface VariantRow {
@@ -142,7 +142,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
   );
 
   return (
-    <form action={action} className="grid gap-6 xl:grid-cols-[1fr_340px]">
+    <ActionForm action={action} state={state} className="grid gap-6 xl:grid-cols-[1fr_340px]">
       {product && <input type="hidden" name="id" value={product.id} />}
       <input type="hidden" name="variants" value={variantsJson} />
       <input type="hidden" name="images" value={JSON.stringify(images)} />
@@ -372,6 +372,6 @@ export function ProductForm({ product, categories }: { product?: Product; catego
           {uploading > 0 && <p className="text-center text-xs text-espresso-500">Espera a que terminen de subir las fotos antes de guardar.</p>}
         </div>
       </div>
-    </form>
+    </ActionForm>
   );
 }

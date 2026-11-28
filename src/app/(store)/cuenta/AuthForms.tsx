@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { requestPasswordReset, signIn, signUp, updatePassword, type FormState } from "@/app/actions/auth";
-import { Field, FormMessage, SubmitButton } from "@/components/forms";
+import { ActionForm, Field, FormMessage, SubmitButton } from "@/components/forms";
 
 export function AuthCard({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
   return (
@@ -20,7 +20,7 @@ export function AuthCard({ title, subtitle, children }: { title: string; subtitl
 export function LoginForm({ next, linkError }: { next: string; linkError: boolean }) {
   const [state, action] = useActionState<FormState, FormData>(signIn, null);
   return (
-    <form action={action} className="space-y-5">
+    <ActionForm action={action} state={state} className="space-y-5">
       {linkError && <FormMessage state={{ ok: false, message: "El enlace no es válido o ha caducado. Inténtalo de nuevo." }} />}
       <input type="hidden" name="next" value={next} />
       <Field label="Email" name="email" type="email" autoComplete="email" required />
@@ -33,7 +33,7 @@ export function LoginForm({ next, linkError }: { next: string; linkError: boolea
       <p className="text-center text-sm text-espresso-500">
         ¿No tienes cuenta? <Link href={`/cuenta/registro${next !== "/cuenta" ? `?next=${encodeURIComponent(next)}` : ""}`} className="text-espresso underline">Regístrate</Link>
       </p>
-    </form>
+    </ActionForm>
   );
 }
 
@@ -41,7 +41,7 @@ export function RegisterForm() {
   const [state, action] = useActionState<FormState, FormData>(signUp, null);
   if (state?.ok) return <FormMessage state={state} />;
   return (
-    <form action={action} className="space-y-5">
+    <ActionForm action={action} state={state} className="space-y-5">
       <Field label="Nombre y apellidos" name="fullName" autoComplete="name" required maxLength={120} />
       <Field label="Email" name="email" type="email" autoComplete="email" required />
       <Field label="Contraseña" name="password" type="password" autoComplete="new-password" required minLength={8} />
@@ -55,7 +55,7 @@ export function RegisterForm() {
       <p className="text-center text-sm text-espresso-500">
         ¿Ya tienes cuenta? <Link href="/cuenta/login" className="text-espresso underline">Inicia sesión</Link>
       </p>
-    </form>
+    </ActionForm>
   );
 }
 
@@ -63,23 +63,23 @@ export function RecoverForm() {
   const [state, action] = useActionState<FormState, FormData>(requestPasswordReset, null);
   if (state?.ok) return <FormMessage state={state} />;
   return (
-    <form action={action} className="space-y-5">
+    <ActionForm action={action} state={state} className="space-y-5">
       <Field label="Email" name="email" type="email" autoComplete="email" required />
       <FormMessage state={state} />
       <SubmitButton className="btn-primary w-full py-3.5" pendingText="Enviando…">Enviar enlace</SubmitButton>
       <p className="text-center text-sm"><Link href="/cuenta/login" className="text-espresso-500 underline">Volver a iniciar sesión</Link></p>
-    </form>
+    </ActionForm>
   );
 }
 
 export function NewPasswordForm() {
   const [state, action] = useActionState<FormState, FormData>(updatePassword, null);
   return (
-    <form action={action} className="space-y-5">
+    <ActionForm action={action} state={state} className="space-y-5">
       <Field label="Nueva contraseña" name="password" type="password" autoComplete="new-password" required minLength={8} />
       <Field label="Repite la contraseña" name="confirm" type="password" autoComplete="new-password" required minLength={8} />
       <FormMessage state={state} />
       <SubmitButton className="btn-primary w-full py-3.5">Guardar contraseña</SubmitButton>
-    </form>
+    </ActionForm>
   );
 }

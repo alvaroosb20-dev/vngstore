@@ -2,14 +2,14 @@
 
 import { useActionState } from "react";
 import { saveCategory, saveSettings, saveTaxSettings, type ActionState } from "../actions";
-import { FormMessage, SubmitButton } from "@/components/forms";
+import { ActionForm, FormMessage, SubmitButton } from "@/components/forms";
 import { centsToInput } from "@/lib/format";
 import type { Category, Settings } from "@/lib/types";
 
 export function ShippingForm({ settings }: { settings: Settings }) {
   const [state, action] = useActionState<ActionState, FormData>(saveSettings, null);
   return (
-    <form action={action} className="card space-y-4 p-6">
+    <ActionForm action={action} state={state} className="card space-y-4 p-6">
       <p className="font-medium text-espresso">Envíos</p>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
@@ -23,14 +23,14 @@ export function ShippingForm({ settings }: { settings: Settings }) {
       </div>
       <FormMessage state={state} />
       <SubmitButton>Guardar envíos</SubmitButton>
-    </form>
+    </ActionForm>
   );
 }
 
 export function TaxForm({ settings }: { settings: Settings }) {
   const [state, action] = useActionState<ActionState, FormData>(saveTaxSettings, null);
   return (
-    <form action={action} className="card space-y-4 p-6">
+    <ActionForm action={action} state={state} className="card space-y-4 p-6">
       <div>
         <p className="font-medium text-espresso">Impuestos (IVA e IGIC)</p>
         <p className="mt-1 text-xs leading-relaxed text-espresso-500">
@@ -56,20 +56,20 @@ export function TaxForm({ settings }: { settings: Settings }) {
       </div>
       <FormMessage state={state} />
       <SubmitButton>Guardar impuestos</SubmitButton>
-    </form>
+    </ActionForm>
   );
 }
 
 export function CategoryForm({ category }: { category?: Category }) {
   const [state, action] = useActionState<ActionState, FormData>(saveCategory, null);
   return (
-    <form action={action} className="grid gap-3 sm:grid-cols-[1fr_1.5fr_90px_auto] sm:items-end">
+    <ActionForm action={action} state={state} className="grid gap-3 sm:grid-cols-[1fr_1.5fr_90px_auto] sm:items-end">
       {category && <input type="hidden" name="id" value={category.id} />}
       <div><label className="label">Nombre</label><input name="name" defaultValue={category?.name} required className="input py-2.5" /></div>
       <div><label className="label">Descripción</label><input name="description" defaultValue={category?.description ?? ""} className="input py-2.5" /></div>
       <div><label className="label">Orden</label><input name="position" inputMode="numeric" defaultValue={category?.position ?? 0} className="input py-2.5" /></div>
       <SubmitButton className="btn-outline py-2.5">{category ? "Guardar" : "Añadir"}</SubmitButton>
       {state && <div className="sm:col-span-4"><FormMessage state={state} /></div>}
-    </form>
+    </ActionForm>
   );
 }

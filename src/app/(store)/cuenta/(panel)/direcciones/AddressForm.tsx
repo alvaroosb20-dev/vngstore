@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useState } from "react";
 import { saveAddress, type FormState } from "@/app/actions/account";
-import { Field, FormMessage, SubmitButton } from "@/components/forms";
+import { ActionForm, Field, FormMessage, SubmitButton } from "@/components/forms";
 import type { Address } from "@/lib/types";
 
 export function AddressForm({ address, onDone }: { address?: Address; onDone?: () => void }) {
@@ -11,7 +11,7 @@ export function AddressForm({ address, onDone }: { address?: Address; onDone?: (
     if (state?.ok) onDone?.();
   }, [state, onDone]);
   return (
-    <form action={action} className="grid gap-4 sm:grid-cols-2">
+    <ActionForm action={action} state={state} className="grid gap-4 sm:grid-cols-2">
       {address && <input type="hidden" name="id" value={address.id} />}
       <div className="sm:col-span-2"><Field label="Destinatario" name="full_name" defaultValue={address?.full_name} required autoComplete="name" /></div>
       <div className="sm:col-span-2"><Field label="Dirección" name="line1" defaultValue={address?.line1} required autoComplete="address-line1" /></div>
@@ -25,7 +25,7 @@ export function AddressForm({ address, onDone }: { address?: Address; onDone?: (
       </label>
       <div className="sm:col-span-2"><FormMessage state={state} /></div>
       <div className="sm:col-span-2"><SubmitButton>Guardar dirección</SubmitButton></div>
-    </form>
+    </ActionForm>
   );
 }
 

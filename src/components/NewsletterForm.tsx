@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionForm } from "@/components/forms";
 import Link from "next/link";
 import { useActionState } from "react";
 import { subscribeNewsletter, type NewsletterState } from "@/app/actions/newsletter";
@@ -12,7 +13,7 @@ export function NewsletterForm() {
   }
 
   return (
-    <form action={action} className="mx-auto w-full max-w-md">
+    <ActionForm action={action} state={state} resetOnSuccess className="mx-auto w-full max-w-md">
       <div className="flex flex-col gap-3 sm:flex-row">
         <input type="email" name="email" required placeholder="tu@email.com" className="input flex-1 rounded-full" aria-label="Email" autoComplete="email" />
         <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
@@ -28,6 +29,6 @@ export function NewsletterForm() {
         </span>
       </label>
       {state && !state.ok && <p className="mt-2 text-sm text-rose-700">{state.message}</p>}
-    </form>
+    </ActionForm>
   );
 }
