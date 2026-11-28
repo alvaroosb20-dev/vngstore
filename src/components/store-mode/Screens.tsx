@@ -6,9 +6,9 @@ import type { StoreModeSettings } from "@/lib/store-mode-shared";
 import { Countdown } from "./Countdown";
 
 const LAUNCH_PHOTOS = [
-  { src: "/products/colgante-angel-puesto.jpg", alt: "Colgante Ángel VNG" },
+  { src: "/products/colgante-angel-puesto-cerca.jpg", alt: "Colgante Ángel VNG" },
   { src: "/products/camiseta-angel-cobre-percha.jpg", alt: "Camiseta Ángel VNG" },
-  { src: "/products/pendientes-infinito-puestos.jpg", alt: "Pendientes Infinito Corazón VNG" },
+  { src: "/products/pendientes-infinito-puesto.jpg", alt: "Pendientes Infinito Corazón VNG" },
 ];
 
 function Footer() {

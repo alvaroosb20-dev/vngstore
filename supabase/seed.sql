@@ -1,6 +1,6 @@
 -- =====================================================================
 -- VNG Store — datos iniciales (generado desde src/lib/catalog-data.ts)
--- Crea las categorías y los 14 productos en estado BORRADOR, con precio 0 y stock 0.
+-- Crea las categorías y los 15 productos en estado BORRADOR, con precio 0 y stock 0.
 -- No se venden hasta que en /admin les pongas precio y stock y los marques como "Publicado".
 -- Ejecutar DESPUÉS de las migraciones (0001 y 0002), en un proyecto vacío.
 -- =====================================================================
@@ -130,13 +130,11 @@ with p as (
   ) returning id
 )
 insert into public.product_images (product_id, url, alt, position)
-select id, '/products/pendientes-infinito.jpg', 'Pendientes Infinito Corazón de plata de ley 925', 0 from p
+select id, '/products/pendientes-infinito-producto.jpg', 'Pendientes Infinito Corazón de plata de ley 925, con el sello 925', 0 from p
 union all
-select id, '/products/pendientes-infinito-puestos.jpg', 'Pendiente Infinito Corazón puesto', 1 from p
+select id, '/products/pendientes-infinito-puesto.jpg', 'Pendiente Infinito Corazón puesto', 1 from p
 union all
-select id, '/products/pendientes-infinito-puestos-2.jpg', 'Pendiente Infinito Corazón puesto, vista de cerca', 2 from p
-union all
-select id, '/products/pendientes-infinito-ficha.jpg', 'Ficha técnica de los Pendientes Infinito Corazón con medidas', 3 from p;
+select id, '/products/pendientes-infinito-puesto-detalle.jpg', 'Pendiente Infinito Corazón puesto, vista de cerca', 2 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -170,6 +168,30 @@ from public.products p
 cross join (values ('Única', 'Lila', 'VNG-PEN-LILA', 0)) as v(size, color, sku, pos)
 where p.slug = 'pendientes-cabujon-lila';
 
+-- Pendientes Cabujón Verde
+with p as (
+  insert into public.products (slug, name, summary, description, details, category_id, price_cents, status, featured, is_new)
+  values (
+    'pendientes-cabujon-verde',
+    'Pendientes Cabujón Verde',
+    'Cabujón redondo facetado en tono verde, con bisel en tono dorado envejecido y cierre de palanca.',
+    'Pendientes con un cabujón redondo facetado en tono verde con vetas, enmarcado en un bisel en tono dorado envejecido. Cierre de palanca que se abre y se cierra con un clic, cómodo de poner y quitar.',
+    'Cabujón redondo facetado en tono verde · Bisel en tono dorado envejecido · Cierre de palanca',
+    (select id from public.categories where slug = 'pendientes'),
+    0, 'draft', false, true
+  ) returning id
+)
+insert into public.product_images (product_id, url, alt, position)
+select id, '/products/pendientes-cabujon-verde.jpg', 'Pendientes Cabujón Verde VNG', 0 from p
+union all
+select id, '/products/pendientes-cabujon-verde-puesto.jpg', 'Pendiente Cabujón Verde VNG puesto', 1 from p;
+
+insert into public.product_variants (product_id, size, color, sku, stock, position)
+select p.id, v.size, v.color, v.sku, 0, v.pos
+from public.products p
+cross join (values ('Única', 'Verde', 'VNG-PEN-VERDE', 0)) as v(size, color, sku, pos)
+where p.slug = 'pendientes-cabujon-verde';
+
 -- Pendientes Mariquita
 with p as (
   insert into public.products (slug, name, summary, description, details, category_id, price_cents, status, featured, is_new)
@@ -184,11 +206,9 @@ with p as (
   ) returning id
 )
 insert into public.product_images (product_id, url, alt, position)
-select id, '/products/pendientes-mariquita.jpg', 'Pendientes Mariquita en su caja', 0 from p
+select id, '/products/pendientes-mariquita-caja.jpg', 'Pendientes Mariquita en su caja', 0 from p
 union all
-select id, '/products/pendientes-mariquita-detalle.jpg', 'Pendientes Mariquita, detalle en la mano y en caja', 1 from p
-union all
-select id, '/products/pendientes-mariquita-puestos.jpg', 'Pendiente Mariquita puesto', 2 from p;
+select id, '/products/pendientes-mariquita-puesto.jpg', 'Pendiente Mariquita puesto', 1 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -280,7 +300,7 @@ with p as (
 insert into public.product_images (product_id, url, alt, position)
 select id, '/products/colgante-pez.jpg', 'Colgante Pez VNG en tono oro rosa', 0 from p
 union all
-select id, '/products/colgante-pez-puesto.jpg', 'Colgante Pez VNG puesto, con la plaquita VNG en la cadena', 1 from p;
+select id, '/products/colgante-pez-cuello.jpg', 'Colgante Pez VNG puesto, con la plaquita VNG en la cadena', 1 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -294,17 +314,17 @@ with p as (
   values (
     'colgante-trebol',
     'Colgante Trébol',
-    'Trébol de cuatro hojas en Plata de Ley 925, con corazones calados y circonita central.',
-    'Colgante en Plata de Ley 925 con forma de trébol de cuatro hojas: cada hoja es un corazón calado y en el centro brilla una circonita engastada. Acabado pulido espejo. Incluye la plaquita grabada VNG en la cadena.',
-    'Plata de Ley 925 (Sterling Silver) · Acabado pulido espejo · Circonita brillante engastada en el centro · Altura: 2,0 cm · Ancho total: 2,0 cm · Plaquita VNG de 5 × 8 mm',
+    'Trébol de cuatro hojas en plata de primera ley 925, con circonita brillante en el centro.',
+    'A veces buscamos la fortuna fuera, sin saber que el mayor tesoro ya habita en nuestro interior. Una pieza creada con un mensaje muy claro: recordarte que la verdadera suerte ya está dentro de ti, así como tu propia fuerza y luz cada día. Trébol de cuatro hojas en plata de primera ley 925 con acabado en pulido espejo y una circonita brillante engastada en el centro. Diseño exclusivo y propio de VNG Store. Se entrega en su estuche exclusivo de VNG Store.',
+    'Plata de Ley 925 (plata de primera ley) · Acabado en pulido espejo · Circonita brillante engastada en el centro · Medidas del colgante: 2,0 cm de alto × 2,0 cm de ancho · Largo de la cadena: 42 cm + 3 cm · Plaquita VNG de 5 × 8 mm · Diseño exclusivo y propio de VNG Store · Se entrega en su estuche exclusivo de VNG Store',
     (select id from public.categories where slug = 'colgantes'),
     0, 'draft', true, false
   ) returning id
 )
 insert into public.product_images (product_id, url, alt, position)
-select id, '/products/colgante-trebol-mano.jpg', 'Colgante Trébol VNG de plata en la mano', 0 from p
+select id, '/products/colgante-trebol-puesto.jpg', 'Colgante Trébol VNG puesto, con la plaquita VNG en la cadena', 0 from p
 union all
-select id, '/products/colgante-trebol-ficha.jpg', 'Ficha técnica del Colgante Trébol con medidas', 1 from p;
+select id, '/products/colgante-trebol-diseno.jpg', 'Dibujo del diseño del Colgante Trébol VNG', 1 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -326,11 +346,9 @@ with p as (
   ) returning id
 )
 insert into public.product_images (product_id, url, alt, position)
-select id, '/products/colgante-menina.jpg', 'Colgante Menina VNG de plata', 0 from p
+select id, '/products/colgante-menina-puesto.jpg', 'Colgante Menina VNG puesto, con la plaquita VNG en la cadena', 0 from p
 union all
-select id, '/products/colgante-menina-detalle.jpg', 'Colgante Menina VNG sobre terciopelo oscuro', 1 from p
-union all
-select id, '/products/colgante-menina-ficha.jpg', 'Ficha técnica del Colgante Menina con medidas', 2 from p;
+select id, '/products/colgante-menina-diseno.jpg', 'Dibujo del diseño del Colgante Menina VNG', 1 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos
@@ -352,11 +370,15 @@ with p as (
   ) returning id
 )
 insert into public.product_images (product_id, url, alt, position)
-select id, '/products/colgante-angel.jpg', 'Colgante Ángel VNG de plata en su caja', 0 from p
+select id, '/products/colgante-angel-estuche.jpg', 'Colgante Ángel VNG en su estuche VNG', 0 from p
 union all
-select id, '/products/colgante-angel-puesto.jpg', 'Colgante Ángel VNG puesto', 1 from p
+select id, '/products/colgante-angel-mano.jpg', 'Colgante Ángel VNG en la mano, con la plaquita VNG', 1 from p
 union all
-select id, '/products/colgante-angel-ficha.jpg', 'Ficha técnica del Colgante Ángel con medidas', 2 from p;
+select id, '/products/colgante-angel-puesto-cerca.jpg', 'Colgante Ángel VNG puesto', 2 from p
+union all
+select id, '/products/colgante-angel-puesto-sonrisa.jpg', 'Colgante Ángel VNG puesto, vista completa', 3 from p
+union all
+select id, '/products/colgante-angel-diseno.jpg', 'Dibujo a una línea del diseño del Colgante Ángel VNG', 4 from p;
 
 insert into public.product_variants (product_id, size, color, sku, stock, position)
 select p.id, v.size, v.color, v.sku, 0, v.pos

@@ -16,8 +16,8 @@ export const revalidate = 0;
 const CATEGORY_FALLBACK: Record<string, string> = {
   camisetas: "/products/camiseta-angel-cobre-percha.jpg",
   bolsos: "/products/tote-angel-natural-colgada.jpg",
-  pendientes: "/products/pendientes-infinito-puestos.jpg",
-  colgantes: "/products/colgantes-coleccion-mano.jpg",
+  pendientes: "/products/pendientes-infinito-puesto.jpg",
+  colgantes: "/products/colgante-angel-puesto-cerca.jpg",
 };
 
 export default async function HomePage() {
@@ -70,7 +70,7 @@ export default async function HomePage() {
             </div>
             <div className="absolute -bottom-6 -left-4 hidden w-40 overflow-hidden rounded-2xl border-4 border-cream-50 shadow-xl sm:block lg:w-48">
               <div className="relative aspect-[4/5]">
-                <Image src="/products/colgante-angel.jpg" alt="Colgante Ángel VNG" fill sizes="200px" className="object-cover" />
+                <Image src="/products/colgante-angel-estuche.jpg" alt="Colgante Ángel VNG" fill sizes="200px" className="object-cover" />
               </div>
             </div>
           </div>
