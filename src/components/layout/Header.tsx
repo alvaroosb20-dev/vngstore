@@ -8,7 +8,7 @@ import { useCart } from "@/components/cart/CartProvider";
 import { BagIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon } from "@/components/icons";
 
 interface Props {
-  categories: { slug: string; name: string }[];
+  categories: { slug: string; name: string; description?: string | null }[];
   loggedIn: boolean;
   isAdmin: boolean;
 }
@@ -47,9 +47,10 @@ export function Header({ categories, loggedIn, isAdmin }: Props) {
     };
   }, [menuOpen]);
 
-  const nav = [
-    { href: "/tienda", label: "Tienda" },
-    ...categories.map((c) => ({ href: `/tienda?categoria=${c.slug}`, label: c.name })),
+  const nav: { href: string; label: string; sub?: string | null }[] = [
+    { href: "/", label: "Inicio" },
+    ...categories.map((c) => ({ href: `/tienda?categoria=${c.slug}`, label: c.name, sub: c.description })),
+    { href: "/tienda", label: "Ver toda la tienda" },
     { href: "/tienda?orden=new", label: "Novedades" },
     { href: "/tienda?ofertas=1", label: "Ofertas" },
     { href: "/historia", label: "Nuestra historia" },
@@ -137,7 +138,7 @@ export function Header({ categories, loggedIn, isAdmin }: Props) {
                 ref={searchRef}
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="Buscar camisetas, bolsos, joyería…"
+                placeholder="Buscar joyas, bolsos, camisetas…"
                 className="w-full bg-transparent text-lg text-espresso placeholder:text-espresso-300 focus:outline-none"
                 aria-label="Buscar"
                 maxLength={80}
@@ -168,9 +169,10 @@ export function Header({ categories, loggedIn, isAdmin }: Props) {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className="border-b border-espresso/10 py-3.5 font-serif text-[1.6rem] leading-tight text-espresso active:text-copper-600"
+                    className="border-b border-espresso/10 py-3.5 text-espresso active:text-copper-600"
                   >
-                    {item.label}
+                    <span className="block font-serif text-[1.6rem] leading-tight">{item.label}</span>
+                    {item.sub && <span className="mt-1 block text-[13px] leading-snug text-espresso-500">{item.sub}</span>}
                   </Link>
                 ))}
               </nav>

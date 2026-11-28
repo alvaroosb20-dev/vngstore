@@ -34,11 +34,19 @@ export interface SeedProduct {
 }
 
 export const seedCategories: SeedCategory[] = [
-  { slug: "camisetas", name: "Camisetas", description: "El ángel VNG a una sola línea.", position: 1 },
-  { slug: "bolsos", name: "Bolsos", description: "Tote bags para el día a día.", position: 2 },
-  { slug: "pendientes", name: "Pendientes", description: "Pequeños símbolos para llevar cerca.", position: 3 },
-  { slug: "colgantes", name: "Colgantes", description: "Piezas que acompañan, con la plaquita VNG.", position: 4 },
+  { slug: "joyas-diseno-propio", name: "Joyas Diseño Propio", description: "Creaciones exclusivas en plata", position: 1 },
+  { slug: "otras-joyas", name: "Otras Joyas", description: "Piezas en acero y piedras", position: 2 },
+  { slug: "accesorios", name: "Accesorios", description: "Bolsos, carteras y complementos", position: 3 },
+  { slug: "moda", name: "Moda", description: "Camisetas, sudaderas y más", position: 4 },
 ];
+
+/** Categorías anteriores → nuevas (para enlaces antiguos) */
+export const LEGACY_CATEGORY: Record<string, string> = {
+  camisetas: "moda",
+  bolsos: "accesorios",
+  pendientes: "otras-joyas",
+  colgantes: "joyas-diseno-propio",
+};
 
 const TEE_SIZES = ["XS", "S", "M", "L", "XL"];
 
@@ -46,7 +54,7 @@ export const seedProducts: SeedProduct[] = [
   {
     slug: "camiseta-angel",
     name: "Camiseta Ángel",
-    category: "camisetas",
+    category: "moda",
     summary: "El ángel VNG a una sola línea, en tres estampados: negro, negro y cobre, o todo cobre.",
     description:
       "Camiseta en color crudo con la ilustración del ángel VNG dibujada a una sola línea. Elige el estampado: el ángel en trazo negro, la silueta en negro con el ala en cobre, o el ángel completo en cobre. Logotipo VNG en la manga y etiqueta VNG Store en el cuello.",
@@ -75,7 +83,7 @@ export const seedProducts: SeedProduct[] = [
   {
     slug: "tote-angel",
     name: "Tote Bag Ángel",
-    category: "bolsos",
+    category: "accesorios",
     summary: "Bolsa de tela con el ángel VNG a una sola línea: natural, marrón o bicolor.",
     description:
       "Tote bag de tela con la ilustración del ángel VNG dibujada a una sola línea. Elige entre tres versiones: color natural con trazo negro, marrón con trazo cobre, o natural bicolor con la silueta en negro y el ala en cobre. Asas largas para llevarla al hombro.",
@@ -105,7 +113,7 @@ export const seedProducts: SeedProduct[] = [
   {
     slug: "pendientes-infinito-corazon",
     name: "Pendientes Infinito Corazón",
-    category: "pendientes",
+    category: "otras-joyas",
     summary: "Plata de Ley 925 con un corazón pulido dentro del símbolo del infinito.",
     description:
       "Pendientes de botón en Plata de Ley 925 con forma de infinito y un pequeño corazón pulido en su interior. Un símbolo de los vínculos que permanecen, en un tamaño discreto para llevar a diario. Incluyen cierre de mariposa y llevan el sello de pureza 925 visible.",
@@ -130,7 +138,7 @@ export const seedProducts: SeedProduct[] = [
   {
     slug: "pendientes-cabujon-lila",
     name: "Pendientes Cabujón Lila",
-    category: "pendientes",
+    category: "otras-joyas",
     summary: "Cabujón redondo en tono lila con brillo nacarado y cierre de palanca.",
     description:
       "Pendientes con un cabujón redondo en tono lila de brillo nacarado, enmarcado en un bisel plateado. Cierre de palanca que se abre y se cierra con un clic, cómodo de poner y quitar.",
@@ -147,7 +155,7 @@ export const seedProducts: SeedProduct[] = [
   {
     slug: "pendientes-cabujon-verde",
     name: "Pendientes Cabujón Verde",
-    category: "pendientes",
+    category: "otras-joyas",
     summary: "Cabujón redondo facetado en tono verde, con bisel en tono dorado envejecido y cierre de palanca.",
     description:
       "Pendientes con un cabujón redondo facetado en tono verde con vetas, enmarcado en un bisel en tono dorado envejecido. Cierre de palanca que se abre y se cierra con un clic, cómodo de poner y quitar.",
@@ -164,7 +172,7 @@ export const seedProducts: SeedProduct[] = [
   {
     slug: "pendientes-mariquita",
     name: "Pendientes Mariquita",
-    category: "pendientes",
+    category: "otras-joyas",
     summary: "Mariquita en relieve que cuelga de un gancho, en tono plateado.",
     description:
       "Pendientes colgantes con una pequeña mariquita en relieve en tono plateado, suspendida de un gancho. Un guiño a la buena suerte para llevar todos los días.",
@@ -180,7 +188,7 @@ export const seedProducts: SeedProduct[] = [
   {
     slug: "pendientes-espiral",
     name: "Pendientes Espiral",
-    category: "pendientes",
+    category: "otras-joyas",
     summary: "Espiral de contorno redondeado en acabado plateado mate, con cierre de gancho.",
     description:
       "Pendientes colgantes con forma de espiral de contorno redondeado y acabado plateado mate, suspendidos de un gancho. Una forma orgánica y sencilla para llevar a diario.",
@@ -197,7 +205,7 @@ export const seedProducts: SeedProduct[] = [
   {
     slug: "pendientes-flores-perlas",
     name: "Pendientes Flores y Perlas",
-    category: "pendientes",
+    category: "otras-joyas",
     summary: "Plaquita cuadrada color marfil con flores violetas y dos cuentas blancas tipo perla.",
     description:
       "Pendientes colgantes con una plaquita cuadrada en color marfil decorada con flores en tono violeta y hojas verdes. Sobre la plaquita, dos cuentas blancas tipo perla, y cierre de gancho.",
@@ -211,7 +219,7 @@ export const seedProducts: SeedProduct[] = [
   {
     slug: "pendientes-filigrana-gota",
     name: "Pendientes Filigrana Gota",
-    category: "pendientes",
+    category: "otras-joyas",
     summary: "Gota calada con motivo de filigrana en tono plateado y cierre de gancho.",
     description:
       "Pendientes colgantes en forma de gota, calados con un motivo de filigrana en tono plateado. Una pieza delicada y con mucho detalle, suspendida de un gancho.",
@@ -225,7 +233,7 @@ export const seedProducts: SeedProduct[] = [
   {
     slug: "colgante-pez",
     name: "Colgante Pez",
-    category: "colgantes",
+    category: "otras-joyas",
     summary: "Silueta de pez a un solo trazo, en tono oro rosa, con piedra brillante.",
     description:
       "Colgante con la silueta de un pez dibujada en un trazo curvo que se cruza en la cola, en tono oro rosa. En su interior lleva una piedra brillante engastada con cuatro garras. La cadena incluye la plaquita grabada VNG.",
@@ -242,7 +250,7 @@ export const seedProducts: SeedProduct[] = [
   {
     slug: "colgante-trebol",
     name: "Colgante Trébol",
-    category: "colgantes",
+    category: "joyas-diseno-propio",
     summary: "Trébol de cuatro hojas en plata de primera ley 925, con circonita brillante en el centro.",
     description:
       "A veces buscamos la fortuna fuera, sin saber que el mayor tesoro ya habita en nuestro interior. Una pieza creada con un mensaje muy claro: recordarte que la verdadera suerte ya está dentro de ti, así como tu propia fuerza y luz cada día. Trébol de cuatro hojas en plata de primera ley 925 con acabado en pulido espejo y una circonita brillante engastada en el centro. Diseño exclusivo y propio de VNG Store. Se entrega en su estuche exclusivo de VNG Store.",
@@ -267,7 +275,7 @@ export const seedProducts: SeedProduct[] = [
   {
     slug: "colgante-menina",
     name: "Colgante Menina",
-    category: "colgantes",
+    category: "joyas-diseno-propio",
     summary: "Una menina calada en Plata de Ley 925, con una flor de circonita.",
     description:
       "Colgante en Plata de Ley 925 con la silueta calada de una menina, que sostiene una pequeña flor con circonita brillante engastada. Acabado pulido espejo. Incluye la plaquita grabada VNG en la cadena.",
@@ -290,7 +298,7 @@ export const seedProducts: SeedProduct[] = [
   {
     slug: "colgante-angel",
     name: "Colgante Ángel",
-    category: "colgantes",
+    category: "joyas-diseno-propio",
     summary: "El ángel VNG a una sola línea, convertido en joya de Plata de Ley 925.",
     description:
       "El símbolo de la marca hecho colgante: el ángel VNG dibujado a una sola línea, calado en Plata de Ley 925. Una pieza de protección para llevar cerca. Incluye la plaquita grabada VNG en la cadena.",

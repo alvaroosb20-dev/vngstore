@@ -14,10 +14,10 @@ export const revalidate = 0;
 
 // Imagen por defecto para cada categoría creada inicialmente
 const CATEGORY_FALLBACK: Record<string, string> = {
-  camisetas: "/products/camiseta-angel-cobre-percha.jpg",
-  bolsos: "/products/tote-angel-natural-colgada.jpg",
-  pendientes: "/products/pendientes-infinito-puesto.jpg",
-  colgantes: "/products/colgante-angel-puesto-cerca.jpg",
+  "joyas-diseno-propio": "/products/colgante-angel-puesto-cerca.jpg",
+  "otras-joyas": "/products/pendientes-cabujon-verde-puesto.jpg",
+  accesorios: "/products/tote-angel-natural-colgada.jpg",
+  moda: "/products/camiseta-angel-cobre-percha.jpg",
 };
 
 export default async function HomePage() {
@@ -118,8 +118,8 @@ export default async function HomePage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/0 to-ink/0" />
                     <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-cream-50 sm:p-6">
                       <div>
-                        <h3 className="font-serif text-2xl sm:text-3xl">{c.name}</h3>
-                        {c.description && <p className="mt-1 hidden text-sm text-cream-100/90 sm:block">{c.description}</p>}
+                        <h3 className="font-serif text-xl leading-tight sm:text-3xl">{c.name}</h3>
+                        {c.description && <p className="mt-1 text-[11px] leading-snug text-cream-100/90 sm:text-sm">{c.description}</p>}
                       </div>
                       <span className="hidden rounded-full bg-cream-50/20 p-2.5 backdrop-blur sm:inline-flex transition group-hover:bg-cream-50 group-hover:text-espresso">
                         <ArrowRight />

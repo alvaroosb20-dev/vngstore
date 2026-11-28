@@ -8,7 +8,7 @@ export const site = {
   shortName: "VNG",
   tagline: "A veces, un pequeño símbolo puede decirlo todo.",
   description:
-    "VNG Store: camisetas, tote bags, pendientes y colgantes con significado. Un símbolo de conexión, protección y libertad. Envíos a toda España.",
+    "VNG Store: joyas de diseño propio en plata, otras joyas, accesorios y moda con significado. Un símbolo de conexión, protección y libertad. Envíos a toda España.",
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductGrid } from "@/components/product/ProductCard";
+import { redirect } from "next/navigation";
+import { LEGACY_CATEGORY } from "@/lib/catalog-data";
 import { getCategories, getProducts, type CatalogFilters } from "@/lib/catalog";
 import { parseEurosToCents } from "@/lib/format";
 
@@ -11,7 +13,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
   const q = typeof sp.q === "string" ? sp.q : "";
   return {
     title: q ? `Resultados para «${q}»` : "Tienda",
-    description: "Todos los productos de VNG Store: camisetas, tote bags y joyería.",
+    description: "Todos los productos de VNG Store: joyas de diseño propio en plata, otras joyas, accesorios y moda.",
     alternates: { canonical: "/tienda" },
   };
 }
@@ -27,6 +29,12 @@ const SORTS: { value: NonNullable<CatalogFilters["sort"]>; label: string }[] = [
 export default async function ShopPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const str = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : undefined);
+  // Enlaces antiguos (camisetas, bolsos, pendientes, colgantes) → nuevas categorías
+  const legacy = str("categoria") && LEGACY_CATEGORY[str("categoria")!];
+  if (legacy) {
+    const params = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (typeof v === "string" ? [[k, k === "categoria" ? legacy : v]] : [])));
+    redirect(`/tienda?${params.toString()}`);
+  }
 
   const filters: CatalogFilters = {
     q: str("q")?.slice(0, 80),

@@ -29,7 +29,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
         </div>
       )}
       <Header
-        categories={categories.map((c) => ({ slug: c.slug, name: c.name }))}
+        categories={categories.map((c) => ({ slug: c.slug, name: c.name, description: c.description }))}
         loggedIn={!!profile}
         isAdmin={profile?.role === "admin"}
       />

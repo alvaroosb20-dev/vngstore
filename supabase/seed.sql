@@ -6,10 +6,10 @@
 -- =====================================================================
 
 insert into public.categories (slug, name, description, position) values
-  ('camisetas', 'Camisetas', 'El ángel VNG a una sola línea.', 1),
-  ('bolsos', 'Bolsos', 'Tote bags para el día a día.', 2),
-  ('pendientes', 'Pendientes', 'Pequeños símbolos para llevar cerca.', 3),
-  ('colgantes', 'Colgantes', 'Piezas que acompañan, con la plaquita VNG.', 4)
+  ('joyas-diseno-propio', 'Joyas Diseño Propio', 'Creaciones exclusivas en plata', 1),
+  ('otras-joyas', 'Otras Joyas', 'Piezas en acero y piedras', 2),
+  ('accesorios', 'Accesorios', 'Bolsos, carteras y complementos', 3),
+  ('moda', 'Moda', 'Camisetas, sudaderas y más', 4)
 on conflict (slug) do nothing;
 
 -- Camiseta Ángel
@@ -21,7 +21,7 @@ with p as (
     'El ángel VNG a una sola línea, en tres estampados: negro, negro y cobre, o todo cobre.',
     'Camiseta en color crudo con la ilustración del ángel VNG dibujada a una sola línea. Elige el estampado: el ángel en trazo negro, la silueta en negro con el ala en cobre, o el ángel completo en cobre. Logotipo VNG en la manga y etiqueta VNG Store en el cuello.',
     'Color crudo · Ilustración frontal a una línea · Tres estampados: negro, negro y cobre, o todo cobre · Logotipo VNG en la manga · Etiqueta VNG Store en el cuello',
-    (select id from public.categories where slug = 'camisetas'),
+    (select id from public.categories where slug = 'moda'),
     0, 'draft', true, true
   ) returning id
 )
@@ -55,7 +55,7 @@ with p as (
     'Bolsa de tela con el ángel VNG a una sola línea: natural, marrón o bicolor.',
     'Tote bag de tela con la ilustración del ángel VNG dibujada a una sola línea. Elige entre tres versiones: color natural con trazo negro, marrón con trazo cobre, o natural bicolor con la silueta en negro y el ala en cobre. Asas largas para llevarla al hombro.',
     'Tres versiones: natural con trazo negro, marrón con trazo cobre, o bicolor (negro y cobre) · Ilustración a una línea · Asas largas para llevar al hombro · Natural y marrón: VNG impreso en la esquina inferior y etiqueta VNG colgante',
-    (select id from public.categories where slug = 'bolsos'),
+    (select id from public.categories where slug = 'accesorios'),
     0, 'draft', true, true
   ) returning id
 )
@@ -89,7 +89,7 @@ with p as (
     'Plata de Ley 925 con un corazón pulido dentro del símbolo del infinito.',
     'Pendientes de botón en Plata de Ley 925 con forma de infinito y un pequeño corazón pulido en su interior. Un símbolo de los vínculos que permanecen, en un tamaño discreto para llevar a diario. Incluyen cierre de mariposa y llevan el sello de pureza 925 visible.',
     'Plata de Ley 925 (Sterling Silver) · Sello de pureza 925 visible · Corazón pulido de una pieza · Alto total: 1,5 cm · Ancho total: 0,9 cm · Grosor del hilo: aprox. 0,9 mm · Cierre de mariposa incluido',
-    (select id from public.categories where slug = 'pendientes'),
+    (select id from public.categories where slug = 'otras-joyas'),
     0, 'draft', true, true
   ) returning id
 )
@@ -115,7 +115,7 @@ with p as (
     'Cabujón redondo en tono lila con brillo nacarado y cierre de palanca.',
     'Pendientes con un cabujón redondo en tono lila de brillo nacarado, enmarcado en un bisel plateado. Cierre de palanca que se abre y se cierra con un clic, cómodo de poner y quitar.',
     'Cabujón redondo en tono lila nacarado · Bisel en tono plateado · Cierre de palanca',
-    (select id from public.categories where slug = 'pendientes'),
+    (select id from public.categories where slug = 'otras-joyas'),
     0, 'draft', true, true
   ) returning id
 )
@@ -141,7 +141,7 @@ with p as (
     'Cabujón redondo facetado en tono verde, con bisel en tono dorado envejecido y cierre de palanca.',
     'Pendientes con un cabujón redondo facetado en tono verde con vetas, enmarcado en un bisel en tono dorado envejecido. Cierre de palanca que se abre y se cierra con un clic, cómodo de poner y quitar.',
     'Cabujón redondo facetado en tono verde · Bisel en tono dorado envejecido · Cierre de palanca',
-    (select id from public.categories where slug = 'pendientes'),
+    (select id from public.categories where slug = 'otras-joyas'),
     0, 'draft', false, true
   ) returning id
 )
@@ -165,7 +165,7 @@ with p as (
     'Mariquita en relieve que cuelga de un gancho, en tono plateado.',
     'Pendientes colgantes con una pequeña mariquita en relieve en tono plateado, suspendida de un gancho. Un guiño a la buena suerte para llevar todos los días.',
     'Charm de mariquita en relieve · Acabado en tono plateado · Cierre de gancho',
-    (select id from public.categories where slug = 'pendientes'),
+    (select id from public.categories where slug = 'otras-joyas'),
     0, 'draft', false, true
   ) returning id
 )
@@ -189,7 +189,7 @@ with p as (
     'Espiral de contorno redondeado en acabado plateado mate, con cierre de gancho.',
     'Pendientes colgantes con forma de espiral de contorno redondeado y acabado plateado mate, suspendidos de un gancho. Una forma orgánica y sencilla para llevar a diario.',
     'Forma de espiral · Acabado plateado mate · Cierre de gancho',
-    (select id from public.categories where slug = 'pendientes'),
+    (select id from public.categories where slug = 'otras-joyas'),
     0, 'draft', false, true
   ) returning id
 )
@@ -213,7 +213,7 @@ with p as (
     'Plaquita cuadrada color marfil con flores violetas y dos cuentas blancas tipo perla.',
     'Pendientes colgantes con una plaquita cuadrada en color marfil decorada con flores en tono violeta y hojas verdes. Sobre la plaquita, dos cuentas blancas tipo perla, y cierre de gancho.',
     'Plaquita cuadrada en color marfil · Flores en tono violeta con hojas verdes · Dos cuentas blancas tipo perla · Cierre de gancho',
-    (select id from public.categories where slug = 'pendientes'),
+    (select id from public.categories where slug = 'otras-joyas'),
     0, 'draft', false, true
   ) returning id
 )
@@ -235,7 +235,7 @@ with p as (
     'Gota calada con motivo de filigrana en tono plateado y cierre de gancho.',
     'Pendientes colgantes en forma de gota, calados con un motivo de filigrana en tono plateado. Una pieza delicada y con mucho detalle, suspendida de un gancho.',
     'Forma de gota calada · Motivo de filigrana · Tono plateado · Cierre de gancho',
-    (select id from public.categories where slug = 'pendientes'),
+    (select id from public.categories where slug = 'otras-joyas'),
     0, 'draft', false, true
   ) returning id
 )
@@ -257,7 +257,7 @@ with p as (
     'Silueta de pez a un solo trazo, en tono oro rosa, con piedra brillante.',
     'Colgante con la silueta de un pez dibujada en un trazo curvo que se cruza en la cola, en tono oro rosa. En su interior lleva una piedra brillante engastada con cuatro garras. La cadena incluye la plaquita grabada VNG.',
     'Acabado en tono oro rosa · Piedra brillante engastada con cuatro garras · Cadena con plaquita grabada VNG',
-    (select id from public.categories where slug = 'colgantes'),
+    (select id from public.categories where slug = 'otras-joyas'),
     0, 'draft', true, true
   ) returning id
 )
@@ -283,7 +283,7 @@ with p as (
     'Trébol de cuatro hojas en plata de primera ley 925, con circonita brillante en el centro.',
     'A veces buscamos la fortuna fuera, sin saber que el mayor tesoro ya habita en nuestro interior. Una pieza creada con un mensaje muy claro: recordarte que la verdadera suerte ya está dentro de ti, así como tu propia fuerza y luz cada día. Trébol de cuatro hojas en plata de primera ley 925 con acabado en pulido espejo y una circonita brillante engastada en el centro. Diseño exclusivo y propio de VNG Store. Se entrega en su estuche exclusivo de VNG Store.',
     'Plata de Ley 925 (plata de primera ley) · Acabado en pulido espejo · Circonita brillante engastada en el centro · Medidas del colgante: 2,0 cm de alto × 2,0 cm de ancho · Largo de la cadena: 42 cm + 3 cm · Plaquita VNG de 5 × 8 mm · Diseño exclusivo y propio de VNG Store · Se entrega en su estuche exclusivo de VNG Store',
-    (select id from public.categories where slug = 'colgantes'),
+    (select id from public.categories where slug = 'joyas-diseno-propio'),
     0, 'draft', true, false
   ) returning id
 )
@@ -307,7 +307,7 @@ with p as (
     'Una menina calada en Plata de Ley 925, con una flor de circonita.',
     'Colgante en Plata de Ley 925 con la silueta calada de una menina, que sostiene una pequeña flor con circonita brillante engastada. Acabado pulido espejo. Incluye la plaquita grabada VNG en la cadena.',
     'Plata de Ley 925 (Sterling Silver) · Acabado pulido espejo · Circonita brillante engastada en la flor · Altura: 2,5 cm · Ancho de base: 1,8 cm · Plaquita VNG de 5 × 8 mm',
-    (select id from public.categories where slug = 'colgantes'),
+    (select id from public.categories where slug = 'joyas-diseno-propio'),
     0, 'draft', true, true
   ) returning id
 )
@@ -331,7 +331,7 @@ with p as (
     'El ángel VNG a una sola línea, convertido en joya de Plata de Ley 925.',
     'El símbolo de la marca hecho colgante: el ángel VNG dibujado a una sola línea, calado en Plata de Ley 925. Una pieza de protección para llevar cerca. Incluye la plaquita grabada VNG en la cadena.',
     'Plata de Ley 925 (Sterling Silver) · Alto: 25 mm · Ancho: 16 mm · Grosor: 1,5 mm · Plaquita grabada VNG en la cadena',
-    (select id from public.categories where slug = 'colgantes'),
+    (select id from public.categories where slug = 'joyas-diseno-propio'),
     0, 'draft', true, true
   ) returning id
 )
