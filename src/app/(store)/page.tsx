@@ -47,20 +47,22 @@ export default async function HomePage() {
           <div>
             <p className="eyebrow animate-fade-up">Nuestra historia</p>
             <h1 className="h-display mt-5 text-[2.6rem] leading-[1.05] animate-fade-up [animation-delay:120ms] sm:text-6xl lg:text-7xl">
-              Una idea sencilla,
-              <br />
-              <em className="font-normal text-copper-600">llena de significado.</em>
+              La historia de <em className="font-normal text-copper-600">VNG Store</em>
             </h1>
             <div className="mt-6 max-w-md space-y-4 text-[16px] leading-relaxed text-espresso-700 animate-fade-up [animation-delay:240ms]">
               <p>
-                VNG Store nace de una idea sencilla <span className="text-espresso">(madre e hijos)</span>: crear algo que pudiera
-                acompañarnos y recordar aquello que realmente importa.
+                VNG Store nace de un vínculo entre madre e hijos y de la idea de crear algo que nos acompañe y recuerde lo que
+                realmente importa. Todo empezó con nuestro Colgante Ángel en plata de primera ley, un símbolo de conexión,
+                protección y libertad que marcó el inicio de la marca.
               </p>
               <p>
-                Un símbolo de conexión, protección y libertad. Una pieza creada desde el cariño y que representa esos vínculos que
-                permanecen, incluso cuando la vida cambia.
+                Hoy crecemos sumando nuevos diseños propios en plata de ley llenos de significado, emoción y con exclusividad,
+                junto con otras joyas, accesorios y moda que iremos incorporando poco a poco.
               </p>
-              <p className="font-serif text-2xl italic text-copper-600">A veces, un pequeño símbolo puede decirlo todo.</p>
+              <p>
+                Creemos que <span className="font-serif text-xl italic text-copper-600">«la calidad es el resultado de la excelencia y la mejora continua»</span>{" "}
+                y cuidamos cada detalle sin perder nuestra esencia.
+              </p>
             </div>
             <div className="mt-9 flex flex-wrap gap-3 animate-fade-up [animation-delay:360ms]">
               <Link href="/tienda" className="btn-primary">
@@ -71,9 +73,9 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-[400px] md:max-w-[440px]">
-            <div className="relative aspect-[3/5] overflow-hidden rounded-[28px] bg-cream-200 animate-fade-in">
-              <Image src="/products/historia-angel-bicolor-v2.jpg" alt="Camiseta y tote bag con el ángel VNG en negro y cobre" fill priority quality={90} sizes="(min-width:768px) 440px, 400px" className="object-cover object-[center_12%]" />
+          <div className="relative mx-auto w-full max-w-[340px] md:max-w-[400px]">
+            <div className="relative aspect-[1179/2373] overflow-hidden rounded-[28px] bg-cream-200 animate-fade-in">
+              <Image src="/products/historia-tote-angel.jpg" alt="Tote bag con el ángel VNG en negro y cobre, llevada al hombro con la camiseta VNG" fill priority quality={90} sizes="(min-width:768px) 400px, 340px" className="object-cover" />
             </div>
             <div className="absolute -bottom-6 -left-4 hidden w-40 overflow-hidden rounded-2xl border-4 border-cream-50 shadow-xl sm:block lg:w-48">
               <div className="relative aspect-[4/5]">
