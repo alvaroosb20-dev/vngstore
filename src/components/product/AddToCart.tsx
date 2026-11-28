@@ -66,7 +66,7 @@ export function AddToCart({ product }: { product: Product }) {
         {product.compare_at_cents != null && product.compare_at_cents > price && (
           <span className="text-base text-espresso-300 line-through">{formatPrice(product.compare_at_cents)}</span>
         )}
-        <span className="text-xs text-espresso-300">IVA incluido</span>
+        <span className="text-xs text-espresso-300">Impuestos incluidos</span>
       </div>
       )}
 

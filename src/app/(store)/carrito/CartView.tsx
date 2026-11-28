@@ -198,7 +198,12 @@ export function CartView({ cancelled }: { cancelled: boolean }) {
             <dt className="font-medium text-espresso">Total</dt>
             <dd className="font-serif text-2xl text-espresso">{quote ? formatPrice(quote.totalCents) : "—"}</dd>
           </div>
-          <p className="text-xs text-espresso-300">IVA incluido</p>
+          <p className="text-xs text-espresso-300">
+            Impuestos incluidos ·{" "}
+            <Link href="/envios#impuestos" className="underline">
+              IVA e IGIC según destino
+            </Link>
+          </p>
         </dl>
 
         {error && <p className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}

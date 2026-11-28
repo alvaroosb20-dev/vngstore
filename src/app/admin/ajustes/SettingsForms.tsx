@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { saveCategory, saveSettings, type ActionState } from "../actions";
+import { saveCategory, saveSettings, saveTaxSettings, type ActionState } from "../actions";
 import { FormMessage, SubmitButton } from "@/components/forms";
 import { centsToInput } from "@/lib/format";
 import type { Category, Settings } from "@/lib/types";
@@ -23,6 +23,39 @@ export function ShippingForm({ settings }: { settings: Settings }) {
       </div>
       <FormMessage state={state} />
       <SubmitButton>Guardar envíos</SubmitButton>
+    </form>
+  );
+}
+
+export function TaxForm({ settings }: { settings: Settings }) {
+  const [state, action] = useActionState<ActionState, FormData>(saveTaxSettings, null);
+  return (
+    <form action={action} className="card space-y-4 p-6">
+      <div>
+        <p className="font-medium text-espresso">Impuestos (IVA e IGIC)</p>
+        <p className="mt-1 text-xs leading-relaxed text-espresso-500">
+          Los precios son finales para todos. Según el código postal de envío, cada pedido guarda el impuesto incluido: tu impuesto en tu zona y «exportación» (sin impuesto) fuera de ella. Confírmalo con tu gestoría.
+        </p>
+      </div>
+      <div>
+        <label className="label" htmlFor="seller_region">La tienda está dada de alta en</label>
+        <select id="seller_region" name="seller_region" defaultValue={settings.seller_region} className="input">
+          <option value="peninsula">Península o Baleares (cobra IVA)</option>
+          <option value="canarias">Canarias (cobra IGIC)</option>
+        </select>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label className="label" htmlFor="vat_rate">IVA (%)</label>
+          <input id="vat_rate" name="vat_rate" inputMode="decimal" defaultValue={String(settings.vat_rate).replace(".", ",")} className="input" />
+        </div>
+        <div>
+          <label className="label" htmlFor="igic_rate">IGIC (%)</label>
+          <input id="igic_rate" name="igic_rate" inputMode="decimal" defaultValue={String(settings.igic_rate).replace(".", ",")} className="input" />
+        </div>
+      </div>
+      <FormMessage state={state} />
+      <SubmitButton>Guardar impuestos</SubmitButton>
     </form>
   );
 }

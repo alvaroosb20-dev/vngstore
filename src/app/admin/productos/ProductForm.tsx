@@ -320,7 +320,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
             </select>
           </div>
           <div>
-            <label className="label" htmlFor="price">Precio (€, IVA incluido)</label>
+            <label className="label" htmlFor="price">Precio final (€, impuestos incluidos)</label>
             <div className="relative">
               <input id="price" name="price" inputMode="decimal" required value={price} onChange={(e) => setPrice(e.target.value)} className="input pr-10 text-lg" />
               <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-espresso-300">€</span>

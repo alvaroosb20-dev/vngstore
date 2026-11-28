@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/server";
+import { getSettings } from "@/lib/pricing";
+import { destinationFromAddress, taxFor } from "@/lib/tax";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -48,6 +50,13 @@ export async function POST(req: Request) {
           p_phone: session.customer_details?.phone ?? null,
         });
         if (error) throw error;
+
+        // Desglose de impuestos según el destino (precio final igual para todos, impuestos incluidos)
+        const { data: paid } = await db.from("orders").select("total_cents, shipping_address").eq("id", orderId).single();
+        if (paid) {
+          const t = taxFor(paid.total_cents, destinationFromAddress(paid.shipping_address as { postal_code?: string; country?: string } | null), await getSettings());
+          await db.from("orders").update({ tax_label: t.label, tax_rate: t.rate, tax_cents: t.cents, tax_note: t.note }).eq("id", orderId);
+        }
         break;
       }
       case "checkout.session.expired":

@@ -1,4 +1,5 @@
 import "server-only";
+import { DEFAULT_TAX } from "@/lib/tax";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/server";
 import { variantLabel } from "@/lib/format";
@@ -39,10 +40,16 @@ export interface Quote {
 }
 
 export async function getSettings(): Promise<Settings> {
-  if (isPreview()) return { shipping_cents: 0, free_shipping_threshold_cents: null };
+  if (isPreview()) return { shipping_cents: 0, free_shipping_threshold_cents: null, ...DEFAULT_TAX };
   const db = createAdminClient();
-  const { data } = await db.from("settings").select("shipping_cents, free_shipping_threshold_cents").eq("id", 1).single();
-  return { shipping_cents: data?.shipping_cents ?? 0, free_shipping_threshold_cents: data?.free_shipping_threshold_cents ?? null };
+  const { data } = await db.from("settings").select("*").eq("id", 1).single();
+  return {
+    shipping_cents: data?.shipping_cents ?? 0,
+    free_shipping_threshold_cents: data?.free_shipping_threshold_cents ?? null,
+    seller_region: data?.seller_region === "canarias" ? "canarias" : "peninsula",
+    vat_rate: data?.vat_rate != null ? Number(data.vat_rate) : DEFAULT_TAX.vat_rate,
+    igic_rate: data?.igic_rate != null ? Number(data.igic_rate) : DEFAULT_TAX.igic_rate,
+  };
 }
 
 export function couponDiscount(coupon: Coupon, subtotalCents: number): { discount: number; error: string | null } {

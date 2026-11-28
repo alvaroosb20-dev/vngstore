@@ -336,6 +336,26 @@ export async function saveSettings(_: ActionState, formData: FormData): Promise<
   return { ok: true, message: "Ajustes guardados" };
 }
 
+export async function saveTaxSettings(_: ActionState, formData: FormData): Promise<ActionState> {
+  await requireAdmin();
+  const region = String(formData.get("seller_region") ?? "");
+  if (region !== "peninsula" && region !== "canarias") return { ok: false, message: "Zona no válida" };
+  const pct = (name: string) => {
+    const n = Number(String(formData.get(name) ?? "").replace(",", ".").trim());
+    return Number.isFinite(n) && n >= 0 && n <= 50 ? Math.round(n * 100) / 100 : null;
+  };
+  const vat = pct("vat_rate");
+  const igic = pct("igic_rate");
+  if (vat == null || igic == null) return { ok: false, message: "Los tipos deben ser porcentajes entre 0 y 50" };
+  const { error } = await createAdminClient()
+    .from("settings")
+    .update({ seller_region: region, vat_rate: vat, igic_rate: igic, updated_at: new Date().toISOString() })
+    .eq("id", 1);
+  if (error) return { ok: false, message: "No se han podido guardar los impuestos" };
+  revalidateStore();
+  return { ok: true, message: "Impuestos guardados" };
+}
+
 export async function saveCategory(_: ActionState, formData: FormData): Promise<ActionState> {
   await requireAdmin();
   const parsed = z

@@ -16,7 +16,7 @@ export default function Condiciones() {
       <p>Estas condiciones regulan la compra de productos a través de este sitio web por parte de consumidores, conforme al Real Decreto Legislativo 1/2007 (Ley General para la Defensa de los Consumidores y Usuarios) y a la LSSI-CE. Al realizar un pedido aceptas estas condiciones.</p>
 
       <h2>3. Precios</h2>
-      <p>Los precios se muestran en euros e incluyen el IVA aplicable. Los gastos de envío se indican en la cesta antes de pagar y se suman al total. El precio aplicable es el vigente en el momento de realizar el pedido.</p>
+      <p>Los precios se muestran en euros y son precios finales, con los impuestos indirectos aplicables incluidos (IVA o IGIC según el destino del envío; los envíos que tienen la consideración de exportación no los llevan, y el destinatario puede tener que abonar impuestos y gastos de aduana en la importación). Consulta el detalle en <Link href="/envios#impuestos">Información de envíos</Link>. Los gastos de envío se indican en la cesta antes de pagar y se suman al total. El precio aplicable es el vigente en el momento de realizar el pedido.</p>
 
       <h2>4. Proceso de compra</h2>
       <ul>

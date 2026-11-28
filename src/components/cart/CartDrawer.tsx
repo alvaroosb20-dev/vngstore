@@ -88,7 +88,7 @@ export function CartDrawer() {
                 <span className="text-espresso-500">Subtotal</span>
                 <span className="font-medium text-espresso">{formatPrice(subtotalCents)}</span>
               </div>
-              <p className="mt-1 text-xs text-espresso-300">IVA incluido. Envío y descuentos en el siguiente paso.</p>
+              <p className="mt-1 text-xs text-espresso-300">Impuestos incluidos. Envío y descuentos en el siguiente paso.</p>
               <Link href="/carrito" onClick={closeDrawer} className="btn-primary mt-5 w-full">
                 Tramitar pedido
               </Link>

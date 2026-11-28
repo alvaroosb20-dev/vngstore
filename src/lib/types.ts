@@ -136,6 +136,11 @@ export interface Order {
   stripe_payment_intent: string | null;
   carrier: string | null;
   tracking_number: string | null;
+  /** Desglose fiscal calculado al confirmarse el pago (según el código postal de envío) */
+  tax_label?: string | null;
+  tax_rate?: number | null;
+  tax_cents?: number;
+  tax_note?: string | null;
   tracking_url: string | null;
   paid_at: string | null;
   created_at: string;
@@ -147,6 +152,9 @@ export interface Order {
 export interface Settings {
   shipping_cents: number;
   free_shipping_threshold_cents: number | null;
+  seller_region: "peninsula" | "canarias";
+  vat_rate: number;
+  igic_rate: number;
 }
 
 /** Línea del carrito guardada en el navegador (solo identificadores y cantidad; precios se recalculan en servidor). */

@@ -45,7 +45,14 @@ export function OrderItems({ order }: { order: Order }) {
         )}
         <div className="flex justify-between"><dt className="text-espresso-500">Envío</dt><dd>{order.shipping_cents ? formatPrice(order.shipping_cents) : "Gratis"}</dd></div>
         <div className="flex justify-between text-base font-medium"><dt>Total</dt><dd>{formatPrice(order.total_cents)}</dd></div>
+        {order.tax_label && (
+          <div className="flex justify-between text-xs text-espresso-500">
+            <dt>{order.tax_label}</dt>
+            <dd>{order.tax_cents ? formatPrice(order.tax_cents) : "0,00 €"}</dd>
+          </div>
+        )}
       </dl>
+      {order.tax_note && <p className="mt-3 rounded-xl bg-cream-100 px-3 py-2 text-xs leading-relaxed text-espresso-600">{order.tax_note}</p>}
     </div>
   );
 }

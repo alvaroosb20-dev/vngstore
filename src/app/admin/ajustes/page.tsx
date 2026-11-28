@@ -5,7 +5,7 @@ import { isPending, site } from "@/lib/config";
 import type { Category } from "@/lib/types";
 import { deleteCategory } from "../actions";
 import { PageHeader } from "../ui";
-import { CategoryForm, ShippingForm } from "./SettingsForms";
+import { CategoryForm, ShippingForm, TaxForm } from "./SettingsForms";
 
 export const metadata = { title: "Ajustes" };
 
@@ -26,6 +26,7 @@ export default async function AdminSettings() {
       )}
       <div className="space-y-6">
         <ShippingForm settings={settings} />
+        <TaxForm settings={settings} />
         <div className="card space-y-5 p-6">
           <p className="font-medium text-espresso">Categorías</p>
           {categories.map((c) => (

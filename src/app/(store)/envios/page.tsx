@@ -42,11 +42,27 @@ export default async function Envios() {
         </>
       )}
 
-      <h2>Canarias, Ceuta y Melilla</h2>
-      <p>Estos territorios están fuera del ámbito del IVA de la Unión Europea. Los envíos pueden requerir trámites aduaneros y estar sujetos a impuestos locales (IGIC o IPSI), que se te informarán si corresponde.</p>
+      <h2 id="impuestos" className="scroll-mt-28">Impuestos (IVA e IGIC)</h2>
+      <p>El precio que ves es el precio final en toda España: no se suma nada al pagar.</p>
+      {settings.seller_region === "canarias" ? (
+        <ul>
+          <li>Envíos a Canarias: el precio incluye el IGIC ({rate(settings.igic_rate)} %).</li>
+          <li>Envíos a Península, Baleares, Ceuta y Melilla: se consideran exportación desde Canarias y no llevan IGIC. Puede aplicarse el IVA (o el IPSI en Ceuta y Melilla) de importación y gastos de despacho de aduana en la entrega, a cargo del destinatario.</li>
+        </ul>
+      ) : (
+        <ul>
+          <li>Envíos a Península y Baleares: el precio incluye el IVA ({rate(settings.vat_rate)} %).</li>
+          <li>Envíos a Canarias, Ceuta y Melilla: están fuera del territorio de aplicación del IVA, por lo que el pedido no lleva IVA. Puede aplicarse el IGIC (Canarias) o el IPSI (Ceuta y Melilla) de importación y gastos de despacho de aduana en la entrega, a cargo del destinatario.</li>
+        </ul>
+      )}
+      <p>El desglose de impuestos de cada compra aparece en el detalle del pedido, en tu cuenta.</p>
 
       <h2>Seguimiento</h2>
       <p>Cuando enviemos tu pedido verás el número de seguimiento en tu cuenta, en «Pedidos».</p>
     </LegalPage>
   );
+}
+
+function rate(r: number) {
+  return Number.isInteger(r) ? String(r) : r.toFixed(1).replace(".", ",");
 }
