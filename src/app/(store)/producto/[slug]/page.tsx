@@ -145,20 +145,11 @@ export default async function ProductPage({ params }: { params: Params }) {
                 </ul>
               </details>
             )}
-            <details className="group py-5">
-              <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between text-sm font-medium text-espresso">
-                Envíos y devoluciones <span className="transition group-open:rotate-45">+</span>
-              </summary>
-              <div className="mt-3 space-y-2 text-sm text-espresso-700">
-                <p>Enviamos a toda España. Consulta plazos y costes en <Link href="/envios" className="underline">información de envíos</Link>.</p>
-                <p>Tienes {site.returnDays} días desde la recepción para devolverlo. <Link href="/devoluciones" className="underline">Ver política</Link>.</p>
-              </div>
-            </details>
           </div>
 
           <div className="mt-6 grid grid-cols-3 gap-3 text-center text-[11px] text-espresso-500">
-            <div className="flex flex-col items-center gap-1.5"><TruckIcon /> Envío a toda España</div>
-            <div className="flex flex-col items-center gap-1.5"><ReturnIcon /> {site.returnDays} días de devolución</div>
+            <Link href="/envios" className="flex flex-col items-center gap-1.5 hover:text-espresso"><TruckIcon /> Envío a toda España</Link>
+            <Link href="/devoluciones" className="flex flex-col items-center gap-1.5 hover:text-espresso"><ReturnIcon /> {site.returnDays} días de devolución</Link>
             <div className="flex flex-col items-center gap-1.5"><ShieldIcon /> Pago seguro</div>
           </div>
         </div>

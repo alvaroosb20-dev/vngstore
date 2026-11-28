@@ -56,7 +56,8 @@ export function Header({ categories, loggedIn, isAdmin }: Props) {
   const mainNav = [
     { href: "/tienda", label: "Tienda" },
     { href: "/tienda?orden=new", label: "Novedades" },
-    { href: "/historia", label: "Nuestra historia" },
+    { href: "/#historia", label: "Nuestra historia" },
+    { href: "/historia", label: "Lookbook" },
   ];
 
   function submitSearch(e: React.FormEvent) {
@@ -69,7 +70,7 @@ export function Header({ categories, loggedIn, isAdmin }: Props) {
   return (
     <>
       <div className="bg-espresso py-2 text-center text-[11px] uppercase tracking-[0.25em] text-cream-100">
-        Pago 100% seguro · Envíos a toda España
+        Joyas de diseño propio en Plata de Ley 925
       </div>
       <header
         className={`sticky top-0 z-40 transition-all duration-500 ${

@@ -15,9 +15,9 @@ export const revalidate = 0;
 // Imagen por defecto para cada categoría creada inicialmente
 const CATEGORY_FALLBACK: Record<string, string> = {
   "joyas-diseno-propio": "/products/colgante-angel-puesto-cerca.jpg",
-  "otras-joyas": "/products/pendientes-cabujon-verde-puesto.jpg",
-  accesorios: "/products/tote-angel-natural-colgada.jpg",
-  moda: "/products/camiseta-angel-cobre-percha.jpg",
+  "otras-joyas": "/products/pendientes-infinito-puesto-detalle.jpg",
+  accesorios: "/products/tote-angel-natural-estudio.jpg",
+  moda: "/products/camiseta-angel-negro-cobre.jpg",
 };
 
 export default async function HomePage() {
@@ -32,10 +32,17 @@ export default async function HomePage() {
   ]);
   const hasCatalog = any.length > 0;
 
+  // Cada producto aparece una sola vez en la portada: Destacados → Novedades → Ofertas
+  const shown = new Set<string>();
+  const unique = (list: typeof featured) => list.filter((p) => (shown.has(p.id) ? false : (shown.add(p.id), true)));
+  const featuredU = unique(featured);
+  const newestU = unique(newest);
+  const saleU = unique(sale);
+
   return (
     <>
       {/* Portada: la historia de la marca es lo primero que se ve */}
-      <section className="relative overflow-hidden">
+      <section id="historia" className="relative scroll-mt-24 overflow-hidden">
         <div className="container-x grid items-center gap-10 pb-16 pt-8 md:grid-cols-2 md:gap-16 md:pb-24 md:pt-12">
           <div>
             <p className="eyebrow animate-fade-up">Nuestra historia</p>
@@ -60,17 +67,17 @@ export default async function HomePage() {
                 Descubrir la colección <ArrowRight />
               </Link>
               <Link href="/historia" className="btn-outline">
-                Conoce la historia
+                Ver el lookbook
               </Link>
             </div>
           </div>
           <div className="relative">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-cream-200 animate-fade-in">
-              <Image src="/products/camiseta-angel-trazo-negro-frontal.jpg" alt="Camiseta con el ángel VNG a una sola línea" fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+              <Image src="/products/camiseta-angel-trazo-negro-percha.jpg" alt="Camiseta con el ángel VNG a una sola línea" fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-6 -left-4 hidden w-40 overflow-hidden rounded-2xl border-4 border-cream-50 shadow-xl sm:block lg:w-48">
               <div className="relative aspect-[4/5]">
-                <Image src="/products/colgante-angel-estuche.jpg" alt="Colgante Ángel VNG" fill sizes="200px" className="object-cover" />
+                <Image src="/products/colgante-angel-diseno.jpg" alt="Dibujo a una línea del ángel VNG" fill sizes="200px" className="object-contain bg-white p-2" />
               </div>
             </div>
           </div>
@@ -141,9 +148,9 @@ export default async function HomePage() {
         </section>
       )}
 
-      <ProductSection eyebrow="Selección" title="Destacados" href="/tienda" products={featured} />
-      <ProductSection eyebrow="Recién llegados" title="Novedades" href="/tienda?orden=new" products={newest} />
-      <ProductSection eyebrow="Por tiempo limitado" title="Ofertas" href="/tienda?ofertas=1" products={sale} />
+      <ProductSection eyebrow="Selección" title="Destacados" href="/tienda" products={featuredU} />
+      <ProductSection eyebrow="Recién llegados" title="Novedades" href="/tienda?orden=new" products={newestU} />
+      <ProductSection eyebrow="Por tiempo limitado" title="Ofertas" href="/tienda?ofertas=1" products={saleU} />
 
       {/* Opiniones reales (solo compradores verificados, aprobadas en el panel) */}
       {reviews.length > 0 && (

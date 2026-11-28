@@ -9,7 +9,8 @@ const groups = [
       { href: "/tienda", label: "Todos los productos" },
       { href: "/tienda?orden=new", label: "Novedades" },
       { href: "/tienda?ofertas=1", label: "Ofertas" },
-      { href: "/historia", label: "Nuestra historia" },
+      { href: "/#historia", label: "Nuestra historia" },
+      { href: "/historia", label: "Plata 925 y lookbook" },
     ],
   },
   {
