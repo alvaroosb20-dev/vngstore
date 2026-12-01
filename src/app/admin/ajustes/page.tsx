@@ -7,9 +7,6 @@ import { deleteCategory } from "../actions";
 import { PageHeader } from "../ui";
 import { CategoryForm, RepairPhotosForm, ShippingForm, TaxForm } from "./SettingsForms";
 
-// El arreglo de fotos procesa imágenes en el servidor: más margen de tiempo
-export const maxDuration = 60;
-
 export const metadata = { title: "Ajustes" };
 
 export default async function AdminSettings() {

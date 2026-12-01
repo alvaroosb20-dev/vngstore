@@ -9,7 +9,8 @@
  */
 export async function optimize(file: File): Promise<Blob> {
   try {
-    const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" } as ImageBitmapOptions);
+    // Los navegadores actuales ya aplican la orientación EXIF del móvil al decodificar
+    const bitmap = await createImageBitmap(file);
     const crop = findContentBox(bitmap);
     const scale = Math.min(1, 2000 / Math.max(crop.w, crop.h));
     const canvas = document.createElement("canvas");

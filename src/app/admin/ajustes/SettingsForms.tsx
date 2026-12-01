@@ -1,7 +1,9 @@
 "use client";
 
-import { useActionState } from "react";
-import { repairUploadedPhotos, saveCategory, saveSettings, saveTaxSettings, type ActionState } from "../actions";
+import { useActionState, useState } from "react";
+import { createImageUploadUrl, listPhotosToRepair, replaceProductImage, saveCategory, saveSettings, saveTaxSettings, type ActionState } from "../actions";
+import { createClient } from "@/lib/supabase/client";
+import { optimize } from "@/lib/image-prep";
 import { ActionForm, FormMessage, SubmitButton } from "@/components/forms";
 import { centsToInput } from "@/lib/format";
 import type { Category, Settings } from "@/lib/types";
@@ -61,18 +63,60 @@ export function TaxForm({ settings }: { settings: Settings }) {
 }
 
 export function RepairPhotosForm() {
-  const [state, action] = useActionState<ActionState, FormData>(repairUploadedPhotos, null);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; message: string } | null>(null);
+
+  async function run() {
+    setBusy(true);
+    setMsg(null);
+    try {
+      const list = await listPhotosToRepair();
+      if (list.length === 0) {
+        setMsg({ ok: true, message: "Todas las fotos subidas ya están perfectas ✓" });
+        return;
+      }
+      const supabase = createClient();
+      let done = 0;
+      for (const r of list) {
+        setMsg({ ok: true, message: `Arreglando fotos… ${done + 1} de ${list.length}` });
+        try {
+          const res = await fetch(r.url, { cache: "no-store" });
+          if (!res.ok) continue;
+          const blob = await res.blob();
+          const name = (r.storage_path.split("/").pop() ?? "foto").replace(/^[0-9a-f]{8}-/, "");
+          const out = await optimize(new File([blob], name, { type: blob.type || "image/jpeg" }));
+          const { path, token, publicUrl } = await createImageUploadUrl(`hd-${name}`, out.type || "image/jpeg");
+          const { error } = await supabase.storage.from("product-images").uploadToSignedUrl(path, token, out, { contentType: out.type || "image/jpeg" });
+          if (error) continue;
+          if (await replaceProductImage(r.id, path, publicUrl)) done++;
+        } catch {
+          /* se sigue con la siguiente foto */
+        }
+      }
+      setMsg({
+        ok: done === list.length,
+        message: done === list.length ? `Listo: ${done} fotos arregladas ✓` : `Arregladas ${done} de ${list.length}. Pulsa otra vez para reintentar las que falten.`,
+      });
+    } catch {
+      setMsg({ ok: false, message: "No se ha podido completar. Inténtalo de nuevo." });
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
-    <ActionForm action={action} state={state} className="card space-y-4 p-6">
+    <div className="card space-y-4 p-6">
       <div>
         <p className="font-medium text-espresso">Fotos de productos</p>
         <p className="mt-1 text-xs leading-relaxed text-espresso-500">
-          Las fotos nuevas se preparan solas al subirlas. Pulsa aquí una vez para arreglar las que subiste antes: se enderezan, se quitan las franjas negras de las capturas y se dejan con el tamaño justo.
+          Las fotos nuevas se preparan solas al subirlas. Pulsa aquí una vez para arreglar las que subiste antes: se quitan las franjas negras de las capturas y se dejan con el tamaño justo. No cierres esta página mientras termina.
         </p>
       </div>
-      <FormMessage state={state} />
-      <SubmitButton pendingText="Arreglando fotos…">Arreglar fotos subidas</SubmitButton>
-    </ActionForm>
+      {msg && <p className={`text-sm ${msg.ok ? "text-emerald-700" : "text-rose-700"}`}>{msg.message}</p>}
+      <button type="button" onClick={run} disabled={busy} className="btn-primary">
+        {busy ? "Arreglando fotos…" : "Arreglar fotos subidas"}
+      </button>
+    </div>
   );
 }
 
