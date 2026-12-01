@@ -7,6 +7,7 @@ import { discountPercent } from "@/lib/discount";
 import type { Product } from "@/lib/types";
 import { Empty, PageHeader } from "../ui";
 import { QuickEdit } from "./QuickEdit";
+import { RepairPhotosForm } from "../ajustes/SettingsForms";
 
 export const metadata = { title: "Productos" };
 
@@ -28,7 +29,13 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
   if (sp.cat && /^[0-9a-f-]{36}$/i.test(sp.cat)) query = query.eq("category_id", sp.cat);
   if (sp.q) query = query.ilike("name", `%${sp.q.replace(/[%_,()]/g, "")}%`);
 
-  const [{ data }, { data: cats }] = await Promise.all([query, db.from("categories").select("id, name").order("position")]);
+  const [{ data }, { data: cats }, { data: uploaded }] = await Promise.all([
+    query,
+    db.from("categories").select("id, name").order("position"),
+    db.from("product_images").select("storage_path").not("storage_path", "is", null),
+  ]);
+  // Fotos subidas antes del procesado automático (las nuevas llevan «hd-» en el nombre)
+  const photosToRepair = ((uploaded ?? []) as { storage_path: string }[]).filter((r) => !/\/(?:[0-9a-f]{8}-)?hd-/.test(r.storage_path)).length;
   const products = (data ?? []) as (Product & { categories: { name: string } | null })[];
   const categories = (cats ?? []) as { id: string; name: string }[];
 
@@ -43,6 +50,11 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
           <Link href="/admin/productos/nuevo" className="btn-primary py-2.5">+ Nuevo</Link>
         </div>
       </PageHeader>
+      {photosToRepair > 0 && (
+        <div className="mb-6">
+          <RepairPhotosForm pending={photosToRepair} />
+        </div>
+      )}
 
       {(noPrice > 0 || noStock > 0) && (
         <div className="mb-5 grid gap-2 sm:grid-cols-2">

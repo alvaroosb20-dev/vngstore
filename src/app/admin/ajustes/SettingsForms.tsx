@@ -62,7 +62,7 @@ export function TaxForm({ settings }: { settings: Settings }) {
   );
 }
 
-export function RepairPhotosForm() {
+export function RepairPhotosForm({ pending }: { pending?: number }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; message: string } | null>(null);
 
@@ -107,7 +107,9 @@ export function RepairPhotosForm() {
   return (
     <div className="card space-y-4 p-6">
       <div>
-        <p className="font-medium text-espresso">Fotos de productos</p>
+        <p className="font-medium text-espresso">
+          Fotos de productos{pending ? ` · ${pending} por arreglar` : ""}
+        </p>
         <p className="mt-1 text-xs leading-relaxed text-espresso-500">
           Las fotos nuevas se preparan solas al subirlas. Pulsa aquí una vez para arreglar las que subiste antes: se quitan las franjas negras de las capturas y se dejan con el tamaño justo. No cierres esta página mientras termina.
         </p>
