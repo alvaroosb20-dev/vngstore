@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { saveCategory, saveSettings, saveTaxSettings, type ActionState } from "../actions";
+import { repairUploadedPhotos, saveCategory, saveSettings, saveTaxSettings, type ActionState } from "../actions";
 import { ActionForm, FormMessage, SubmitButton } from "@/components/forms";
 import { centsToInput } from "@/lib/format";
 import type { Category, Settings } from "@/lib/types";
@@ -56,6 +56,22 @@ export function TaxForm({ settings }: { settings: Settings }) {
       </div>
       <FormMessage state={state} />
       <SubmitButton>Guardar impuestos</SubmitButton>
+    </ActionForm>
+  );
+}
+
+export function RepairPhotosForm() {
+  const [state, action] = useActionState<ActionState, FormData>(repairUploadedPhotos, null);
+  return (
+    <ActionForm action={action} state={state} className="card space-y-4 p-6">
+      <div>
+        <p className="font-medium text-espresso">Fotos de productos</p>
+        <p className="mt-1 text-xs leading-relaxed text-espresso-500">
+          Las fotos nuevas se preparan solas al subirlas. Pulsa aquí una vez para arreglar las que subiste antes: se enderezan, se quitan las franjas negras de las capturas y se dejan con el tamaño justo.
+        </p>
+      </div>
+      <FormMessage state={state} />
+      <SubmitButton pendingText="Arreglando fotos…">Arreglar fotos subidas</SubmitButton>
     </ActionForm>
   );
 }

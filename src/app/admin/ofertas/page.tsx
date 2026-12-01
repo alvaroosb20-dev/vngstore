@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FramedImage } from "@/components/product/FramedImage";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/server";
@@ -48,7 +48,7 @@ export default async function AdminOffers() {
                 <li key={p.id}>
                   <Link href={`/admin/productos/${p.id}`} className="flex items-center gap-3 py-3">
                     <div className="relative h-14 w-11 shrink-0 overflow-hidden rounded-lg bg-cream-200">
-                      {img && <Image src={img.url} alt="" fill sizes="44px" className="object-cover" />}
+                      {img && <FramedImage src={img.url} alt="" sizes="44px" />}
                     </div>
                     <span className="flex-1 text-sm text-espresso">{p.name}</span>
                     <span className="text-xs text-espresso-300 line-through">{formatPrice(p.compare_at_cents!)}</span>

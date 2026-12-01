@@ -37,6 +37,56 @@ export async function createImageUploadUrl(fileName: string, contentType: string
   return { path, token: data.token, publicUrl: pub.publicUrl };
 }
 
+/**
+ * Arregla las fotos subidas antes de que existiera el procesado automático: las endereza, quita las franjas negras
+ * de las capturas y las deja a un máximo de 2000 px. Procesa un lote por llamada para no agotar el tiempo del servidor.
+ */
+export async function repairUploadedPhotos(_: ActionState, __?: FormData): Promise<ActionState> {
+  await requireAdmin();
+  const db = createAdminClient();
+  const { data: rows } = await db.from("product_images").select("id, storage_path").not("storage_path", "is", null);
+  const pending = (rows ?? []).filter((r) => r.storage_path && !/\/hd-/.test(r.storage_path));
+  if (pending.length === 0) return { ok: true, message: "Todas las fotos subidas ya están perfectas ✓" };
+
+  const sharp = (await import("sharp")).default;
+  const batch = pending.slice(0, 8);
+  let done = 0;
+  for (const r of batch) {
+    try {
+      const { data: file, error } = await db.storage.from(BUCKET).download(r.storage_path!);
+      if (error || !file) continue;
+      const input = Buffer.from(await file.arrayBuffer());
+      const rotated = await sharp(input).rotate().toBuffer();
+      // Quita bordes negros uniformes (franjas de capturas); si no hay, la imagen queda igual
+      let trimmed = rotated;
+      try {
+        trimmed = await sharp(rotated).trim({ background: "#000000", threshold: 28 }).toBuffer();
+      } catch {
+        trimmed = rotated;
+      }
+      const out = await sharp(trimmed).resize({ width: 2000, height: 2000, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 88, mozjpeg: true }).toBuffer();
+      const newPath = r.storage_path!.replace(/\/([^/]+)$/, (_m, name: string) => `/hd-${name.replace(/\.[^.]+$/, "")}.jpg`);
+      const up = await db.storage.from(BUCKET).upload(newPath, out, { contentType: "image/jpeg", upsert: true });
+      if (up.error) continue;
+      const { data: pub } = db.storage.from(BUCKET).getPublicUrl(newPath);
+      await db.from("product_images").update({ url: pub.publicUrl, storage_path: newPath }).eq("id", r.id);
+      // Borra el original solo si ninguna otra foto lo usa
+      const { count } = await db.from("product_images").select("id", { count: "exact", head: true }).eq("storage_path", r.storage_path!);
+      if (!count) await db.storage.from(BUCKET).remove([r.storage_path!]);
+      done++;
+    } catch (e) {
+      console.error("[repairUploadedPhotos]", r.storage_path, e);
+    }
+  }
+  revalidateStore();
+  revalidatePath("/admin/productos");
+  const left = pending.length - batch.length;
+  return {
+    ok: true,
+    message: left > 0 ? `Arregladas ${done} fotos. Quedan ${left}: pulsa otra vez para seguir.` : `Arregladas ${done} fotos ✓ Ya están todas perfectas.`,
+  };
+}
+
 // ---------------------------------------------------------------------------
 // Productos
 // ---------------------------------------------------------------------------

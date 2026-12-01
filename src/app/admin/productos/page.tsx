@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FramedImage } from "@/components/product/FramedImage";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/server";
@@ -79,7 +79,7 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
               <li key={p.id} className="card p-4">
                 <div className="flex gap-4">
                   <Link href={`/admin/productos/${p.id}`} className="relative h-24 w-[76px] shrink-0 overflow-hidden rounded-xl bg-cream-200">
-                    {img && <Image src={img.url} alt="" fill sizes="76px" className="object-cover" />}
+                    {img && <FramedImage src={img.url} alt="" sizes="76px" />}
                   </Link>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-start justify-between gap-2">

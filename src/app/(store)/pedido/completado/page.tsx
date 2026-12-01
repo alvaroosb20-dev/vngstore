@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { FramedImage } from "@/components/product/FramedImage";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { stripe } from "@/lib/stripe";
@@ -48,7 +48,7 @@ export default async function OrderCompletePage({ searchParams }: { searchParams
             {order.order_items.map((i) => (
               <li key={i.id} className="flex items-center gap-4 py-4">
                 <div className="relative h-16 w-14 shrink-0 overflow-hidden rounded-lg bg-cream-200">
-                  {i.image_url && <Image src={i.image_url} alt="" fill sizes="56px" className="object-cover" />}
+                  {i.image_url && <FramedImage src={i.image_url} alt="" sizes="56px" />}
                 </div>
                 <div className="flex-1 text-sm">
                   <p className="text-espresso">{i.product_name}</p>

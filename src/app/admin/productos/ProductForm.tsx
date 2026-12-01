@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { optimize } from "@/lib/image-prep";
+import { FramedImage } from "@/components/product/FramedImage";
 import { useActionState, useRef, useState } from "react";
 import { createImageUploadUrl, saveProduct, type ActionState } from "../actions";
 import { createClient } from "@/lib/supabase/client";
@@ -28,22 +29,6 @@ interface ImageRow {
 
 let k = 0;
 const newKey = () => `v${++k}-${Date.now()}`;
-
-/** Redimensiona y comprime en el navegador antes de subir (máx. 2000 px, JPEG 86%). */
-async function optimize(file: File): Promise<Blob> {
-  try {
-    const bitmap = await createImageBitmap(file);
-    const scale = Math.min(1, 2000 / Math.max(bitmap.width, bitmap.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(bitmap.width * scale);
-    canvas.height = Math.round(bitmap.height * scale);
-    canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", 0.86));
-    return blob && blob.size < file.size ? blob : file;
-  } catch {
-    return file;
-  }
-}
 
 export function ProductForm({ product, categories }: { product?: Product; categories: Category[] }) {
   const [state, action] = useActionState<ActionState, FormData>(saveProduct, null);
@@ -83,8 +68,9 @@ export function ProductForm({ product, categories }: { product?: Product; catego
       try {
         if (file.size > 15 * 1024 * 1024) throw new Error(`«${file.name}» supera 15 MB`);
         const blob = await optimize(file);
-        const type = blob.type || file.type;
-        const { path, token, publicUrl } = await createImageUploadUrl(file.name, type);
+        const type = blob.type || file.type || "image/jpeg";
+        // «hd-» marca las fotos ya preparadas en el navegador (no hace falta volver a procesarlas)
+        const { path, token, publicUrl } = await createImageUploadUrl(blob !== file ? `hd-${file.name}` : file.name, type);
         const { error } = await supabase.storage.from("product-images").uploadToSignedUrl(path, token, blob, { contentType: type });
         if (error) throw new Error(error.message);
         setImages((prev) => [...prev, { url: publicUrl, storage_path: path, alt: "", color: "" }]);
@@ -194,7 +180,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
             {images.map((img, i) => (
               <div key={img.url} className="flex flex-col gap-1.5">
               <div className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-cream-200">
-                <Image src={img.url} alt="" fill sizes="150px" className="object-cover" />
+                <FramedImage src={img.url} alt="" sizes="150px" />
                 {i === 0 ? (
                   <span className="absolute left-1.5 top-1.5 rounded-full bg-espresso px-2 py-0.5 text-[10px] font-medium uppercase text-white">Principal</span>
                 ) : (
@@ -237,7 +223,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
                 <span className="text-2xl">+</span>
                 {uploading > 0 ? `Subiendo ${uploading}…` : "Añadir fotos"}
                 <span className="mt-1 text-[10px] text-espresso-300">Cámara o galería</span>
-                <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple className="sr-only" onChange={(e) => onFiles(e.target.files)} />
+                <input ref={fileRef} type="file" accept="image/*" multiple className="sr-only" onChange={(e) => onFiles(e.target.files)} />
               </label>
             )}
           </div>

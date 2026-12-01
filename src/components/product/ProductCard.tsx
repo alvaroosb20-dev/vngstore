@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FramedImage } from "./FramedImage";
 import Link from "next/link";
 import type { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
@@ -16,21 +16,19 @@ export function ProductCard({ product, priority = false }: { product: Product; p
       <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-cream-200">
         {first ? (
           <>
-            <Image
+            <FramedImage
               src={first.url}
               alt={first.alt || product.name}
-              fill
               priority={priority}
               sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
-              className={`object-cover transition duration-700 ease-out group-hover:scale-[1.04] ${second ? "group-hover:opacity-0" : ""}`}
+              className={`transition duration-700 ease-out group-hover:scale-[1.03] ${second ? "group-hover:opacity-0" : ""}`}
             />
             {second && (
-              <Image
+              <FramedImage
                 src={second.url}
                 alt={second.alt || product.name}
-                fill
                 sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
-                className="object-cover opacity-0 transition duration-700 ease-out group-hover:opacity-100"
+                className="opacity-0 transition duration-700 ease-out group-hover:opacity-100"
               />
             )}
           </>

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { FramedImage } from "@/components/product/FramedImage";
 import Link from "next/link";
 import { useEffect } from "react";
 import { useCart } from "./CartProvider";
@@ -50,7 +50,7 @@ export function CartDrawer() {
               {lines.map((l) => (
                 <li key={l.variantId} className="flex gap-4 py-5">
                   <Link href={`/producto/${l.slug}`} onClick={closeDrawer} className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-cream-200">
-                    {l.image && <Image src={l.image} alt={l.name} fill sizes="80px" className="object-cover" />}
+                    {l.image && <FramedImage src={l.image} alt={l.name} sizes="80px" />}
                   </Link>
                   <div className="flex flex-1 flex-col">
                     <div className="flex justify-between gap-2">
