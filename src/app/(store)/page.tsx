@@ -51,18 +51,25 @@ export default async function HomePage() {
             </h1>
             <div className="mt-6 max-w-md space-y-4 text-[16px] leading-relaxed text-espresso-700 animate-fade-up [animation-delay:240ms]">
               <p>
-                VNG Store nace de un vínculo entre madre e hijos y de la idea de crear algo que nos acompañe y recuerde lo que
-                realmente importa. Todo empezó con nuestro Colgante Ángel en plata de primera ley, un símbolo de conexión,
-                protección y libertad que marcó el inicio de la marca.
+                VNG Store nace de una idea sencilla <span className="text-espresso">(madre e hijos)</span>, pero llena de significado:
+                crear algo que pudiera acompañarnos y recordar aquello que realmente importa.
               </p>
               <p>
-                Hoy crecemos sumando nuevos diseños propios en plata de ley llenos de significado, emoción y con exclusividad,
-                junto con otras joyas, accesorios y moda que iremos incorporando poco a poco.
+                Todo comenzó con una joya de plata de primera ley que rediseñamos… Un Ángel como símbolo de conexión, protección y
+                libertad. Una pieza creada desde el cariño y que representa esos vínculos que permanecen, incluso cuando la vida cambia.
+              </p>
+              <p className="font-serif text-2xl italic leading-snug text-copper-600">
+                Porque hay cosas que no necesitan grandes palabras. A veces, un pequeño símbolo puede decirlo todo. ✨
+              </p>
+              <p className="rounded-2xl bg-cream-100 px-4 py-3 text-center font-medium text-espresso">
+                ✨ Nuestras joyas de plata tienen un significado y representan emociones y experiencias para poder conectar contigo ✨
               </p>
               <p>
-                Creemos que <span className="font-serif text-xl italic text-copper-600">«la calidad es el resultado de la excelencia y la mejora continua»</span>{" "}
-                y cuidamos cada detalle sin perder nuestra esencia.
+                Paso a paso queremos sumar más detalles a esta marca, como otras joyas en acero quirúrgico y piedras, accesorios
+                pensados para acompañar tu día a día y prendas de moda con las que expresar tu estilo. Lo haremos con el mismo cariño y
+                mimo con el que hemos creado nuestras joyas de plata.
               </p>
+              <p>Queremos construir una identidad propia para que, cuando compres en VNG, sientas que eres alguien especial.</p>
             </div>
             <div className="mt-9 flex flex-wrap gap-3 animate-fade-up [animation-delay:360ms]">
               <Link href="/tienda" className="btn-primary">
