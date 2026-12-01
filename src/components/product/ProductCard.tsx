@@ -19,6 +19,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
             <FramedImage
               src={first.url}
               alt={first.alt || product.name}
+              fit={first.fit}
               priority={priority}
               sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
               className={`transition duration-700 ease-out group-hover:scale-[1.03] ${second ? "group-hover:opacity-0" : ""}`}
@@ -27,6 +28,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
               <FramedImage
                 src={second.url}
                 alt={second.alt || product.name}
+                fit={second.fit}
                 sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
                 className="opacity-0 transition duration-700 ease-out group-hover:opacity-100"
               />

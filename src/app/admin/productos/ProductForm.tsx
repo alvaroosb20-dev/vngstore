@@ -25,6 +25,8 @@ interface ImageRow {
   alt: string;
   /** Color de variante al que pertenece la foto ("" = todos) */
   color: string;
+  /** "contain" = se ve entera en la tienda (tarjetas con texto) */
+  fit: "cover" | "contain";
 }
 
 let k = 0;
@@ -49,7 +51,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
       : [{ key: newKey(), size: "Única", color: "", sku: "", stock: "0", price: "" }],
   );
   const [images, setImages] = useState<ImageRow[]>(
-    (product?.product_images ?? []).map((i) => ({ url: i.url, storage_path: i.storage_path, alt: i.alt, color: i.color ?? "" })),
+    (product?.product_images ?? []).map((i) => ({ url: i.url, storage_path: i.storage_path, alt: i.alt, color: i.color ?? "", fit: i.fit === "contain" ? "contain" : "cover" })),
   );
   const [price, setPrice] = useState(centsToInput(product?.price_cents ?? 0));
   const [compareAt, setCompareAt] = useState(centsToInput(product?.compare_at_cents));
@@ -73,7 +75,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
         const { path, token, publicUrl } = await createImageUploadUrl(blob !== file ? `hd-${file.name}` : file.name, type);
         const { error } = await supabase.storage.from("product-images").uploadToSignedUrl(path, token, blob, { contentType: type });
         if (error) throw new Error(error.message);
-        setImages((prev) => [...prev, { url: publicUrl, storage_path: path, alt: "", color: "" }]);
+        setImages((prev) => [...prev, { url: publicUrl, storage_path: path, alt: "", color: "", fit: "cover" }]);
       } catch (e) {
         setUploadError(e instanceof Error ? e.message : "Error al subir la imagen");
       } finally {
@@ -180,7 +182,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
             {images.map((img, i) => (
               <div key={img.url} className="flex flex-col gap-1.5">
               <div className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-cream-200">
-                <FramedImage src={img.url} alt="" sizes="150px" />
+                <FramedImage src={img.url} alt="" sizes="150px" fit={img.fit} />
                 {i === 0 ? (
                   <span className="absolute left-1.5 top-1.5 rounded-full bg-espresso px-2 py-0.5 text-[10px] font-medium uppercase text-white">Principal</span>
                 ) : (
@@ -201,6 +203,15 @@ export function ProductForm({ product, categories }: { product?: Product; catego
                   <button type="button" onClick={() => moveImage(i, 1)} disabled={i === images.length - 1} className="flex-1 py-2 text-sm disabled:opacity-30" aria-label="Mover después">→</button>
                 </div>
               </div>
+              <label className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-espresso/15 bg-white px-2 py-1.5 text-[11px] text-espresso">
+                <input
+                  type="checkbox"
+                  checked={img.fit === "contain"}
+                  onChange={(e) => setImages((p) => p.map((x, j) => (j === i ? { ...x, fit: e.target.checked ? "contain" : "cover" } : x)))}
+                  className="h-3.5 w-3.5 accent-espresso"
+                />
+                Mostrar entera (tarjetas)
+              </label>
               {variantColors.length > 1 && (
                 <select
                   value={variantColors.includes(img.color) ? img.color : ""}

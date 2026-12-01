@@ -19,6 +19,8 @@ export interface ProductImage {
   position: number;
   /** Color de variante al que pertenece la foto (null = común a todos los colores) */
   color?: string | null;
+  /** 'contain' = se muestra entera (tarjetas con texto); 'cover' (por defecto) = llena el recuadro */
+  fit?: "cover" | "contain";
 }
 
 export interface ProductVariant {

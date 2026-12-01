@@ -78,6 +78,7 @@ const imageSchema = z.object({
   storage_path: z.string().max(500).nullable().optional(),
   alt: z.string().max(200).optional().default(""),
   color: z.string().trim().max(60).optional().nullable(),
+  fit: z.enum(["cover", "contain"]).optional().default("cover"),
 });
 
 const productSchema = z.object({
@@ -187,7 +188,7 @@ export async function saveProduct(_: ActionState, formData: FormData): Promise<A
   await db.from("product_images").delete().eq("product_id", productId);
   if (d.images.length) {
     await db.from("product_images").insert(
-      d.images.map((img, i) => ({ product_id: productId, url: img.url, storage_path: img.storage_path ?? null, alt: img.alt || d.name, color: img.color || null, position: i })),
+      d.images.map((img, i) => ({ product_id: productId, url: img.url, storage_path: img.storage_path ?? null, alt: img.alt || d.name, color: img.color || null, fit: img.fit ?? "cover", position: i })),
     );
   }
   if (removed.length) await db.storage.from(BUCKET).remove(removed);

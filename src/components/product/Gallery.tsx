@@ -28,13 +28,13 @@ export function Gallery({ images: allImages, name }: { images: ProductImage[]; n
               className={`relative h-[84px] w-[68px] shrink-0 overflow-hidden rounded-xl bg-cream-200 transition ${i === active ? "ring-2 ring-espresso" : "opacity-60 hover:opacity-100"}`}
               aria-label={`Ver imagen ${i + 1}`}
             >
-              <FramedImage src={img.url} alt="" sizes="72px" />
+              <FramedImage src={img.url} alt="" sizes="72px" fit={img.fit} />
             </button>
           ))}
         </div>
       )}
       <div className="relative aspect-[4/5] flex-1 overflow-hidden rounded-3xl bg-cream-200">
-        <FramedImage key={current.id} src={current.url} alt={current.alt || name} priority quality={85} sizes="(min-width:1024px) 50vw, 100vw" className="animate-fade-in" />
+        <FramedImage key={current.id} src={current.url} alt={current.alt || name} fit={current.fit} priority quality={85} sizes="(min-width:1024px) 50vw, 100vw" className="animate-fade-in" />
       </div>
     </div>
   );
