@@ -16,8 +16,8 @@ export const site = {
   locale: "es_ES",
 
   owner: {
-    legalName: "PENDIENTE: nombre o razón social",
-    taxId: "PENDIENTE: NIF/CIF",
+    legalName: "María Purificación Vinagre Pérez",
+    taxId: "44776525X",
     address: "PENDIENTE: domicilio fiscal",
     email: "PENDIENTE: email de contacto",
     phone: "",
