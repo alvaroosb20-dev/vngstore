@@ -7,6 +7,7 @@ import { OrderStatusBadge } from "@/components/OrderStatusBadge";
 import { OrderItems, ShippingInfo, StatusHistory } from "@/components/OrderDetail";
 import type { Order } from "@/lib/types";
 import { OrderUpdateForm } from "./OrderUpdateForm";
+import { SyncPaymentButton } from "./SyncPaymentButton";
 
 export const metadata = { title: "Pedido" };
 
@@ -17,7 +18,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
   const { data } = await createAdminClient().from("orders").select("*, order_items(*), order_status_history(*)").eq("id", id).maybeSingle();
   if (!data) notFound();
   const order = data as Order;
-  const live = process.env.STRIPE_SECRET_KEY?.startsWith("sk_live");
+  const live = /^(sk|rk)_live/.test(process.env.STRIPE_SECRET_KEY ?? "");
   const stripeUrl = order.stripe_payment_intent ? `https://dashboard.stripe.com/${live ? "" : "test/"}payments/${order.stripe_payment_intent}` : null;
 
   return (
@@ -33,6 +34,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
         </div>
         <OrderStatusBadge status={order.status} />
       </div>
+      {order.status === "pending" && order.stripe_session_id && <SyncPaymentButton id={order.id} />}
 
       <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
         <div className="space-y-6">

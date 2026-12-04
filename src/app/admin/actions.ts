@@ -1,6 +1,8 @@
 "use server";
 
 import { sendOrderEmail } from "@/lib/email";
+import { stripe } from "@/lib/stripe";
+import { fulfillPaidSession } from "@/lib/fulfill";
 import { revalidatePath } from "next/cache";
 import { rows } from "@/lib/types";
 import { redirect } from "next/navigation";
@@ -35,6 +37,30 @@ export async function createImageUploadUrl(fileName: string, contentType: string
   if (error || !data) throw new Error("No se ha podido preparar la subida");
   const { data: pub } = db.storage.from(BUCKET).getPublicUrl(path);
   return { path, token: data.token, publicUrl: pub.publicUrl };
+}
+
+/** Consulta a Stripe el pago de un pedido pendiente y, si está cobrado, lo marca como pagado (respaldo del webhook). */
+export async function syncOrderPayment(_: ActionState, formData: FormData): Promise<ActionState> {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return { ok: false, message: "Pedido no válido" };
+  const db = createAdminClient();
+  const { data: order } = await db.from("orders").select("status, stripe_session_id").eq("id", id).single();
+  if (!order?.stripe_session_id) return { ok: false, message: "Este pedido no tiene pago de Stripe asociado" };
+  if (order.status !== "pending") return { ok: true, message: "El pedido ya estaba confirmado" };
+  let session;
+  try {
+    session = await stripe().checkout.sessions.retrieve(order.stripe_session_id);
+  } catch {
+    return { ok: false, message: "No se ha podido consultar Stripe. Revisa que la clave STRIPE_SECRET_KEY esté puesta en Vercel." };
+  }
+  if (session.payment_status !== "paid") {
+    return { ok: false, message: session.status === "expired" ? "El cliente no llegó a pagar (la sesión de pago caducó)" : "Stripe todavía no tiene el pago como cobrado" };
+  }
+  await fulfillPaidSession(session);
+  revalidatePath(`/admin/pedidos/${id}`);
+  revalidatePath("/admin/pedidos");
+  return { ok: true, message: "Pago confirmado: el pedido ya está como pagado ✓" };
 }
 
 /** Fotos subidas antes del procesado automático (las nuevas llevan «hd-» en el nombre). */
