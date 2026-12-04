@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { syncRecentPendingOrders } from "@/lib/fulfill";
 import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/server";
 import { formatDate, formatPrice, ORDER_STATUS_LABEL } from "@/lib/format";
@@ -10,6 +11,7 @@ export const metadata = { title: "Pedidos" };
 
 export default async function AdminOrders({ searchParams }: { searchParams: Promise<{ estado?: string; q?: string; page?: string }> }) {
   await requireAdmin();
+  await syncRecentPendingOrders();
   const sp = await searchParams;
   const page = Math.max(1, Number(sp.page) || 1);
   const perPage = 30;

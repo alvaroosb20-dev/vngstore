@@ -44,3 +44,35 @@ export async function fulfillPaidSession(session: Stripe.Checkout.Session): Prom
   // Confirmación al cliente (una sola vez)
   await sendOrderEmail(orderId, "paid");
 }
+
+/**
+ * Respaldo por si el webhook no llegó: revisa en Stripe los pedidos pendientes de los últimos días
+ * y confirma los que ya estén cobrados. Se ejecuta al abrir el panel, Pedidos o Clientes.
+ */
+export async function syncRecentPendingOrders(): Promise<void> {
+  try {
+    const { stripe } = await import("@/lib/stripe");
+    const db = createAdminClient();
+    const since = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
+    const { data } = await db
+      .from("orders")
+      .select("stripe_session_id")
+      .eq("status", "pending")
+      .not("stripe_session_id", "is", null)
+      .gte("created_at", since)
+      .limit(20);
+    const ids = (data ?? []).map((o) => o.stripe_session_id as string);
+    await Promise.all(
+      ids.map(async (sid) => {
+        try {
+          const s = await stripe().checkout.sessions.retrieve(sid);
+          if (s.payment_status === "paid") await fulfillPaidSession(s);
+        } catch {
+          /* sin clave o sesión inválida: se ignora */
+        }
+      }),
+    );
+  } catch {
+    /* nunca debe romper la página */
+  }
+}

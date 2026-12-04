@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { syncRecentPendingOrders } from "@/lib/fulfill";
 import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/server";
 import { formatDate, formatPrice } from "@/lib/format";
@@ -10,6 +11,7 @@ const PAID = ["paid", "processing", "shipped", "delivered"];
 
 export default async function AdminCustomers({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   await requireAdmin();
+  await syncRecentPendingOrders();
   const sp = await searchParams;
   const db = createAdminClient();
 

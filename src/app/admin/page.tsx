@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { syncRecentPendingOrders } from "@/lib/fulfill";
 import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/server";
 import { formatDate, formatPrice, variantLabel } from "@/lib/format";
@@ -14,6 +15,7 @@ const PAID: OrderStatus[] = ["paid", "processing", "shipped", "delivered"];
 
 export default async function AdminDashboard() {
   const profile = await requireAdmin();
+  await syncRecentPendingOrders();
   const storeMode = effectiveMode(await getStoreModeSettings());
   const db = createAdminClient();
   const since = new Date(Date.now() - 30 * 86400000);
