@@ -2,9 +2,7 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/server";
-import { getSettings } from "@/lib/pricing";
-import { destinationFromAddress, taxFor } from "@/lib/tax";
-import { sendOrderEmail } from "@/lib/email";
+import { fulfillPaidSession } from "@/lib/fulfill";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,37 +27,8 @@ export async function POST(req: Request) {
     switch (event.type) {
       case "checkout.session.completed":
       case "checkout.session.async_payment_succeeded": {
-        const session = event.data.object as Stripe.Checkout.Session;
-        if (session.payment_status !== "paid") break; // pagos asíncronos: esperamos a async_payment_succeeded
-        const orderId = session.metadata?.order_id;
-        if (!orderId) break;
-
-        // Según la versión de API del endpoint, Stripe envía la dirección en un campo u otro
-        const loose = session as unknown as {
-          collected_information?: { shipping_details?: { name?: string; address?: Stripe.Address } | null } | null;
-          shipping_details?: { name?: string; address?: Stripe.Address } | null;
-        };
-        const shipping = loose.collected_information?.shipping_details ?? loose.shipping_details ?? null;
-        const email = session.customer_details?.email ?? null;
-        if (email) await db.from("orders").update({ email }).eq("id", orderId);
-
-        const { error } = await db.rpc("mark_order_paid", {
-          p_order_id: orderId,
-          p_payment_intent: typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id ?? null,
-          p_shipping_name: shipping?.name ?? session.customer_details?.name ?? null,
-          p_shipping_address: shipping?.address ?? session.customer_details?.address ?? null,
-          p_phone: session.customer_details?.phone ?? null,
-        });
-        if (error) throw error;
-
-        // Desglose de impuestos según el destino (precio final igual para todos, impuestos incluidos)
-        const { data: paid } = await db.from("orders").select("total_cents, shipping_address").eq("id", orderId).single();
-        if (paid) {
-          const t = taxFor(paid.total_cents, destinationFromAddress(paid.shipping_address as { postal_code?: string; country?: string } | null), await getSettings());
-          await db.from("orders").update({ tax_label: t.label, tax_rate: t.rate, tax_cents: t.cents, tax_note: t.note }).eq("id", orderId);
-        }
-        // Confirmación al cliente (una sola vez aunque Stripe reintente el aviso)
-        await sendOrderEmail(orderId, "paid");
+        // Pagos asíncronos: se espera a async_payment_succeeded (fulfillPaidSession ignora los no pagados)
+        await fulfillPaidSession(event.data.object as Stripe.Checkout.Session);
         break;
       }
       case "checkout.session.expired":

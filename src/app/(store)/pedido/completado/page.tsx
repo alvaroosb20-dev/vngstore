@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { FramedImage } from "@/components/product/FramedImage";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
+import { fulfillPaidSession } from "@/lib/fulfill";
 import { createAdminClient } from "@/lib/supabase/server";
 import { formatPrice } from "@/lib/format";
 import type { Order } from "@/lib/types";
@@ -15,16 +17,31 @@ export default async function OrderCompletePage({ searchParams }: { searchParams
   const { session_id } = await searchParams;
   if (!session_id || !/^cs_(test|live)_[A-Za-z0-9]+$/.test(session_id)) redirect("/");
 
-  const session = await stripe()
-    .checkout.sessions.retrieve(session_id)
-    .catch(() => null);
-  if (!session) redirect("/");
+  // Se consulta la sesión a Stripe con la clave secreta (nunca se confía en el navegador)
+  let session: Stripe.Checkout.Session | null = null;
+  try {
+    session = await stripe().checkout.sessions.retrieve(session_id);
+  } catch {
+    session = null;
+  }
 
-  const orderId = session.metadata?.order_id;
+  // Respaldo del webhook: si Stripe dice que está pagado, se confirma ya el pedido (no repite nada si ya lo estaba)
+  if (session?.payment_status === "paid") {
+    try {
+      await fulfillPaidSession(session);
+    } catch (e) {
+      console.error("[pedido/completado]", e);
+    }
+  }
+
   const db = createAdminClient();
-  const { data } = orderId ? await db.from("orders").select("*, order_items(*)").eq("id", orderId).single() : { data: null };
+  const orderId = session?.metadata?.order_id;
+  const { data } = orderId
+    ? await db.from("orders").select("*, order_items(*)").eq("id", orderId).single()
+    : await db.from("orders").select("*, order_items(*)").eq("stripe_session_id", session_id).maybeSingle();
   const order = data as Order | null;
-  const paid = session.payment_status === "paid";
+  if (!session && !order) redirect("/");
+  const paid = session ? session.payment_status === "paid" : !!order && order.status !== "pending" && order.status !== "cancelled";
 
   return (
     <div className="container-x max-w-3xl pt-14 md:pt-20">
@@ -37,7 +54,7 @@ export default async function OrderCompletePage({ searchParams }: { searchParams
         <h1 className="h-display mt-3 text-4xl md:text-5xl">{paid ? "¡Gracias por tu compra!" : "Estamos procesando tu pago"}</h1>
         <p className="mx-auto mt-4 max-w-md text-espresso-500">
           {paid
-            ? `Hemos recibido tu pago. Recibirás el justificante en ${session.customer_details?.email ?? "tu email"}. Guarda tu número de pedido: con él y tu email puedes seguirlo cuando quieras en «Seguir mi pedido».`
+            ? `Hemos recibido tu pago. Recibirás el justificante en ${session?.customer_details?.email ?? order?.email ?? "tu email"}. Guarda tu número de pedido: con él y tu email puedes seguirlo cuando quieras en «Seguir mi pedido».`
             : "Tu pago está pendiente de confirmación. Te avisaremos en cuanto se complete."}
         </p>
       </div>

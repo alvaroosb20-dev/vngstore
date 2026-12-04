@@ -75,7 +75,8 @@ export async function POST(req: Request) {
   }
 
   // 2) Crear la sesión de Stripe Checkout (tarjeta, Apple Pay y Google Pay)
-  const base = process.env.NEXT_PUBLIC_SITE_URL ? site.url : new URL(req.url).origin;
+  // Se vuelve a la misma web desde la que se compra (evita saltar a otra dirección o a otro proyecto de Vercel)
+  const base = new URL(req.url).origin;
   const absolute = (url: string | null) => (url ? (url.startsWith("http") ? url : `${base}${url}`) : undefined);
 
   const discounts: Stripe.Checkout.SessionCreateParams.Discount[] = [];
