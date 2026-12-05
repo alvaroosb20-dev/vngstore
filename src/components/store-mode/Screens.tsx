@@ -62,7 +62,7 @@ export function LaunchScreen({ s, preview = false }: { s: StoreModeSettings; pre
           </p>
 
           <div className="mt-8 animate-fade-up [animation-delay:480ms] lg:[&_form]:mx-0">
-            <NewsletterForm />
+            <NewsletterForm welcome />
           </div>
 
           {/* Fotos en móvil */}
