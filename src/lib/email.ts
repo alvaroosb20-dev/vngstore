@@ -151,3 +151,57 @@ function trackingText(o: OrderForEmail) {
   if (!o.tracking_number) return "";
   return `Seguimiento: ${o.carrier ? o.carrier + " " : ""}${o.tracking_number}${o.tracking_url ? ` (${o.tracking_url})` : ""}`;
 }
+
+/** Email de bienvenida para quien se suscribe a la newsletter. Si la tienda aún no ha abierto, incluye la fecha. */
+export async function sendNewsletterWelcome(to: string, launchAt: string | null): Promise<void> {
+  if (!emailEnabled()) return;
+  const shop = site.url;
+  const when = launchAt
+    ? new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Atlantic/Canary" }).format(new Date(launchAt))
+    : null;
+  const subject = "Te damos la bienvenida a VNG Store";
+  const p = (x: string) => `<p style="margin:0 0 14px;font-size:15px;line-height:1.65">${x}</p>`;
+  const launchBox = when
+    ? `<div style="background:#f7f1ea;border-radius:14px;padding:16px 18px;margin:6px 0 4px;text-align:center"><p style="margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#b0703f">Inauguración</p><p style="margin:6px 0 0;font-family:Georgia,serif;font-size:20px">${esc(when.charAt(0).toUpperCase() + when.slice(1))} h</p></div>`
+    : "";
+  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(subject)}</title></head><body style="margin:0;background:#f7f1ea;font-family:Helvetica,Arial,sans-serif;color:#3b2a20">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f1ea;padding:28px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fffdfa;border-radius:18px;overflow:hidden">
+<tr><td style="padding:28px 28px 8px;text-align:center"><img src="${shop}/brand/logo.png" alt="VNG Store" width="140" style="display:inline-block;width:140px;height:auto"></td></tr>
+<tr><td style="padding:12px 28px 4px"><p style="margin:0 0 6px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#b0703f;text-align:center">Gracias por unirte</p>
+<h1 style="margin:0 0 18px;font-family:Georgia,serif;font-weight:normal;font-size:28px;line-height:1.25;text-align:center">Te damos la bienvenida</h1>
+${p("Hola:")}
+${p("Gracias por suscribirte. Desde hoy formas parte de la familia VNG Store y serás de las primeras personas en conocer nuestras novedades, lanzamientos y ofertas.")}
+${p("Creamos joyas de diseño propio en Plata de Ley 925, piezas con significado pensadas para acompañarte cada día. Porque a veces, un pequeño símbolo puede decirlo todo.")}
+${when ? p("Estamos ultimando los detalles. Te esperamos el día de la inauguración:") + launchBox : ""}
+</td></tr>
+<tr><td style="padding:22px 28px 28px;text-align:center"><a href="${shop}" style="display:inline-block;background:#3b2a20;color:#fffdfa;text-decoration:none;padding:13px 26px;border-radius:999px;font-size:14px">${when ? "Ver la cuenta atrás" : "Descubrir la tienda"}</a>
+<p style="margin:18px 0 0;font-size:13px;color:#7a6455">Síguenos en Instagram: <a href="${site.social.instagram || "https://www.instagram.com/vngstore75/"}" style="color:#b0703f">@vngstore75</a></p></td></tr>
+<tr><td style="padding:18px 28px;background:#f2e9df;font-size:12px;line-height:1.6;color:#7a6455;text-align:center">${esc(site.name)} · <a href="${shop}" style="color:#7a6455">${esc(shop.replace(/^https?:\/\//, ""))}</a><br>Has recibido este email porque te has suscrito en nuestra web. Si no quieres recibir más correos, responde a este email y te daremos de baja.</td></tr>
+</table></td></tr></table></body></html>`;
+  const text = [
+    "Hola:",
+    "Gracias por suscribirte. Desde hoy formas parte de la familia VNG Store y serás de las primeras personas en conocer nuestras novedades, lanzamientos y ofertas.",
+    "Creamos joyas de diseño propio en Plata de Ley 925. Porque a veces, un pequeño símbolo puede decirlo todo.",
+    when ? `Inauguración: ${when} h` : "",
+    shop,
+    "— VNG Store",
+  ].filter(Boolean).join("\n\n");
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: process.env.EMAIL_FROM || "VNG Store <onboarding@resend.dev>",
+        to: [to],
+        subject,
+        html,
+        text,
+        ...(isPending(site.owner.email) ? {} : { reply_to: site.owner.email }),
+      }),
+    });
+    if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+  } catch (e) {
+    console.error("[email] newsletter welcome", e);
+  }
+}

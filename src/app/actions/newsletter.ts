@@ -3,6 +3,9 @@
 import { z } from "zod";
 import { isPreview } from "@/lib/config";
 import { createAdminClient } from "@/lib/supabase/server";
+import { sendNewsletterWelcome } from "@/lib/email";
+import { getStoreModeSettings } from "@/lib/store-mode";
+import { effectiveMode } from "@/lib/store-mode-shared";
 
 export type NewsletterState = { ok: boolean; message: string } | null;
 
@@ -20,7 +23,20 @@ export async function subscribeNewsletter(_: NewsletterState, formData: FormData
   if (!parsed.success) return { ok: false, message: parsed.error.issues[0].message };
 
   const db = createAdminClient();
-  const { error } = await db.from("newsletter_subscribers").upsert({ email: parsed.data.email }, { onConflict: "email", ignoreDuplicates: true });
+  const { data: inserted, error } = await db
+    .from("newsletter_subscribers")
+    .upsert({ email: parsed.data.email }, { onConflict: "email", ignoreDuplicates: true })
+    .select("id");
   if (error) return { ok: false, message: "No hemos podido completar la suscripción. Inténtalo de nuevo." };
+  // Email de bienvenida solo la primera vez que se suscribe
+  if (inserted && inserted.length > 0) {
+    try {
+      const s = await getStoreModeSettings();
+      const launchAt = effectiveMode(s) === "launch" && s.launch_at ? s.launch_at : null;
+      await sendNewsletterWelcome(parsed.data.email, launchAt);
+    } catch (e) {
+      console.error("[newsletter] welcome", e);
+    }
+  }
   return { ok: true, message: "¡Gracias! Te avisaremos de novedades y lanzamientos." };
 }
