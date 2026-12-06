@@ -96,5 +96,5 @@ function isPublicAccountPath(path: string) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|products/|brand/|api/stripe/webhook|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|products/|brand/|media/|api/stripe/webhook|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif)$).*)"],
 };

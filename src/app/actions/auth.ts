@@ -68,7 +68,7 @@ export async function signUp(_: FormState, formData: FormData): Promise<FormStat
     password: parsed.data.password,
     options: {
       data: { full_name: parsed.data.fullName },
-      emailRedirectTo: `${await origin()}/auth/callback?next=/cuenta`,
+      emailRedirectTo: `${await origin()}/auth/callback?next=/bienvenida`,
     },
   });
   if (error) {
@@ -79,7 +79,7 @@ export async function signUp(_: FormState, formData: FormData): Promise<FormStat
   // Si la confirmación de email está desactivada en Supabase, ya hay sesión
   if (data.session) {
     if (data.user) await claimGuestOrders(data.user);
-    redirect("/cuenta");
+    redirect("/bienvenida");
   }
   return { ok: true, message: "Te hemos enviado un email para confirmar tu cuenta. Ábrelo para activarla." };
 }
