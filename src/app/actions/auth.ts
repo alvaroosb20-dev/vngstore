@@ -42,7 +42,10 @@ export async function signIn(_: FormState, formData: FormData): Promise<FormStat
     return { ok: false, message: "Email o contraseña incorrectos" };
   }
   if (data.user) await claimGuestOrders(data.user);
-  redirect(safeNext(formData.get("next")));
+  const next = safeNext(formData.get("next"));
+  // La primera vez que entra (p. ej. tras confirmar el email) ve el vídeo de bienvenida
+  if (data.user && !data.user.user_metadata?.welcome_seen) redirect(`/bienvenida?next=${encodeURIComponent(next === "/cuenta" ? "/" : next)}`);
+  redirect(next);
 }
 
 export async function signUp(_: FormState, formData: FormData): Promise<FormState> {

@@ -21,7 +21,7 @@ export function LoginForm({ next, linkError }: { next: string; linkError: boolea
   const [state, action] = useActionState<FormState, FormData>(signIn, null);
   return (
     <ActionForm action={action} state={state} className="space-y-5">
-      {linkError && <FormMessage state={{ ok: false, message: "El enlace no es válido o ha caducado. Inténtalo de nuevo." }} />}
+      {linkError && <FormMessage state={{ ok: true, message: "Si acabas de confirmar tu cuenta, ya está activada: inicia sesión para entrar. Si estabas cambiando la contraseña, el enlace ha caducado: pide uno nuevo." }} />}
       <input type="hidden" name="next" value={next} />
       <Field label="Email" name="email" type="email" autoComplete="email" required />
       <Field label="Contraseña" name="password" type="password" autoComplete="current-password" required />
