@@ -17,8 +17,8 @@ export const site = {
 
   owner: {
     legalName: "María Purificación Vinagre Pérez",
-    taxId: "",
-    address: "PENDIENTE: domicilio fiscal",
+    taxId: "44776525X",
+    address: "Badajoz, España",
     email: "vngstoreinfo@gmail.com",
     phone: "",
     registry: "", // Datos registrales si es sociedad (Registro Mercantil)

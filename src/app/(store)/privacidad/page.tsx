@@ -13,7 +13,7 @@ export default function Privacidad() {
       <h2>1. Responsable del tratamiento</h2>
       <ul>
         <li>Responsable: <V v={owner.legalName} /></li>
-        <li>CIF: <V v={owner.taxId} /></li>
+        <li>DNI/CIF: <V v={owner.taxId} /></li>
         <li>Domicilio: <V v={owner.address} /></li>
         <li>Email de contacto: <V v={owner.email} /></li>
       </ul>
