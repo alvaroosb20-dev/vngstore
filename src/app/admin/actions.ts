@@ -422,6 +422,21 @@ export async function saveTaxSettings(_: ActionState, formData: FormData): Promi
   return { ok: true, message: "Impuestos guardados" };
 }
 
+export async function saveChristmas(_: ActionState, formData: FormData): Promise<ActionState> {
+  await requireAdmin();
+  const mode = String(formData.get("enabled") ?? "keep");
+  const message = String(formData.get("christmas_message") ?? "").trim().slice(0, 140);
+  const update: Record<string, unknown> = { christmas_message: message || null, updated_at: new Date().toISOString() };
+  if (mode === "1" || mode === "0") update.christmas_enabled = mode === "1";
+  const { error } = await createAdminClient().from("settings").update(update).eq("id", 1);
+  if (error) return { ok: false, message: "No se ha podido guardar la decoración navideña" };
+  revalidateStore();
+  revalidatePath("/admin/ajustes");
+  if (mode === "1") return { ok: true, message: "Decoración navideña activada en la tienda" };
+  if (mode === "0") return { ok: true, message: "Decoración navideña desactivada" };
+  return { ok: true, message: "Mensaje guardado" };
+}
+
 export async function saveCategory(_: ActionState, formData: FormData): Promise<ActionState> {
   await requireAdmin();
   const parsed = z

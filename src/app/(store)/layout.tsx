@@ -8,9 +8,11 @@ import { isPreview } from "@/lib/config";
 import Link from "next/link";
 import { getStoreModeSettings } from "@/lib/store-mode";
 import { effectiveMode, MODE_LABEL } from "@/lib/store-mode-shared";
+import { getChristmas } from "@/lib/christmas";
+import { ChristmasBanner, Snowfall } from "@/components/ChristmasDecor";
 
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
-  const [categories, profile, modeSettings] = await Promise.all([getCategories(), getProfile(), getStoreModeSettings()]);
+  const [categories, profile, modeSettings, christmas] = await Promise.all([getCategories(), getProfile(), getStoreModeSettings(), getChristmas()]);
   const mode = effectiveMode(modeSettings);
   return (
     <>
@@ -28,6 +30,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
           Vista previa · Catálogo de ejemplo sin base de datos. Aún no se pueden hacer pedidos.
         </div>
       )}
+      {christmas.enabled && <ChristmasBanner message={christmas.message} />}
       <Header
         categories={categories.map((c) => ({ slug: c.slug, name: c.name, description: c.description }))}
         loggedIn={!!profile}
@@ -39,6 +42,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       <Footer />
       <CartDrawer />
       <CookieBanner />
+      {christmas.enabled && <Snowfall />}
     </>
   );
 }

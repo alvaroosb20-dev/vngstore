@@ -5,13 +5,14 @@ import { isPending, site } from "@/lib/config";
 import type { Category } from "@/lib/types";
 import { deleteCategory } from "../actions";
 import { PageHeader } from "../ui";
-import { CategoryForm, RepairPhotosForm, ShippingForm, TaxForm } from "./SettingsForms";
+import { CategoryForm, ChristmasForm, RepairPhotosForm, ShippingForm, TaxForm } from "./SettingsForms";
+import { DEFAULT_CHRISTMAS_MESSAGE, getChristmas } from "@/lib/christmas";
 
 export const metadata = { title: "Ajustes" };
 
 export default async function AdminSettings() {
   await requireAdmin();
-  const [settings, { data }] = await Promise.all([getSettings(), createAdminClient().from("categories").select("*").order("position")]);
+  const [settings, { data }, christmas] = await Promise.all([getSettings(), createAdminClient().from("categories").select("*").order("position"), getChristmas()]);
   const categories = (data ?? []) as Category[];
   const pendingLegal = [...Object.entries(site.owner), ...Object.entries(site.shipping)].filter(([, v]) => typeof v === "string" && isPending(v));
 
@@ -25,6 +26,7 @@ export default async function AdminSettings() {
         </div>
       )}
       <div className="space-y-6">
+        <ChristmasForm enabled={christmas.enabled} message={christmas.message} defaultMessage={DEFAULT_CHRISTMAS_MESSAGE} />
         <ShippingForm settings={settings} />
         <TaxForm settings={settings} />
         <RepairPhotosForm />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { createImageUploadUrl, listPhotosToRepair, replaceProductImage, saveCategory, saveSettings, saveTaxSettings, type ActionState } from "../actions";
+import { createImageUploadUrl, listPhotosToRepair, replaceProductImage, saveCategory, saveChristmas, saveSettings, saveTaxSettings, type ActionState } from "../actions";
 import { createClient } from "@/lib/supabase/client";
 import { optimize } from "@/lib/image-prep";
 import { ActionForm, FormMessage, SubmitButton } from "@/components/forms";
@@ -133,5 +133,45 @@ export function CategoryForm({ category }: { category?: Category }) {
       <SubmitButton className="btn-outline py-2.5">{category ? "Guardar" : "Añadir"}</SubmitButton>
       {state && <div className="sm:col-span-4"><FormMessage state={state} /></div>}
     </ActionForm>
+  );
+}
+
+export function ChristmasForm({ enabled, message, defaultMessage }: { enabled: boolean; message: string; defaultMessage: string }) {
+  const [state, action] = useActionState<ActionState, FormData>(saveChristmas, null);
+  return (
+    <ActionForm action={action} state={state} className="card space-y-4 p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="font-medium text-espresso">Decoración navideña</p>
+          <p className="mt-1 text-xs leading-relaxed text-espresso-500">Franja de felicitación arriba de la tienda y copos de nieve dorados cayendo suavemente.</p>
+        </div>
+        <span className={`rounded-full px-3 py-1 text-xs font-medium ${enabled ? "bg-emerald-50 text-emerald-800" : "bg-cream-100 text-espresso-500"}`}>
+          {enabled ? "Activada" : "Desactivada"}
+        </span>
+      </div>
+      <div>
+        <label className="label" htmlFor="christmas_message">Mensaje de la franja</label>
+        <input id="christmas_message" name="christmas_message" maxLength={140} defaultValue={message === defaultMessage ? "" : message} placeholder={defaultMessage} className="input" />
+      </div>
+      <FormMessage state={state} />
+      <div className="flex flex-wrap gap-3">
+        <SubmitPair enabled={enabled} />
+      </div>
+    </ActionForm>
+  );
+}
+
+function SubmitPair({ enabled }: { enabled: boolean }) {
+  return (
+    <>
+      <button type="submit" name="enabled" value={enabled ? "0" : "1"} className={enabled ? "btn-outline" : "btn-primary"}>
+        {enabled ? "Desactivar decoración" : "Activar decoración navideña"}
+      </button>
+      {enabled && (
+        <button type="submit" name="enabled" value="keep" className="btn-primary">
+          Guardar mensaje
+        </button>
+      )}
+    </>
   );
 }
