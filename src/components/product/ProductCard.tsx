@@ -42,6 +42,15 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           {product.is_new && <span className="rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-espresso">Nuevo</span>}
           {stock === 0 && product.price_cents > 0 && <span className="rounded-full bg-espresso/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">Agotado</span>}
         </div>
+        {stock > 0 && product.price_cents > 0 && (
+          <span className="xmas-only absolute bottom-3 left-3 hidden items-center gap-1.5 rounded-full bg-[#7d2a31]/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="8" width="18" height="13" rx="1.5" />
+              <path d="M3 12h18M12 8v13M12 8c-1.5-3-5-4-5.5-2S9 8 12 8zm0 0c1.5-3 5-4 5.5-2S15 8 12 8z" />
+            </svg>
+            Ideal para regalar
+          </span>
+        )}
       </div>
       <div className="mt-4 space-y-1 px-0.5">
         <h3 className="text-[15px] text-espresso">{product.name}</h3>

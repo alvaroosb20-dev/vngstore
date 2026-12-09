@@ -9,7 +9,7 @@ import Link from "next/link";
 import { getStoreModeSettings } from "@/lib/store-mode";
 import { effectiveMode, MODE_LABEL } from "@/lib/store-mode-shared";
 import { getChristmas } from "@/lib/christmas";
-import { ChristmasBanner, Snowfall } from "@/components/ChristmasDecor";
+import { Garland, Snowfall } from "@/components/ChristmasDecor";
 
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
   const [categories, profile, modeSettings, christmas] = await Promise.all([getCategories(), getProfile(), getStoreModeSettings(), getChristmas()]);
@@ -30,15 +30,16 @@ export default async function StoreLayout({ children }: { children: React.ReactN
           Vista previa · Catálogo de ejemplo sin base de datos. Aún no se pueden hacer pedidos.
         </div>
       )}
-      {christmas.enabled && <ChristmasBanner message={christmas.message} />}
       <Header
         categories={categories.map((c) => ({ slug: c.slug, name: c.name, description: c.description }))}
         loggedIn={!!profile}
         isAdmin={profile?.role === "admin"}
+        festiveMessage={christmas.enabled ? christmas.message : null}
       />
-      <main id="main" className="min-h-[60vh]">
+      <main id="main" className={`min-h-[60vh]${christmas.enabled ? " xmas" : ""}`}>
         {children}
       </main>
+      {christmas.enabled && <Garland className="relative rotate-180" />}
       <Footer />
       <CartDrawer />
       <CookieBanner />

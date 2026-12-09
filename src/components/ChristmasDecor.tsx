@@ -26,15 +26,15 @@ export function Snowfall() {
     resize();
     window.addEventListener("resize", resize);
 
-    const count = w < 640 ? 38 : 70;
+    const count = w < 640 ? 60 : 110;
     const flakes = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: 1.2 + Math.random() * 2.6,
+      r: Math.random() < 0.15 ? 3.4 + Math.random() * 2.2 : 1.2 + Math.random() * 2.4,
       vy: 0.25 + Math.random() * 0.6,
       drift: Math.random() * Math.PI * 2,
       star: Math.random() < 0.28,
-      a: 0.25 + Math.random() * 0.4,
+      a: 0.3 + Math.random() * 0.4,
     }));
 
     const drawStar = (x: number, y: number, r: number) => {
@@ -97,16 +97,56 @@ function Spark({ className = "" }: { className?: string }) {
   );
 }
 
+function Sprig({ flip = false }: { flip?: boolean }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 120 40" className={`pointer-events-none absolute top-1/2 h-10 w-28 -translate-y-1/2 sm:w-36 ${flip ? "right-0 -scale-x-100" : "left-0"}`}>
+      <g stroke="#3f6b4c" strokeWidth="1.6" strokeLinecap="round" fill="none">
+        <path d="M0 20 C30 18 60 22 104 16" />
+        {Array.from({ length: 12 }, (_, i) => {
+          const x = 8 + i * 8;
+          const y = 20 - i * 0.35;
+          return <path key={i} d={`M${x} ${y} l7 -7 M${x} ${y} l7 7`} />;
+        })}
+      </g>
+      <g stroke="#5e8d68" strokeWidth="1" strokeLinecap="round" fill="none" opacity="0.8">
+        <path d="M30 19 C50 8 70 6 90 4" />
+        {Array.from({ length: 7 }, (_, i) => {
+          const x = 36 + i * 8;
+          const y = 15 - i * 1.6;
+          return <path key={i} d={`M${x} ${y} l5 -5 M${x} ${y} l6 4`} />;
+        })}
+      </g>
+      <circle cx="102" cy="24" r="3.2" fill="#b3313a" />
+      <circle cx="96" cy="27" r="2.6" fill="#c9414a" />
+      <circle cx="106" cy="29" r="2.4" fill="#9e2a33" />
+      <circle cx="101" cy="23" r="0.9" fill="#fff" opacity="0.6" />
+    </svg>
+  );
+}
+
+/** Guirnalda de luces que cuelga (las luces parpadean suavemente). */
+export function Garland({ className = "" }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={`pointer-events-none h-[30px] ${className}`}>
+      <div className="garland-wire absolute inset-0" />
+      <div className="garland-glow-a absolute inset-0" />
+      <div className="garland-glow-b absolute inset-0" />
+    </div>
+  );
+}
+
 /** Franja superior navideña con el mensaje del admin. */
 export function ChristmasBanner({ message }: { message: string }) {
   return (
     <div className="relative overflow-hidden bg-espresso text-cream-50">
+      <Sprig />
+      <Sprig flip />
       <div
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 h-px"
         style={{ background: "linear-gradient(90deg, transparent, #c8955f 20%, #e6c08f 50%, #c8955f 80%, transparent)" }}
       />
-      <p className="mx-auto flex max-w-6xl items-center justify-center gap-3 px-4 py-2.5 text-center text-xs tracking-[0.14em] sm:text-[13px]">
+      <p className="relative mx-auto flex max-w-6xl items-center justify-center gap-3 px-24 py-3 text-center text-[11px] tracking-[0.14em] sm:px-36 sm:text-[13px]">
         <Spark className="text-[#e0b47e]" />
         <span className="uppercase">{message}</span>
         <Spark className="text-[#e0b47e]" />

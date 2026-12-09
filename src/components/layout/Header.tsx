@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ChristmasBanner, Garland } from "@/components/ChristmasDecor";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/Logo";
@@ -11,9 +12,10 @@ interface Props {
   categories: { slug: string; name: string; description?: string | null }[];
   loggedIn: boolean;
   isAdmin: boolean;
+  festiveMessage?: string | null;
 }
 
-export function Header({ categories, loggedIn, isAdmin }: Props) {
+export function Header({ categories, loggedIn, isAdmin, festiveMessage }: Props) {
   const { count, openDrawer, ready } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -69,9 +71,13 @@ export function Header({ categories, loggedIn, isAdmin }: Props) {
 
   return (
     <>
-      <div className="bg-espresso py-2 text-center text-[11px] uppercase tracking-[0.25em] text-cream-100">
-        Joyas de diseño propio en Plata de Ley 925
-      </div>
+      {festiveMessage ? (
+        <ChristmasBanner message={festiveMessage} />
+      ) : (
+        <div className="bg-espresso py-2 text-center text-[11px] uppercase tracking-[0.25em] text-cream-100">
+          Joyas de diseño propio en Plata de Ley 925
+        </div>
+      )}
       <header
         className={`sticky top-0 z-40 transition-all duration-500 ${
           scrolled ? "border-b border-espresso/10 bg-cream-50/85 backdrop-blur-xl" : "bg-cream-50"
@@ -143,6 +149,7 @@ export function Header({ categories, loggedIn, isAdmin }: Props) {
             </form>
           </div>
         )}
+        {festiveMessage && <Garland className="absolute inset-x-0 top-full" />}
       </header>
 
       {menuOpen && (
