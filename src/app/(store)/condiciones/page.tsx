@@ -9,7 +9,7 @@ export default function Condiciones() {
     <LegalPage title="Condiciones generales de compra">
       <h2>1. Vendedor</h2>
       <p>
-        Las ventas realizadas en {site.name} las efectúa <V v={owner.legalName} />, con NIF <V v={owner.taxId} /> y domicilio en <V v={owner.address} />. Contacto: <V v={owner.email} />.
+        Las ventas realizadas en {site.name} las efectúa <V v={owner.legalName} />{owner.taxId ? <>, con CIF <V v={owner.taxId} /></> : null} y domicilio en <V v={owner.address} />. Contacto: <V v={owner.email} />.
       </p>
 
       <h2>2. Ámbito</h2>

@@ -17,7 +17,7 @@ export const site = {
 
   owner: {
     legalName: "María Purificación Vinagre Pérez",
-    taxId: "44776525X",
+    taxId: "",
     address: "PENDIENTE: domicilio fiscal",
     email: "vngstoreinfo@gmail.com",
     phone: "",

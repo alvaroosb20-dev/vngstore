@@ -13,7 +13,7 @@ export default function AvisoLegal() {
       </p>
       <ul>
         <li>Titular: <V v={owner.legalName} /></li>
-        <li>NIF/CIF: <V v={owner.taxId} /></li>
+        <li>CIF: <V v={owner.taxId} /></li>
         <li>Domicilio: <V v={owner.address} /></li>
         <li>Email: <V v={owner.email} /></li>
         {owner.phone && <li>Teléfono: {owner.phone}</li>}
