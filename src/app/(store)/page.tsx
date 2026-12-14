@@ -85,8 +85,8 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-[340px] md:max-w-[400px]">
-            <div className="relative aspect-[1179/2373] overflow-hidden rounded-[28px] bg-cream-200 animate-fade-in">
-              <Image src="/products/historia-tote-angel.jpg" alt="Tote bag con el ángel VNG en negro y cobre, llevada al hombro con la camiseta VNG" fill priority quality={90} sizes="(min-width:768px) 400px, 340px" className="object-cover" />
+            <div className="relative aspect-[846/1829] overflow-hidden rounded-[28px] bg-cream-200 animate-fade-in">
+              <Image src="/products/historia-colgante-angel.jpg" alt="Colgante Ángel de Plata de Ley 925 con su chapita VNG sobre piedra y flores secas" fill priority quality={90} sizes="(min-width:768px) 400px, 340px" className="object-cover" />
             </div>
             <div className="absolute -bottom-6 -left-4 hidden w-40 overflow-hidden rounded-2xl border-4 border-cream-50 shadow-xl sm:block lg:w-48">
               <div className="relative aspect-[4/5]">
