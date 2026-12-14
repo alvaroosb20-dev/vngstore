@@ -58,7 +58,7 @@ export default async function HomePage() {
                 Todo comenzó con un Ángel que rediseñamos y lo convertimos en una joya de Plata de Primera Ley. Una pieza creada desde
                 el cariño y que representa esos vínculos que permanecen, incluso cuando la vida cambia.
               </p>
-              <blockquote className="border-y border-copper-200/70 py-4 text-center">
+              <blockquote className="border-y border-copper-100 py-4 text-center">
                 <p className="font-serif text-2xl italic leading-snug text-espresso">“Un símbolo de conexión, protección y libertad”</p>
                 <footer className="mt-2 text-xs font-medium uppercase tracking-[0.3em] text-copper-600">VNG</footer>
               </blockquote>
