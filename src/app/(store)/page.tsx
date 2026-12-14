@@ -55,9 +55,13 @@ export default async function HomePage() {
                 crear algo que pudiera acompañarnos y recordar aquello que realmente importa.
               </p>
               <p>
-                Todo comenzó con una joya de plata de primera ley que rediseñamos… Un Ángel como símbolo de conexión, protección y
-                libertad. Una pieza creada desde el cariño y que representa esos vínculos que permanecen, incluso cuando la vida cambia.
+                Todo comenzó con un Ángel que rediseñamos y lo convertimos en una joya de Plata de Primera Ley. Una pieza creada desde
+                el cariño y que representa esos vínculos que permanecen, incluso cuando la vida cambia.
               </p>
+              <blockquote className="border-y border-copper-200/70 py-4 text-center">
+                <p className="font-serif text-2xl italic leading-snug text-espresso">“Un símbolo de conexión, protección y libertad”</p>
+                <footer className="mt-2 text-xs font-medium uppercase tracking-[0.3em] text-copper-600">VNG</footer>
+              </blockquote>
               <p className="font-serif text-2xl italic leading-snug text-copper-600">
                 Porque hay cosas que no necesitan grandes palabras. A veces, un pequeño símbolo puede decirlo todo. ✨
               </p>
@@ -65,9 +69,9 @@ export default async function HomePage() {
                 ✨ Nuestras joyas de plata tienen un significado y representan emociones y experiencias para poder conectar contigo ✨
               </p>
               <p>
-                Paso a paso queremos sumar más detalles a esta marca, como otras joyas en acero quirúrgico y piedras, accesorios
-                pensados para acompañar tu día a día y prendas de moda con las que expresar tu estilo. Lo haremos con el mismo cariño y
-                mimo con el que hemos creado nuestras joyas de plata.
+                Paso a paso queremos sumar más detalles a esta marca, como otras joyas en acero quirúrgico, piedras y también
+                accesorios y complementos para acompañar tu día a día. Lo haremos con el mismo cariño y mimo con el que hemos creado
+                nuestras joyas de plata.
               </p>
               <p>Queremos construir una identidad propia para que, cuando compres en VNG, sientas que eres alguien especial.</p>
             </div>
